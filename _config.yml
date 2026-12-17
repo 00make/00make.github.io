@@ -311,7 +311,7 @@ defaults:
       path: ""
       type: posts
     values:
-      giscus_comments: true
+      giscus_comments: false
 
 sass:
   style: compressed
