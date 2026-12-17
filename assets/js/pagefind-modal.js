@@ -174,7 +174,8 @@
   function initShortcutHint() {
     const hint = document.getElementById("search-shortcut-hint");
     if (!hint) return;
-    const isApple = /Mac|iPod|iPhone|iPad/i.test(navigator.platform || navigator.userAgent || "");
+    const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.userAgent || "";
+    const isApple = /Mac|iPod|iPhone|iPad/i.test(platform);
     if (isApple) {
       hint.textContent = "⌘k";
     }
