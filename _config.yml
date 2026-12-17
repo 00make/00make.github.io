@@ -76,12 +76,6 @@ al_folio:
       enabled: true
     distill:
       enabled: true
-  compat:
-    bootstrap:
-      enabled: false
-      support_window: v1.0-v1.2
-      deprecates_in: v1.3
-      removed_in: v2.0
   upgrade:
     channel: stable
     auto_apply_safe_fixes: false
@@ -165,10 +159,6 @@ giscus:
   light_theme: light # name of the light color scheme (preferred works well with al-folio light mode)
   emit_metadata: 0
   lang: zh-CN
-
-# Disqus comments (DEPRECATED)
-disqus_shortname: false # put your disqus shortname
-# https://help.disqus.com/en/articles/1717111-what-s-a-shortname
 
 # External sources.
 external_sources: []
@@ -333,7 +323,6 @@ plugins:
   - jekyll-3rd-party-libraries
   - jekyll-archives-v2
   - jekyll-cache-bust
-  - jekyll-email-protect
   - jekyll-feed
   - jekyll-get-json
   - jekyll-imagemagick
@@ -357,7 +346,6 @@ plugins:
   - al_folio_cv
   - al_folio_distill
   - al_folio_upgrade
-  - al_folio_bootstrap_compat
   - al_cookie
   - al_analytics
   - al_citations
@@ -640,7 +628,7 @@ third_party_libraries:
     version: "5.5.0"
   google_fonts:
     url:
-      fonts: "https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&display=swap"
+      fonts: "https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700&display=swap"
   highlightjs:
     integrity:
       css:
