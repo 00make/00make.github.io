@@ -1,0 +1,61 @@
+name: Build Jekyll site
+description: Set up Ruby, Python, Node, ImageMagick, and nbconvert, build the Jekyll site, and purge unused CSS
+
+inputs:
+  clear-baseurl:
+    description: "Clear baseurl in _config.yml before building"
+    required: false
+    default: "false"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Setup Ruby 💎
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: "3.3.5"
+        bundler-cache: true
+    - name: Setup Python 🐍
+      uses: actions/setup-python@v7
+      with:
+        python-version: "3.13"
+        cache: "pip" # caching pip dependencies
+    - name: Setup Node 🧰
+      uses: actions/setup-node@v7
+      with:
+        node-version: "20"
+        cache: "npm"
+    - name: Install JS deps 📦
+      shell: bash
+      run: npm ci
+    - name: Update _config.yml ⚙️
+      if: inputs.clear-baseurl != 'true'
+      uses: fjogeleit/yaml-update-action@dffe9a5223d84653c13374032382f6bb5de8e5ef # v0.17.0
+      with:
+        commitChange: false
+        valueFile: "_config.yml"
+        propertyPath: "giscus.repo"
+        value: ${{ github.repository }}
+    - name: Update _config.yml ⚙️
+      if: inputs.clear-baseurl == 'true'
+      uses: fjogeleit/yaml-update-action@dffe9a5223d84653c13374032382f6bb5de8e5ef # v0.17.0
+      with:
+        commitChange: false
+        valueFile: "_config.yml"
+        changes: |
+          {
+            "giscus.repo": "${{ github.repository }}",
+            "baseurl": ""
+          }
+    - name: Install and Build 🔧
+      shell: bash
+      run: |
+        sudo apt-get update && sudo apt-get install -y imagemagick
+        pip3 install --upgrade nbconvert
+        export JEKYLL_ENV=production
+        bundle exec jekyll build
+    - name: Purge unused CSS 🧹
+      shell: bash
+      run: |
+        npm install -g purgecss
+        purgecss -c purgecss.config.js
