@@ -121,7 +121,8 @@
             <!-- Search -->
             <li class="nav-item">
               <button id="search-toggle" type="button" title="{{ t.nav.search_title }}" aria-label="{{ t.nav.search_aria }}">
-                <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span>
+                <span class="sr-only">{{ t.nav.search_aria }} </span>
+                <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
               </button>
             </li>
           {% endif %}
