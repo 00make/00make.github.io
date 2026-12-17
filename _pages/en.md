@@ -5,15 +5,16 @@ title: EN
 nav: true
 nav_order: 8
 lang: en
+pagefind_filter: English
 description: "Zhenyao Zhang — Full-Stack Embodied AI Engineer, Robotics Developer Ecosystem Advocate, and 2025 NVIDIA Hackathon Grand Champion."
 ---
 
-<div class="card shadow-sm p-3 mb-4" role="note">
-  <div class="d-flex flex-wrap justify-content-between align-items-center" style="gap: 0.75rem">
+<div class="af-callout mb-4" role="note">
+  <div class="af-actions af-actions--between">
     <div>
       <strong>English Overview</strong> · Full site archives (projects, talks, awards, press, and dev logs) are primarily written in Simplified Chinese.
     </div>
-    <a href="{{ '/' | relative_url }}" class="btn btn-sm btn-outline-primary">切换至中文首页 (Chinese)</a>
+    <a href="{{ '/' | relative_url }}" class="btn btn-sm af-btn-outline-primary">切换至中文首页 (Chinese)</a>
   </div>
 </div>
 
@@ -34,26 +35,26 @@ Based in **Beijing, China**, I build end-to-end robotics systems that bridge fou
 <div class="row text-center my-4">
   <div class="col-6 col-md-3 mb-3">
     <div class="card h-100 shadow-sm p-3">
-      <h2 class="text-primary font-weight-bold mb-1">3&times;</h2>
-      <small class="text-muted">Major Hackathon &amp; Robotics Championships</small>
+      <h2 class="af-metric-value af-metric-value--primary mb-1">3&times;</h2>
+      <small class="af-muted">Major Hackathon &amp; Robotics Championships</small>
     </div>
   </div>
   <div class="col-6 col-md-3 mb-3">
     <div class="card h-100 shadow-sm p-3">
-      <h2 class="text-primary font-weight-bold mb-1">2M+</h2>
-      <small class="text-muted">Bilibili Tech &amp; Robotics Video Views</small>
+      <h2 class="af-metric-value af-metric-value--primary mb-1">2M+</h2>
+      <small class="af-muted">Bilibili Tech &amp; Robotics Video Views</small>
     </div>
   </div>
   <div class="col-6 col-md-3 mb-3">
     <div class="card h-100 shadow-sm p-3">
-      <h2 class="text-primary font-weight-bold mb-1">RTX 5090</h2>
-      <small class="text-muted">Single-GPU 80-Layer VLA Real-Robot Loop (33–100ms)</small>
+      <h2 class="af-metric-value af-metric-value--primary mb-1">RTX 5090</h2>
+      <small class="af-muted">Single-GPU 80-Layer VLA Real-Robot Loop (33–100ms)</small>
     </div>
   </div>
   <div class="col-6 col-md-3 mb-3">
     <div class="card h-100 shadow-sm p-3">
-      <h2 class="text-primary font-weight-bold mb-1">500+</h2>
-      <small class="text-muted">Edge Offline Voice &amp; AI Hardware Units Shipped</small>
+      <h2 class="af-metric-value af-metric-value--primary mb-1">500+</h2>
+      <small class="af-muted">Edge Offline Voice &amp; AI Hardware Units Shipped</small>
     </div>
   </div>
 </div>
@@ -62,7 +63,7 @@ Based in **Beijing, China**, I build end-to-end robotics systems that bridge fou
 
 ## Selected Flagship Projects
 
-<p class="text-muted small">Note: Linked project deep-dives below are currently in Chinese.</p>
+<p class="af-caption">Note: Linked project deep-dives below are currently in Chinese.</p>
 
 - **[Single-GPU 80-Layer VLA Fine-Tuning & Real-Robot Closed Loop (WALL-OSS)](/projects/1_single_gpu_vla/)** _(2026)_ — End-to-end fine-tuning and real-world LeRobot SO-101 arm control on a single 32GB RTX 5090 using 8-bit AdamW, activation checkpointing, and 256-step gradient accumulation (33–100ms latency). Released an open **8,199-frame teleoperation dataset** on [HuggingFace](https://huggingface.co/datasets/00make/so100_teleoperation_dataset).
 - **[TRI.ME ("吹了么") — Modular Embodied Grooming Robot Arm](/projects/3_trime_hairdryer_robot/)** _(2026)_ — Built a 7-DOF modular robotic arm with VLM-driven spatial tracking in 48 hours. Won 3rd Prize (Hardware Track) at Xiaohongshu's inaugural Hackathon and exhibited publicly at **WAIC 2026**.
