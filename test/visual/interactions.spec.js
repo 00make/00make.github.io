@@ -143,11 +143,17 @@ test("navbar search button opens modal and toggle buttons use pointer cursor", a
     };
   });
 
-  await page.click("#search-toggle");
+  const searchButton = page.locator("#search-toggle");
+  const visibleSearchText = (await searchButton.locator(".nav-link").innerText()).trim();
+  expect(visibleSearchText.length).toBeGreaterThan(0);
+  const escapedVisibleText = visibleSearchText.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  await expect(searchButton).toHaveAccessibleName(new RegExp(`Open search.*${escapedVisibleText}`, "i"));
+
+  await searchButton.click();
   const modalOpened = await page.evaluate(() => Boolean(document.querySelector("ninja-keys")?.__openCalled));
   expect(modalOpened).toBeTruthy();
 
-  const searchCursor = await page.locator("#search-toggle").evaluate((el) => window.getComputedStyle(el).cursor);
+  const searchCursor = await searchButton.evaluate((el) => window.getComputedStyle(el).cursor);
   const themeCursor = await page.locator("#light-toggle").evaluate((el) => window.getComputedStyle(el).cursor);
   expect(searchCursor).toBe("pointer");
   expect(themeCursor).toBe("pointer");
