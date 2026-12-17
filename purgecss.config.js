@@ -23,5 +23,8 @@ module.exports = {
     // and page chrome (scroll-progress bar, ToC) bleeds through a zoomed image.
     "medium-zoom-overlay",
     "medium-zoom-image--opened",
+    // common.js / tocbot injects .toc-link at runtime; safelist it so PurgeCSS
+    // keeps local accessibility target-size overrides for sidebar TOC links.
+    "toc-link",
   ],
 };
