@@ -372,9 +372,9 @@ nav_order: 5
 <link rel="stylesheet" href="{{ '/assets/css/press-kit.css' | relative_url }}">
 <script defer src="{{ '/assets/js/press-kit.js' | relative_url }}"></script>
 
-<div id="press-kit" class="border rounded p-4 my-5" style="border-color: var(--global-divider-color);">
+<div id="press-kit" class="border rounded p-4 press-kit-panel my-5">
 
-<h3 class="font-weight-bold border-bottom pb-2">📦 媒体资料包 (Press Kit)</h3>
+<h3 class="font-weight-bold press-kit-heading border-bottom pb-2">📦 媒体资料包 (Press Kit)</h3>
 <p class="text-muted">欢迎媒体记者、播客制作人、技术会议主办方与合作伙伴直接引用以下标准化介绍资料，支持一键复制。</p>
 
 <div class="pk-block-header">
@@ -383,7 +383,7 @@ nav_order: 5
     <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制简介
   </button>
 </div>
-<blockquote id="press-kit-oneliner" class="p-3 border-left border-primary rounded">
+<blockquote id="press-kit-oneliner" class="press-kit-surface p-3 border-left border-primary rounded">
 张振尧，具身智能全栈工程师、NVIDIA 生态机器人技术布道者，2025 NVIDIA Hackathon 年度总决赛冠军，B站科技 UP 主（累计播放量 200 万+），曾获人民网、解放日报、China Daily、腾讯科技等主流媒体深度报道。
 </blockquote>
 
@@ -393,7 +393,7 @@ nav_order: 5
     <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制短版
   </button>
 </div>
-<div id="press-kit-short-bio" class="card p-3 rounded" style="color: var(--global-text-color);">
+<div id="press-kit-short-bio" class="press-kit-surface p-3 border rounded">
 张振尧，全栈具身智能工程师、机器人开发者生态布道者。斩获 2025 NVIDIA Hackathon 年度总决赛冠军、小红书首届黑客松硬件赛道三等奖，并作为清华大学紫荆战队成员在国际人形机器人技能大赛（上海张江）取得 1 项世界纪录 · 3 项冠军 · 4 项亚军。突破单张 RTX 5090 跑通 80 层 VLA 模型真机闭环；研发成果亮相世界人工智能大会 (WAIC)；B站原创科技内容播放超 200 万次。
 </div>
 
@@ -403,7 +403,7 @@ nav_order: 5
     <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制完整版
   </button>
 </div>
-<div id="press-kit-full-bio" class="card p-3 rounded" style="color: var(--global-text-color);">
+<div id="press-kit-full-bio" class="press-kit-surface p-3 border rounded">
 张振尧（Max），毕业于北京化工大学机械设计制造及其自动化专业，大学期间创立零零后（北京）科技有限公司——全国首家零零后高新技术企业，个人入选中关村 U30 雏鹰人才。现任 Genesis 开源具身 AI 社区中国区产品创新与推广负责人、地瓜机器人开发者代表、探月具身智能社区 CTO。他兼具硬核极客工程力与高影响力技术布道力：曾斩获 2025 NVIDIA Hackathon 年度总决赛冠军、小红书黑客松巅峰赛硬件赛道三等奖，并作为清华大学紫荆战队成员在国际人形机器人技能大赛（上海张江）取得 1 项世界纪录 · 3 项冠军 · 4 项亚军；成功在单张 32GB 显存消费级显卡上跑通 80 层 VLA 模型（WALL-OSS）全链路微调与机械臂真机闭环；项目受邀在 2026 世界人工智能大会（WAIC）展出，并接受人民网、解放日报、China Daily、腾讯科技、钛媒体等权威媒体深度报道与专访。
 </div>
 
@@ -423,7 +423,7 @@ nav_order: 5
   </button>
 </div>
 <div class="table-responsive">
-<table id="press-kit-fact-sheet" class="table table-sm table-bordered mb-0" style="background-color: var(--global-card-bg-color); color: var(--global-text-color); border-color: var(--global-divider-color);">
+<table id="press-kit-fact-sheet" class="table table-sm table-bordered press-kit-surface mb-0">
   <tbody>
     <tr><th scope="row" class="w-25">企业实体</th><td>零零后（北京）科技有限公司，2019 年 4 月创立（大学期间），北京市中关村高新技术企业，认定编号 20202010386401</td></tr>
     <tr><th scope="row">人才认定</th><td>个人入选中关村 U30 雏鹰人才；公司获雏鹰人才企业支持</td></tr>
