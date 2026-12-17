@@ -27,7 +27,7 @@ layout: default
       {{ t.post.created_on }}
       {{ page.date | date: t.dates.format }}
       · {{ t.reading_time.prefix }}
-      {% include blog_post_read_time.liquid post=page %}
+      {% include blog_post_meta.liquid post=page variant='read_time' %}
       {{ t.reading_time.suffix }}
       {% if page.author %}
         · {{ t.post.by -}}
@@ -123,8 +123,17 @@ layout: default
   {% endif %}
 
   {% if site.plugins contains 'al_comments' %}
-    <div data-pagefind-ignore>
-      {% include plugins/al_comments.liquid %}
-    </div>
+    {% assign giscus_category_id = site.giscus.category_id | default: '' | strip %}
+    {% assign giscus_ready = false %}
+    {% if giscus_category_id != '' %}
+      {% unless giscus_category_id contains '_TODO' %}
+        {% assign giscus_ready = true %}
+      {% endunless %}
+    {% endif %}
+    {% if page.disqus_comments or giscus_ready %}
+      <div data-pagefind-ignore>
+        {% include plugins/al_comments.liquid %}
+      </div>
+    {% endif %}
   {% endif %}
 </div>
