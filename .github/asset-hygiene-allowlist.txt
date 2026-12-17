@@ -13,3 +13,10 @@ assets/proof/MANIFEST.tsv
 assets/rendercv/design.yaml
 assets/rendercv/locale.yaml
 assets/rendercv/settings.yaml
+
+# Auto-generated and committed by .github/workflows/render-cv.yml
+assets/rendercv/rendercv_output/*
+
+# Responsive WebP source copies of legacy/img/portfolio/* kept under assets/img/
+# for jekyll-imagemagick without mutating the frozen legacy/ archive
+assets/img/legacy/*
