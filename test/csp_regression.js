@@ -180,19 +180,22 @@ function auditBuiltHtml() {
     assert.ok(!scriptSrc.includes("'unsafe-eval'"), `script-src must not contain 'unsafe-eval' in ${rel}`);
     assert.ok(!scriptSrc.includes("'unsafe-hashes'"), `script-src must not contain 'unsafe-hashes' in ${rel}`);
     assert.ok(!scriptSrc.includes("https:"), `script-src must not contain wildcard https: in ${rel}`);
-    for (const origin of [
-      "'self'",
-      "https://cdn.jsdelivr.net",
-      "https://badge.dimensions.ai",
-      "https://d1bxh8uas1mnw7.cloudfront.net",
-      "https://giscus.app",
-    ]) {
+    for (const origin of ["'self'", "https://cdn.jsdelivr.net", "https://giscus.app"]) {
       assert.ok(scriptSrc.includes(origin), `script-src missing ${origin} in ${rel}`);
+    }
+    const disallowedBadgeOrigins = ["https://badge.dimensions.ai", "https://d1bxh8uas1mnw7.cloudfront.net", "https://embed.altmetric.com"];
+    for (const origin of disallowedBadgeOrigins) {
+      assert.ok(!scriptSrc.includes(origin), `script-src must not contain removed badge origin ${origin} in ${rel}`);
     }
     assert.ok(
       scriptSrc.some((token) => /^'sha256-[A-Za-z0-9+/=]+'$/.test(token)),
       `script-src must include SHA-256 hash tokens for inline scripts in ${rel}`
     );
+
+    const styleSrc = directives.get("style-src") || [];
+    for (const origin of disallowedBadgeOrigins) {
+      assert.ok(!styleSrc.includes(origin), `style-src must not contain removed badge origin ${origin} in ${rel}`);
+    }
 
     for (const directiveName of ["style-src", "font-src"]) {
       const tokenSet = new Set(directives.get(directiveName) || []);
