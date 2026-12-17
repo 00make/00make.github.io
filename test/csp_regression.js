@@ -51,14 +51,125 @@ function parseCsp(cspContent) {
   return directives;
 }
 
+function findRawTextCloseTagEnd(html, startIndex, tagName) {
+  let pos = startIndex;
+  while (pos < html.length) {
+    const closeStart = html.indexOf("</", pos);
+    if (closeStart === -1) return html.length;
+
+    const nameEnd = closeStart + 2 + tagName.length;
+    if (html.slice(closeStart + 2, nameEnd).toLowerCase() === tagName) {
+      const boundary = html[nameEnd];
+      if (boundary === ">" || boundary === "/" || (boundary !== undefined && /\s/.test(boundary))) {
+        const gtIndex = html.indexOf(">", nameEnd);
+        return gtIndex === -1 ? html.length : gtIndex + 1;
+      }
+    }
+    pos = closeStart + 2;
+  }
+  return html.length;
+}
+
+function findInlineEventHandlers(html) {
+  const handlers = [];
+  let i = 0;
+
+  while (i < html.length) {
+    const ltIndex = html.indexOf("<", i);
+    if (ltIndex === -1) break;
+
+    if (html.startsWith("<!--", ltIndex)) {
+      const commentEnd = html.indexOf("-->", ltIndex + 4);
+      if (commentEnd === -1) break;
+      i = commentEnd + 3;
+      continue;
+    }
+
+    const nextChar = html[ltIndex + 1];
+    if (nextChar === "!" || nextChar === "?" || nextChar === "/") {
+      const gtIndex = html.indexOf(">", ltIndex + 2);
+      if (gtIndex === -1) break;
+      i = gtIndex + 1;
+      continue;
+    }
+
+    if (!nextChar || !/[a-zA-Z]/.test(nextChar)) {
+      i = ltIndex + 1;
+      continue;
+    }
+
+    let pos = ltIndex + 1;
+    while (pos < html.length && !/[\s/>]/.test(html[pos])) {
+      pos += 1;
+    }
+    const tagName = html.slice(ltIndex + 1, pos).toLowerCase();
+
+    while (pos < html.length) {
+      while (pos < html.length && /\s/.test(html[pos])) {
+        pos += 1;
+      }
+      if (pos >= html.length) break;
+
+      if (html[pos] === ">") {
+        pos += 1;
+        break;
+      }
+      if (html[pos] === "/") {
+        pos += 1;
+        continue;
+      }
+
+      const attrStart = pos;
+      while (pos < html.length && !/[\s=/>]/.test(html[pos])) {
+        pos += 1;
+      }
+      const attrName = html.slice(attrStart, pos);
+
+      while (pos < html.length && /\s/.test(html[pos])) {
+        pos += 1;
+      }
+
+      if (html[pos] === "=") {
+        pos += 1;
+        while (pos < html.length && /\s/.test(html[pos])) {
+          pos += 1;
+        }
+        if (html[pos] === '"' || html[pos] === "'") {
+          const quote = html[pos];
+          pos += 1;
+          const quoteEnd = html.indexOf(quote, pos);
+          pos = quoteEnd === -1 ? html.length : quoteEnd + 1;
+        } else {
+          while (pos < html.length && !/[\s>]/.test(html[pos])) {
+            pos += 1;
+          }
+        }
+
+        if (/^on[a-z]+$/i.test(attrName)) {
+          handlers.push(`<${tagName} ${attrName}=...>`);
+        }
+      }
+    }
+
+    i = pos;
+    if (tagName === "script" || tagName === "style") {
+      i = findRawTextCloseTagEnd(html, i, tagName);
+    }
+  }
+
+  return handlers;
+}
+
 function auditBuiltHtml() {
   assert.ok(fs.existsSync(siteDir), `_site directory not found at ${siteDir}. Run jekyll build first.`);
   const htmlFiles = walkNonLegacyHtml(siteDir);
   assert.ok(htmlFiles.length > 0, "Expected at least one built HTML file in _site/");
 
+  const blogPostRoutes = [];
+
   for (const file of htmlFiles) {
     const html = fs.readFileSync(file, "utf8");
-    const rel = path.relative(siteDir, file);
+    const rel = path.relative(siteDir, file).split(path.sep).join("/");
     const metaMatch = html.match(/<meta\b[^>]*\bhttp-equiv=["']?Content-Security-Policy["']?[^>]*\bcontent=(?:"([^"]*)"|'([^']*)')/i);
     assert.ok(metaMatch, `Missing CSP meta tag in ${rel}`);
 
@@ -89,10 +200,28 @@ function auditBuiltHtml() {
     assert.deepEqual(directives.get("base-uri"), ["'self'"], `base-uri must be 'self' in ${rel}`);
     assert.deepEqual(directives.get("form-action"), ["'self'"], `form-action must be 'self' in ${rel}`);
 
-    assert.ok(!/<img\b[^>]*\bonerror=/i.test(html), `Inline <img onerror=...> attribute still present in ${rel}`);
+    const inlineHandlers = findInlineEventHandlers(html);
+    assert.deepEqual(inlineHandlers, [], `Inline event handler attribute(s) still present in ${rel}: ${inlineHandlers.join(", ")}`);
+
+    const googleFontsLinkMatch = html.match(/<link\b[^>]*fonts\.googleapis\.com[^>]*>/i);
+    assert.ok(googleFontsLinkMatch, `Missing Google Fonts stylesheet link in ${rel}`);
+    const googleFontsTag = googleFontsLinkMatch[0];
+    assert.ok(/\brel=(?:"stylesheet"|'stylesheet'|stylesheet\b)/i.test(googleFontsTag), `Google Fonts link must have rel="stylesheet" in ${rel}`);
+    assert.ok(!/\bmedia=(?:"print"|'print'|print\b)/i.test(googleFontsTag), `Google Fonts link must not use media="print" in ${rel}`);
+    assert.ok(!/\bonload\s*=/i.test(googleFontsTag), `Google Fonts link must not use inline onload in ${rel}`);
+
+    if (/^blog\/\d{4}\/[^/]+\/index\.html$/.test(rel)) {
+      blogPostRoutes.push(`/${rel}`);
+      assert.ok(!/\bid=(?:"giscus_thread"|'giscus_thread'|giscus_thread\b)/i.test(html), `Unexpected #giscus_thread container in blog post ${rel}`);
+      assert.ok(!html.includes("https://giscus.app/client.js"), `Unexpected Giscus script tag in blog post ${rel}`);
+    }
   }
 
-  console.log(`Static CSP HTML audit passed across ${htmlFiles.length} non-legacy pages.`);
+  blogPostRoutes.sort();
+  assert.ok(blogPostRoutes.length > 0, "Expected at least one built blog post HTML file under _site/blog/<year>/<slug>/index.html");
+
+  console.log(`Static CSP HTML audit passed across ${htmlFiles.length} non-legacy pages (${blogPostRoutes.length} blog posts).`);
+  return { htmlFiles, blogPostRoutes };
 }
 
 function startStaticServer() {
@@ -120,7 +249,61 @@ function startStaticServer() {
   });
 }
 
-async function verifyLiveBrowserEnforcement() {
+async function createMonitoredPage(context, baseUrl, giscusRequests) {
+  const page = await context.newPage();
+
+  // Stub third-party network requests so the test is deterministic and works offline.
+  // Fulfill Google Fonts with stub CSS so any regressions back to link[onload] still fire.
+  await page.route("**/*", (route) => {
+    const reqUrl = route.request().url();
+    if (reqUrl.startsWith(baseUrl) || reqUrl.startsWith("data:")) {
+      return route.continue();
+    }
+    if (reqUrl.startsWith("https://fonts.googleapis.com/")) {
+      return route.fulfill({
+        status: 200,
+        contentType: "text/css; charset=utf-8",
+        body: "/* stubbed google fonts for offline CSP test */",
+      });
+    }
+    if (reqUrl.includes("giscus.app")) {
+      giscusRequests.push(reqUrl);
+    }
+    return route.abort();
+  });
+
+  await page.addInitScript(() => {
+    window.__cspViolations = [];
+    document.addEventListener("securitypolicyviolation", (event) => {
+      window.__cspViolations.push({
+        violatedDirective: event.violatedDirective,
+        effectiveDirective: event.effectiveDirective,
+        blockedURI: event.blockedURI,
+      });
+    });
+  });
+
+  return page;
+}
+
+async function assertGoogleFontsActive(page, routeLabel) {
+  const fontLinkState = await page.evaluate(() => {
+    const link = document.querySelector('link[rel="stylesheet"][href*="fonts.googleapis.com"]');
+    if (!link) return null;
+    return {
+      href: link.getAttribute("href"),
+      mediaAttr: link.getAttribute("media"),
+      mediaProp: link.media,
+      hasOnload: link.hasAttribute("onload"),
+    };
+  });
+  assert.ok(fontLinkState, `Expected Google Fonts stylesheet link on ${routeLabel}`);
+  assert.equal(fontLinkState.hasOnload, false, `Google Fonts link must not have inline onload on ${routeLabel}`);
+  assert.notEqual(fontLinkState.mediaAttr, "print", `Google Fonts link remained stuck at media="print" on ${routeLabel}`);
+  assert.notEqual(fontLinkState.mediaProp, "print", `Google Fonts link.media remained "print" on ${routeLabel}`);
+}
+
+async function verifyLiveBrowserEnforcement(blogPostRoutes) {
   const { server, baseUrl } = await startStaticServer();
   const launchOptions = { headless: true, args: ["--no-sandbox"] };
   if (fs.existsSync("/usr/bin/google-chrome")) {
@@ -130,51 +313,51 @@ async function verifyLiveBrowserEnforcement() {
   const browser = await chromium.launch(launchOptions);
   try {
     const context = await browser.newContext();
-    const page = await context.newPage();
+    const giscusRequests = [];
 
-    // Stub third-party network requests so the test is deterministic and works offline.
-    await page.route("**/*", (route) => {
-      const reqUrl = route.request().url();
-      if (reqUrl.startsWith(baseUrl) || reqUrl.startsWith("data:")) {
-        return route.continue();
-      }
-      return route.abort();
-    });
-
-    const violations = [];
-    await page.addInitScript(() => {
-      window.__cspViolations = [];
-      document.addEventListener("securitypolicyviolation", (event) => {
-        window.__cspViolations.push({
-          violatedDirective: event.violatedDirective,
-          effectiveDirective: event.effectiveDirective,
-          blockedURI: event.blockedURI,
-        });
-      });
-    });
-
-    await page.goto(`${baseUrl}/index.html`, { waitUntil: "networkidle" });
+    // --- Home page (/index.html) ---
+    const homePage = await createMonitoredPage(context, baseUrl, giscusRequests);
+    await homePage.goto(`${baseUrl}/index.html`, { waitUntil: "networkidle" });
 
     // 1. No CSP violations on normal page load.
-    const initialViolations = await page.evaluate(() => window.__cspViolations);
-    assert.deepEqual(initialViolations, [], `Unexpected CSP violations on load: ${JSON.stringify(initialViolations)}`);
+    const initialViolations = await homePage.evaluate(() => window.__cspViolations);
+    assert.deepEqual(initialViolations, [], `Unexpected CSP violations on /index.html load: ${JSON.stringify(initialViolations)}`);
 
-    // 2. Inline hashed scripts executed properly: theme and alFolio runtime config initialized.
-    const themeAttr = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
+    // 2. Google Fonts stylesheet is active for screen media (not stuck at media="print").
+    await assertGoogleFontsActive(homePage, "/index.html");
+
+    // 3. Inline hashed scripts executed properly: theme and alFolio runtime config initialized.
+    const themeAttr = await homePage.evaluate(() => document.documentElement.getAttribute("data-theme"));
     assert.ok(themeAttr === "light" || themeAttr === "dark", `Expected data-theme to be initialized, got: ${themeAttr}`);
 
-    const hasAlFolioConfig = await page.evaluate(() => Boolean(window.alFolio && typeof window.alFolio.compatBootstrap === "boolean"));
+    const hasAlFolioConfig = await homePage.evaluate(() => Boolean(window.alFolio && typeof window.alFolio.compatBootstrap === "boolean"));
     assert.ok(hasAlFolioConfig, "Expected inline hashed script to initialize window.alFolio");
 
-    // 3. Responsive image fallback works without inline onerror.
-    const imgFallbackOk = await page.evaluate(() => {
+    // 4. Pagefind search modal integration works via assets/js/pagefind-modal.js with zero CSP violations.
+    const hasPagefindScript = await homePage.evaluate(() => Boolean(document.querySelector('script[src*="pagefind-modal.js"]')));
+    assert.ok(hasPagefindScript, "Expected assets/js/pagefind-modal.js script tag on /index.html");
+    const searchToggle = homePage.locator("#search-toggle");
+    assert.equal(await searchToggle.count(), 1, "Expected #search-toggle button on /index.html");
+    await searchToggle.click();
+    await homePage.waitForSelector("#pagefind-modal.is-open", { timeout: 5000 });
+    await homePage.waitForSelector("#pagefind-modal-search .pagefind-ui__search-input, #pagefind-modal-search .pagefind-modal-status", {
+      timeout: 5000,
+    });
+    const postSearchViolations = await homePage.evaluate(() => window.__cspViolations);
+    assert.deepEqual(postSearchViolations, [], `Unexpected CSP violations when opening Pagefind modal: ${JSON.stringify(postSearchViolations)}`);
+    await homePage.keyboard.press("Escape");
+    const modalStillOpen = await homePage.evaluate(() => Boolean(document.querySelector("#pagefind-modal.is-open")));
+    assert.equal(modalStillOpen, false, "Expected Escape to close #pagefind-modal");
+
+    // 5. Responsive image fallback works without inline onerror.
+    const imgFallbackOk = await homePage.evaluate(() => {
       const img = document.querySelector("img[data-responsive-fallback]");
       return Boolean(img && img.complete && img.naturalWidth > 0);
     });
     assert.ok(imgFallbackOk, "Expected img[data-responsive-fallback] to load cleanly via external fallback listener");
 
-    // 4. Injecting <base> must trigger a base-uri CSP violation and leave document.baseURI unchanged.
-    const baseCheck = await page.evaluate(async () => {
+    // 6. Injecting <base> must trigger a base-uri CSP violation and leave document.baseURI unchanged.
+    const baseCheck = await homePage.evaluate(async () => {
       const beforeBase = document.baseURI;
       const baseEl = document.createElement("base");
       baseEl.setAttribute("href", "https://canary.invalid/alt-base/");
@@ -192,8 +375,8 @@ async function verifyLiveBrowserEnforcement() {
       `Expected base-uri securitypolicyviolation, got: ${JSON.stringify(baseCheck.violations)}`
     );
 
-    // 5. Injecting an unhashed inline script must be blocked by script-src.
-    const inlineScriptCheck = await page.evaluate(async () => {
+    // 7. Injecting an unhashed inline script must be blocked by script-src.
+    const inlineScriptCheck = await homePage.evaluate(async () => {
       const beforeCount = window.__cspViolations.length;
       const scriptEl = document.createElement("script");
       scriptEl.textContent = "window.__cspCanary = true;";
@@ -209,9 +392,31 @@ async function verifyLiveBrowserEnforcement() {
       inlineScriptCheck.newViolations.some((v) => v.effectiveDirective.startsWith("script-src") || v.violatedDirective.startsWith("script-src")),
       `Expected script-src securitypolicyviolation, got: ${JSON.stringify(inlineScriptCheck.newViolations)}`
     );
+    await homePage.close();
 
-    violations.push(...inlineScriptCheck.newViolations);
-    console.log("Live headless Chromium CSP enforcement checks passed.");
+    // --- Blog post route ---
+    const blogPostRoute = blogPostRoutes[0];
+    const postPage = await createMonitoredPage(context, baseUrl, giscusRequests);
+    await postPage.goto(`${baseUrl}${blogPostRoute}`, { waitUntil: "networkidle" });
+
+    const postViolations = await postPage.evaluate(() => window.__cspViolations);
+    assert.deepEqual(postViolations, [], `Unexpected CSP violations on ${blogPostRoute}: ${JSON.stringify(postViolations)}`);
+
+    await assertGoogleFontsActive(postPage, blogPostRoute);
+
+    const postThemeAttr = await postPage.evaluate(() => document.documentElement.getAttribute("data-theme"));
+    assert.ok(postThemeAttr === "light" || postThemeAttr === "dark", `Expected data-theme on ${blogPostRoute}, got: ${postThemeAttr}`);
+
+    const giscusDomState = await postPage.evaluate(() => ({
+      hasThread: Boolean(document.getElementById("giscus_thread")),
+      hasScript: Boolean(document.querySelector('script[src*="giscus.app"]')),
+    }));
+    assert.equal(giscusDomState.hasThread, false, `Unexpected #giscus_thread element on ${blogPostRoute}`);
+    assert.equal(giscusDomState.hasScript, false, `Unexpected giscus.app script element on ${blogPostRoute}`);
+    assert.deepEqual(giscusRequests, [], `Unexpected network request(s) to giscus.app: ${JSON.stringify(giscusRequests)}`);
+    await postPage.close();
+
+    console.log(`Live headless Chromium CSP enforcement checks passed on /index.html and ${blogPostRoute}.`);
   } finally {
     await browser.close();
     server.close();
@@ -219,8 +424,8 @@ async function verifyLiveBrowserEnforcement() {
 }
 
 (async () => {
-  auditBuiltHtml();
-  await verifyLiveBrowserEnforcement();
+  const { blogPostRoutes } = auditBuiltHtml();
+  await verifyLiveBrowserEnforcement(blogPostRoutes);
 })().catch((err) => {
   console.error(err);
   process.exit(1);
