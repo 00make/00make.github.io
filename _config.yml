@@ -257,6 +257,12 @@ exclude:
   # `/requirements.txt` were all publicly reachable).
   - test/
   - requirements.txt
+  # Build-only automation inputs kept in git for post generation and RenderCV
+  # workflows, but never served publicly in _site/.
+  - assets/proof/MANIFEST.tsv
+  - assets/rendercv/design.yaml
+  - assets/rendercv/locale.yaml
+  - assets/rendercv/settings.yaml
 keep_files:
   - CNAME
   - .nojekyll

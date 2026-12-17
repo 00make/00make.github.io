@@ -418,7 +418,7 @@ nav_order: 5
 
 <h5 class="font-weight-bold mt-4">官方肖像照与联络通道</h5>
 <ul>
-  <li><strong>肖像照下载</strong>：<a href="/assets/img/prof_pic.jpg" target="_blank">高清证件肖像照</a> ｜ <a href="/assets/img/events/191207-DevFEST.jpg" target="_blank">开发者大会现场照</a></li>
+  <li><strong>肖像照下载</strong>：<a href="/assets/img/prof_pic.jpg" target="_blank">高清证件肖像照</a> ｜ <a href="/legacy/img/portfolio/191207-DevFEST.jpg" target="_blank">开发者大会现场照</a></li>
   <li><strong>微信</strong>：towardsdawn（添加请备注媒体/机构名称）</li>
 </ul>
 
