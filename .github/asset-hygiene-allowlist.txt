@@ -9,10 +9,11 @@
 # Required by bin/build_journal_posts.py and bin/ingest_screened_images.py
 assets/proof/MANIFEST.tsv
 
-# Required by .github/workflows/render-cv.yml
+# Required by .github/workflows/render-cv.yml (excluded from _site/ in _config.yml)
 assets/rendercv/design.yaml
 assets/rendercv/locale.yaml
 assets/rendercv/settings.yaml
+assets/rendercv/rendercv_output/*
 
 # Sass entry point compiled by Jekyll into /assets/css/site-overrides.css
 assets/css/site-overrides.scss
