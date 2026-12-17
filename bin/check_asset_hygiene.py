@@ -236,9 +236,13 @@ def compute_reachable(repo: str, site_dir: str | None, all_files: set[str]) -> s
     return reachable
 
 
-def find_duplicates(repo: str, all_files: set[str]) -> dict[str, list[str]]:
+def find_duplicates(
+    repo: str, all_files: set[str], allowlist: list[str] | None = None
+) -> dict[str, list[str]]:
     by_hash: dict[str, list[str]] = defaultdict(list)
     for rel in sorted(all_files):
+        if allowlist and is_allowlisted(rel, allowlist):
+            continue
         p = os.path.join(repo, rel)
         h = hashlib.sha256()
         with open(p, "rb") as f:
@@ -295,7 +299,7 @@ def main() -> int:
     allowlisted_used = sorted(
         f for f in (all_files - reachable) if is_allowlisted(f, allowlist)
     )
-    duplicates = find_duplicates(repo, all_files)
+    duplicates = find_duplicates(repo, all_files, allowlist)
 
     unref_bytes = sum(os.path.getsize(os.path.join(repo, f)) for f in unreferenced)
     dup_extra_files = sum(len(fs) - 1 for fs in duplicates.values())

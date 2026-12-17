@@ -13,3 +13,9 @@ assets/proof/MANIFEST.tsv
 assets/rendercv/design.yaml
 assets/rendercv/locale.yaml
 assets/rendercv/settings.yaml
+assets/rendercv/rendercv_output/*
+
+# Responsive WebP source copies of legacy/img/portfolio/* kept under
+# assets/img/ so jekyll-imagemagick (input_directories: assets/img/) can
+# generate responsive WebP variants without altering legacy/index.html paths.
+assets/img/legacy/*
