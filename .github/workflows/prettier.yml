@@ -28,8 +28,11 @@ jobs:
         uses: actions/checkout@v7
       - name: Setup Node.js ⚙️
         uses: actions/setup-node@v7
+        with:
+          node-version-file: ".node-version"
+          cache: "npm"
       - name: Install Prettier 💾
-        run: npm install --save-dev --save-exact prettier @shopify/prettier-plugin-liquid
+        run: npm ci
       - name: Prettier Check 🔎
         id: prettier
         run: npx prettier . --check
@@ -58,7 +61,7 @@ jobs:
       contents: write
     steps:
       - name: Dispatch information to repository 🗣️
-        uses: peter-evans/repository-dispatch@v2
+        uses: peter-evans/repository-dispatch@v4
         with:
           event-type: prettier-failed-on-pr
           client-payload: '{"pr_number": "${{ github.event.number }}", "artifact_url": "${{ needs.check.outputs.artifact-url }}", "run_id": "${{ github.run_id }}"}'
