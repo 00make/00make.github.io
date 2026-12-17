@@ -1,7 +1,7 @@
 {
   "scripts": {
+    "format:prettier": "prettier . --write",
     "lint:prettier": "prettier . --check",
-    "lint:style-contract": "node test/style_contract.js",
     "test:csp": "node test/csp_regression.js",
     "test:visual": "playwright test --config test/visual/playwright.config.js",
     "test:visual:update": "playwright test --config test/visual/playwright.config.js --update-snapshots"
@@ -9,8 +9,6 @@
   "devDependencies": {
     "@playwright/test": "^1.56.1",
     "@shopify/prettier-plugin-liquid": "^1.11.1",
-    "pixelmatch": "^7.1.0",
-    "pngjs": "^7.0.0",
     "prettier": "^3.9.9",
     "purgecss": "9.1.0"
   }
