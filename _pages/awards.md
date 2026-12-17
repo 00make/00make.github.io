@@ -54,7 +54,7 @@ nav_order: 4
 
   <div class="col-md-6 mb-4">
     <div class="card h-100 shadow-sm af-card-accent-top af-card-accent-top--info">
-      {% include card_image.liquid path="assets/img/awards/英伟达展台优秀案例展示.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="英伟达展台优秀案例展示" %}
+      {% include card_image.liquid path="assets/img/awards/nvidia_booth_showcase.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="英伟达展台优秀案例展示" %}
       <div class="card-body">
         <div class="d-flex justify-content-between align-items-center mb-2">
           <span class="af-badge af-badge--info">官方授权展示案例</span>
@@ -656,7 +656,7 @@ nav_order: 4
 
   <div class="col-md-6 mb-4">
     <div class="card h-100 shadow-sm af-card-accent-top af-card-accent-top--info">
-      {% include card_image.liquid path="assets/img/journal/025-2025-award_14598893054835167776-0.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="企业 AI 挑战赛会议厅大屏与演讲台" %}
+      {% include card_image.liquid path="assets/img/journal/003-2025-award_14598893054835167776-0.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="企业 AI 挑战赛会议厅大屏与演讲台" %}
       <div class="card-body">
         <div class="d-flex justify-content-between align-items-center mb-2">
           <span class="af-badge af-badge--info">二等奖</span>
@@ -670,7 +670,7 @@ nav_order: 4
 
   <div class="col-md-6 mb-4">
     <div class="card h-100 shadow-sm af-card-accent-top af-card-accent-top--warning">
-      {% include card_image.liquid path="assets/img/journal/012-2026-award_14897135086843335290-0.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="黑客松颁奖舞台大屏" %}
+      {% include card_image.liquid path="assets/img/journal/007-2026-award_14897135086843335290-0.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="黑客松颁奖舞台大屏" %}
       <div class="card-body">
         <div class="d-flex justify-content-between align-items-center mb-2">
           <span class="af-badge af-badge--warning">二等奖</span>
