@@ -49,6 +49,7 @@ LIB = os.path.expanduser("~/Downloads/个人履历资产库")
 SRC = os.path.join(LIB, "raw", "sns_self_enriched.json")
 MANIFEST = os.path.join(REPO, "assets", "proof", "MANIFEST.tsv")
 DENY = os.path.join(REPO, "bin", "journal_denylist.private.txt")
+PUBLIC_RULES = os.path.join(REPO, "bin", "check_claims.public.rules")
 RULES = os.path.join(REPO, "bin", "check_claims.private.rules")
 POSTS = os.path.join(REPO, "_posts")
 
@@ -111,12 +112,6 @@ SIEVE = re.compile(
             r"微信[:：]?\s*[A-Za-z][A-Za-z0-9_\-]{4,}",
             r"有意者?请联系", "有意向请联系", "招募合伙人",
             r"欢迎联系[\u4e00-\u9fa5]{2,4}",
-            # Claim discipline: bin/check_claims.sh rejects these strings
-            # site-wide, so a quoted vendor blurb or an old self-description
-            # must not smuggle them back in through an archived log entry.
-            "首创", "全球第一", "事实标准", "行业标准", "行业基础设施", "被产业界采用",
-            "发起人", "全赛道", "营收", "营业额", "外观专利", "Kafka", "Go 微服务",
-            "4,?733", "631\\s*户", "298\\s*户", "48\\s*项", "34\\s*所高校",
         ]
     )
 )
@@ -149,6 +144,33 @@ ERA_BY_YEAR = {}
 for lo, hi, name in ERAS:
     for y in range(lo, hi + 1):
         ERA_BY_YEAR[y] = name
+
+
+def load_public_claims(path: str = PUBLIC_RULES) -> re.Pattern[str]:
+    if not os.path.isfile(path):
+        print(f"FATAL: missing public rules file {path} — refusing to generate.", file=sys.stderr)
+        sys.exit(2)
+    patterns: list[str] = []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#"):
+                continue
+            parts = stripped.split("@@@")
+            if len(parts) < 3:
+                print(f"FATAL: malformed rule in {path}: {stripped}", file=sys.stderr)
+                sys.exit(2)
+            kind, pattern = parts[0], parts[1]
+            if kind in ("PRIVACY_POST", "PRIVACY_FILE"):
+                continue
+            patterns.append(pattern.replace("[[:space:]]", r"\s"))
+    if not patterns:
+        print(f"FATAL: public rules file {path} has no claim patterns — refusing to generate.", file=sys.stderr)
+        sys.exit(2)
+    return re.compile("|".join(f"(?:{p})" for p in patterns))
+
+
+PUBLIC_CLAIMS = load_public_claims()
 
 
 def load_private() -> tuple[set[str], list[str], list[str]]:
@@ -242,6 +264,8 @@ def eligible(item: dict, deny: set[str], names: list[str], secrets: list[str], m
         return False, "too-short"
     if SIEVE.search(body):
         return False, "sieve"
+    if PUBLIC_CLAIMS.search(body):
+        return False, "public-claim"
     for n in names:
         if n in body:
             return False, "forbidden-name"

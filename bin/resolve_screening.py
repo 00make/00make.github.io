@@ -10,7 +10,7 @@ manual handling instead of being guessed.
 """
 import os, re, sys, glob, collections
 
-STAGE = os.environ.get("STAGE2_HOME", "/Users/max/.stage2")
+STAGE = os.environ.get("STAGE2_HOME", os.path.expanduser("~/.stage2"))
 PER = 30
 
 def sheet_files():

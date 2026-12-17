@@ -348,7 +348,7 @@ nav_order: 5
 <div class="row my-4">
   <div class="col-md-6 mb-4">
     <div class="card h-100 shadow-sm">
-      <img src="/legacy/img/portfolio/star-UP-Page.jpg" class="card-img-top img-fluid" alt="B站官方校园星UP认证">
+      <img src="/legacy/img/portfolio/star-UP-Page.jpg" class="card-img-top img-fluid" alt="B站官方校园星UP认证" width="720" height="1170" loading="lazy" decoding="async">
       <div class="card-body">
         <h6 class="font-weight-bold">B站官方“校园星 UP”认证主页</h6>
         <p class="af-caption">频道「超级无敌麻辣串」，长期专注机器人软硬件设计、单片机、电机驱动与 AI 大模型应用。</p>
@@ -358,7 +358,7 @@ nav_order: 5
 
   <div class="col-md-6 mb-4">
     <div class="card h-100 shadow-sm">
-      <img src="/legacy/img/portfolio/b-phone2.jpg" class="card-img-top img-fluid" alt="B站视频播放破百万">
+      <img src="/legacy/img/portfolio/b-phone2.jpg" class="card-img-top img-fluid" alt="B站视频播放破百万" width="696" height="1122" loading="lazy" decoding="async">
       <div class="card-body">
         <h6 class="font-weight-bold">原创科技内容播放突破 200 万次</h6>
         <p class="af-caption">单期硬核拆解与算法演示视频引发开发者广泛讨论，沉淀了高粘性的开发者读者群体。</p>
