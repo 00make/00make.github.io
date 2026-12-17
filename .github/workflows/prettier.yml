@@ -24,7 +24,7 @@ jobs:
       - name: Setup Node.js ⚙️
         uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version-file: ".node-version"
           cache: "npm"
       - name: Install Prettier 💾
         run: npm ci
@@ -49,7 +49,7 @@ jobs:
           retention-days: 7
       - name: Dispatch information to repository 🗣️
         if: ${{ failure() && steps.prettier.conclusion == 'failure' && github.event_name == 'pull_request' }}
-        uses: peter-evans/repository-dispatch@v2
+        uses: peter-evans/repository-dispatch@v4
         with:
           event-type: prettier-failed-on-pr
           client-payload: '{"pr_number": "${{ github.event.number }}", "artifact_url": "${{ steps.artifact-upload.outputs.artifact-url }}", "run_id": "${{ github.run_id }}"}'
