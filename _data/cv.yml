@@ -1,8 +1,13 @@
 cv:
   name: 张振尧
   location: 中国·北京
+  email: contact@zhangzhenyao.com
   social_networks:
     - network: GitHub
+      username: 00make
+    - network: Bilibili
+      username: 超级无敌麻辣串 (UID 450924546)
+    - network: HuggingFace
       username: 00make
   sections:
     Summary:
