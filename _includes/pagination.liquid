@@ -3,14 +3,11 @@
   <nav aria-label="{{ t.pagination.aria_label }}">
     <ul class="af-pagination">
       <li class="af-page-item {% unless paginator.previous_page %}disabled{% endunless %}">
-        <a
-          class="af-page-link"
-          href="{{ paginator.previous_page_path | relative_url }}"
-          tabindex="-1"
-          aria-disabled="{{ paginator.previous_page }}"
-          aria-label="{{ t.pagination.previous }}"
-          >&lt;</a
-        >
+        {% if paginator.previous_page %}
+          <a class="af-page-link" href="{{ paginator.previous_page_path | relative_url }}" aria-label="{{ t.pagination.previous }}">&lt;</a>
+        {% else %}
+          <a class="af-page-link" role="link" aria-disabled="true" aria-label="{{ t.pagination.previous }}">&lt;</a>
+        {% endif %}
       </li>
       {% if paginator.page_trail %}
         {% for trail in paginator.page_trail %}
@@ -19,6 +16,9 @@
               class="af-page-link"
               href="{{ trail.path | relative_url | remove: 'index.html' }}"
               title="{{ t.pagination.page_prefix }}{{ trail.num }}{{ t.pagination.page_suffix }}"
+              {% if page.url == trail.path %}
+                aria-current="page"
+              {% endif %}
             >
               {{- trail.num -}}
             </a>
@@ -26,7 +26,11 @@
         {% endfor %}
       {% endif %}
       <li class="af-page-item {% unless paginator.next_page %}disabled{% endunless %}">
-        <a class="af-page-link" href="{{ paginator.next_page_path | relative_url }}" aria-label="{{ t.pagination.next }}">&gt;</a>
+        {% if paginator.next_page %}
+          <a class="af-page-link" href="{{ paginator.next_page_path | relative_url }}" aria-label="{{ t.pagination.next }}">&gt;</a>
+        {% else %}
+          <a class="af-page-link" role="link" aria-disabled="true" aria-label="{{ t.pagination.next }}">&gt;</a>
+        {% endif %}
       </li>
     </ul>
   </nav>

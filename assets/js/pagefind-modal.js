@@ -5,6 +5,13 @@
   const PAGEFIND_UI_CSS = "/pagefind/pagefind-ui.css";
   const PAGEFIND_THEME_CSS = "/assets/css/search/pagefind-theme.css";
 
+  const PAGEFIND_BASE_OPTIONS = {
+    showSubResults: true,
+    showImages: false,
+    showEmptyFilters: false,
+    resetStyles: false,
+  };
+
   const PAGEFIND_TRANSLATIONS = {
     placeholder: "搜索演讲、荣誉、媒体、项目、博客、简历...",
     clear_search: "清空",
@@ -19,10 +26,68 @@
     searching: "正在搜索 [SEARCH_TERM]...",
   };
 
+  function createOptions(overrides) {
+    const extra = overrides || {};
+    const translations = Object.assign({}, PAGEFIND_TRANSLATIONS, extra.translations || {});
+    return Object.assign({}, PAGEFIND_BASE_OPTIONS, extra, {
+      translations: translations,
+    });
+  }
+
+  window.SitePagefindConfig = {
+    createOptions: createOptions,
+  };
+
   let assetsPromise = null;
   let modalEl = null;
   let pagefindInitialized = false;
   let lastFocusedEl = null;
+  let statusObserver = null;
+  let statusDebounceTimer = null;
+  let lastAnnouncedStatus = "";
+
+  function announceModalStatus(text) {
+    if (!modalEl) return;
+    const liveRegion = modalEl.querySelector("#pagefind-modal-live-status");
+    if (!liveRegion) return;
+
+    const normalized = text ? text.replace(/\s+/g, " ").trim() : "";
+    if (!normalized) {
+      lastAnnouncedStatus = "";
+      if (liveRegion.textContent !== "") {
+        liveRegion.textContent = "";
+      }
+      return;
+    }
+
+    if (normalized !== lastAnnouncedStatus) {
+      lastAnnouncedStatus = normalized;
+      liveRegion.textContent = normalized;
+    }
+  }
+
+  function observeModalSearchStatus(container) {
+    if (!container || statusObserver || typeof MutationObserver === "undefined") return;
+
+    function syncStatus() {
+      const messageEl = container.querySelector(".pagefind-ui__message");
+      const nextText = messageEl ? messageEl.textContent : "";
+      announceModalStatus(nextText);
+    }
+
+    statusObserver = new MutationObserver(function () {
+      if (statusDebounceTimer !== null) {
+        window.clearTimeout(statusDebounceTimer);
+      }
+      statusDebounceTimer = window.setTimeout(function () {
+        statusDebounceTimer = null;
+        syncStatus();
+      }, 120);
+    });
+
+    statusObserver.observe(container, { childList: true, subtree: true, characterData: true });
+    syncStatus();
+  }
 
   function loadStylesheet(href) {
     if (document.querySelector('link[rel="stylesheet"][href="' + href + '"]')) {
@@ -54,7 +119,10 @@
       script.src = src;
       script.async = true;
       script.onload = resolve;
-      script.onerror = reject;
+      script.onerror = function (err) {
+        script.remove();
+        reject(err);
+      };
       document.head.appendChild(script);
     });
   }
@@ -87,7 +155,8 @@
       "    </div>" +
       "  </div>" +
       '  <div class="pagefind-modal-body">' +
-      '    <div id="pagefind-modal-search"><p class="pagefind-modal-status">正在加载搜索索引...</p></div>' +
+      '    <div id="pagefind-modal-search"><p class="pagefind-modal-status" role="status" aria-live="polite" aria-atomic="true">正在加载搜索索引...</p></div>' +
+      '    <div id="pagefind-modal-live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>' +
       "  </div>" +
       "</div>";
 
@@ -131,6 +200,18 @@
     backdrop.classList.add("is-open");
     document.body.style.overflow = "hidden";
 
+    if (!pagefindInitialized) {
+      const container = backdrop.querySelector("#pagefind-modal-search");
+      if (container) {
+        container.innerHTML = '<p class="pagefind-modal-status" role="status" aria-live="polite" aria-atomic="true">正在加载搜索索引...</p>';
+      }
+      window.setTimeout(function () {
+        if (!pagefindInitialized && isModalOpen()) {
+          announceModalStatus("正在加载搜索索引...");
+        }
+      }, 50);
+    }
+
     ensureAssetsLoaded()
       .then(function () {
         if (!pagefindInitialized && typeof window.PagefindUI !== "undefined") {
@@ -138,25 +219,29 @@
           if (container) {
             container.innerHTML = "";
           }
-          new window.PagefindUI({
-            element: "#pagefind-modal-search",
-            showSubResults: true,
-            showImages: false,
-            showEmptyFilters: false,
-            resetStyles: false,
-            translations: PAGEFIND_TRANSLATIONS,
-          });
+          new window.PagefindUI(createOptions({ element: "#pagefind-modal-search" }));
           pagefindInitialized = true;
+          announceModalStatus("");
+          observeModalSearchStatus(container);
         }
         window.setTimeout(focusSearchInput, 30);
       })
       .catch(function () {
+        assetsPromise = null;
         const container = backdrop.querySelector("#pagefind-modal-search");
         if (container) {
-          container.innerHTML = '<p class="pagefind-modal-status">搜索索引暂未就绪，请前往 <a href="/search/">搜索页</a> 或运行构建后重试。</p>';
+          container.innerHTML =
+            '<p class="pagefind-modal-status" role="status" aria-live="polite" aria-atomic="true">站内搜索暂时无法加载，请稍后重试，或前往 <a href="/search/">全站搜索页</a> / <a href="/">首页</a> 浏览内容。</p>';
+          if (statusDebounceTimer !== null) {
+            window.clearTimeout(statusDebounceTimer);
+            statusDebounceTimer = null;
+          }
+          announceModalStatus(container.textContent);
         }
       });
   }
+
+  window.openSearchModal = openModal;
 
   function closeModal() {
     if (!modalEl) return;
@@ -174,7 +259,8 @@
   function initShortcutHint() {
     const hint = document.getElementById("search-shortcut-hint");
     if (!hint) return;
-    const isApple = /Mac|iPod|iPhone|iPad/i.test(navigator.platform || navigator.userAgent || "");
+    const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.userAgent || "";
+    const isApple = /Mac|iPod|iPhone|iPad/i.test(platform);
     if (isApple) {
       hint.textContent = "⌘k";
     }
@@ -186,6 +272,17 @@
     const toggleBtn = document.getElementById("search-toggle");
     if (toggleBtn) {
       toggleBtn.addEventListener("click", function (event) {
+        event.preventDefault();
+        openModal();
+      });
+    }
+
+    const notFoundSearchBtn = document.getElementById("not-found-search-btn");
+    if (notFoundSearchBtn) {
+      notFoundSearchBtn.addEventListener("click", function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+          return;
+        }
         event.preventDefault();
         openModal();
       });
