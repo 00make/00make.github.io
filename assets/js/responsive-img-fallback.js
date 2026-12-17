@@ -31,26 +31,9 @@
     }
   }
 
-  function activateAsyncStylesheets() {
-    document.querySelectorAll("link[data-async-stylesheet]").forEach(function (link) {
-      if (link.sheet) {
-        link.media = "all";
-      } else {
-        link.addEventListener("load", function () {
-          link.media = "all";
-        });
-      }
-    });
-  }
-
-  function onReady() {
-    sweepFailedImages();
-    activateAsyncStylesheets();
-  }
-
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", onReady);
+    document.addEventListener("DOMContentLoaded", sweepFailedImages);
   } else {
-    onReady();
+    sweepFailedImages();
   }
 })();
