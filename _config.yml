@@ -256,6 +256,71 @@ exclude:
   # `/requirements.txt` were all publicly reachable).
   - test/
   - requirements.txt
+  # Archived unreferenced assets moved out of `assets/img/`, `assets/proof/`,
+  # and `assets/pdf/` so they stay intact in git without bloating `_site/` or
+  # triggering wasted `jekyll-imagemagick` WebP transcoding. To re-enable an
+  # asset, move it back to its active `assets/` directory.
+  - archive/
+  # Build-only metadata and RenderCV config/output kept at their original paths
+  # for `bin/build_journal_posts.py`, `bin/ingest_screened_images.py`, and
+  # `.github/workflows/render-cv.yml`, but not served as part of `_site/`.
+  - assets/proof/MANIFEST.tsv
+  - assets/rendercv/
+  # Unused copies, alternate themes, source maps, and unreferenced assets in
+  # `legacy/`. `legacy/index.html`, `legacy/css/style.css`, `legacy/js/main.js`,
+  # and all `/legacy/img/portfolio/` & `legacy/lib/` files referenced by the
+  # live site remain published. To re-enable any file, delete its line here.
+  - legacy/index1.html
+  - legacy/blog-single.html
+  - legacy/robots.txt
+  - legacy/2020qnfwgj.pdf
+  - legacy/2020青年服务国家表彰名单.pdf
+  - legacy/Participation certificate - Zhenyao.pdf
+  - legacy/2020yxsjtd.png
+  - legacy/shsjjj.jpg
+  - legacy/css/scss-files.txt
+  - legacy/css/style-green.css
+  - legacy/css/style-orange.css
+  - legacy/css/style-purple.css
+  - legacy/css/style-red.css
+  - legacy/css/style-sky-blue.css
+  - legacy/lib/**/*.map
+  - legacy/lib/popper/popper.min.js.map.json
+  - legacy/lib/animate/animate.css
+  - legacy/lib/bootstrap/css/bootstrap.css
+  - legacy/lib/bootstrap/js/bootstrap.js
+  - legacy/lib/counterup/jquery.counterup.min.js
+  - legacy/lib/easing/easing.js
+  - legacy/lib/font-awesome/css/font-awesome.css
+  - legacy/lib/font-awesome/fonts/FontAwesome.otf
+  - legacy/lib/ionicons/css/ionicons.css
+  - legacy/lib/lightbox/css/lightbox.css
+  - legacy/lib/lightbox/js/lightbox.js
+  - legacy/lib/owlcarousel/LICENSE
+  - legacy/lib/owlcarousel/owl.carousel.js
+  - legacy/lib/owlcarousel/assets/ajax-loader.gif
+  - legacy/lib/owlcarousel/assets/owl.carousel.css
+  - legacy/lib/owlcarousel/assets/owl.theme.default.css
+  - legacy/lib/owlcarousel/assets/owl.theme.default.min.css
+  - legacy/lib/owlcarousel/assets/owl.theme.green.css
+  - legacy/lib/owlcarousel/assets/owl.theme.green.min.css
+  - legacy/lib/typed/typed.js
+  - legacy/img/bilibili.jpg
+  - legacy/img/head0.png
+  - legacy/img/intro-bg - Copy.jpg
+  - legacy/img/qqzone.jpg
+  - legacy/img/weibo.png
+  - legacy/img/portfolio/00-open.png
+  - legacy/img/portfolio/00-zero.jpg
+  - legacy/img/portfolio/2021gcxl.jpg
+  - legacy/img/portfolio/2021rzjd.jpg
+  - legacy/img/portfolio/2021rzsd.jpg
+  - legacy/img/portfolio/b-phone.jpg
+  - legacy/img/portfolio/ccf-pass.jpg
+  - legacy/img/portfolio/cet-4-pass.png
+  - legacy/img/portfolio/erp-2-broken.jpg
+  - legacy/img/portfolio/gzh-1.png
+  - legacy/img/portfolio/star-UP.jpg
 keep_files:
   - CNAME
   - .nojekyll
