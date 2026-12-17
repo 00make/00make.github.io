@@ -65,6 +65,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Build site 🏗️
         uses: ./.github/actions/build-site
+      - name: Build Pagefind search index 🔍
+        run: npx --yes pagefind --site _site
       - name: Link Checker 🔗
         uses: lycheeverse/lychee-action@v2.0.2
         with:

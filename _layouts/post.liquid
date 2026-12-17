@@ -14,7 +14,13 @@ layout: default
   </style>
 {% endif %}
 
-<div class="post">
+<div
+  class="post"
+  data-pagefind-body
+  {% if page.collection == 'posts' or url_beginning == '/blog/' %}
+    data-pagefind-filter="类型:博客"
+  {% endif %}
+>
   <header class="post-header">
     <h1 class="post-title">{{ page.title }}</h1>
     <p class="post-meta">
@@ -69,7 +75,7 @@ layout: default
 
   <article class="post-content">
     {% if page.toc and page.toc.beginning %}
-      <div id="table-of-contents">
+      <div id="table-of-contents" data-pagefind-ignore>
         {% toc %}
       </div>
       <hr>
@@ -80,23 +86,31 @@ layout: default
   </article>
 
   {% if page.citation %}
-    {% include citation.liquid %}
+    <div data-pagefind-ignore>
+      {% include citation.liquid %}
+    </div>
   {% endif %}
 
   {% if page.related_publications %}
-    <h2>{{ t.post.references }}</h2>
-    <div class="publications">
-      {% bibliography --group_by none --cited_in_order %}
+    <div data-pagefind-ignore>
+      <h2>{{ t.post.references }}</h2>
+      <div class="publications">
+        {% bibliography --group_by none --cited_in_order %}
+      </div>
     </div>
   {% endif %}
 
   {% if site.related_blog_posts and site.related_blog_posts.enabled %}
     {% if page.related_posts == null or page.related_posts %}
-      {% include related_posts.liquid %}
+      <div data-pagefind-ignore>
+        {% include related_posts.liquid %}
+      </div>
     {% endif %}
   {% endif %}
 
   {% if site.plugins contains 'al_comments' %}
-    {% include plugins/al_comments.liquid %}
+    <div data-pagefind-ignore>
+      {% include plugins/al_comments.liquid %}
+    </div>
   {% endif %}
 </div>
