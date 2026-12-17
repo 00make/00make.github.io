@@ -4,8 +4,7 @@ on:
   repository_dispatch:
     types: [prettier-failed-on-pr]
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   comment:
@@ -15,7 +14,7 @@ jobs:
       pull-requests: write
     steps:
       - name: PR comment with html diff 💬
-        uses: thollander/actions-comment-pull-request@v3
+        uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b # v3.0.1
         with:
           comment-tag: prettier-failed
           pr-number: ${{ github.event.client_payload.pr_number }}
