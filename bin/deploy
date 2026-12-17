@@ -9,7 +9,7 @@ DEPLOY_BRANCH="gh-pages"
 
 USAGE_MSG="usage: deploy [-h|--help] [-u|--user] [-s|--src SRC_BRANCH] [-d|--deploy DEPLOY_BRANCH] [--verbose] [--no-push]"
 
-while [[ $# > 0 ]]; do
+while (( $# > 0 )); do
     key="$1"
 
     case $key in
@@ -75,7 +75,7 @@ if ! test -z "$(git ls-files --exclude-standard --others)"; then
 fi
 
 # Switch to source branch (creates it if necessary from the current branch)
-if [ `git branch | grep $SRC_BRANCH | tr ' ' '\n' | tail -1` ]
+if git show-ref --verify --quiet "refs/heads/$SRC_BRANCH"
 then
     git checkout $SRC_BRANCH
 else
@@ -83,7 +83,7 @@ else
 fi
 
 # Checkout DEPLOY_BRANCH branch
-if [ `git branch | grep $DEPLOY_BRANCH` ]
+if git show-ref --verify --quiet "refs/heads/$DEPLOY_BRANCH"
 then
   git branch -D $DEPLOY_BRANCH
 fi
