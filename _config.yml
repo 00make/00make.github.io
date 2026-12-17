@@ -91,7 +91,7 @@ al_folio:
 # -----------------------------------------------------------------------------
 
 navbar_fixed: true
-footer_fixed: true
+footer_fixed: false
 pagefind_search: true
 bib_search: false
 
