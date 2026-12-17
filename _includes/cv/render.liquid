@@ -111,7 +111,7 @@
           class="cv-pdf-btn"
           aria-label="{{ t.cv.download_pdf | default: '下载 PDF 简历' }}"
         >
-          <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+          {% include icon.liquid name='file-pdf' %}
           <span>下载 PDF 简历</span>
         </a>
       {% endif %}
@@ -147,7 +147,7 @@
         <!-- Header/Contact Information -->
         {% if cv.name or cv.label or cv.location or cv.address or cv.email or cv.phone or cv.website or cv.custom_connections or cv.social_networks %}
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ t.cv.contact_information }}</h3>
+            <h2 class="card-title font-weight-medium">{{ t.cv.contact_information }}</h2>
             <table class="table table-cv table-sm table-borderless cv-contact-table">
               {% if cv.name %}
                 <tr>
@@ -272,7 +272,7 @@
         <!-- Top-level Summary -->
         {% if cv.summary %}
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ t.cv.summary }}</h3>
+            <h2 class="card-title font-weight-medium">{{ t.cv.summary }}</h2>
             <p>{{ cv.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>
           </div>
         {% endif %}
@@ -297,7 +297,7 @@
             {% if combined_experience.size > 0 %}
               <a class="anchor" id="experience"></a>
               <div class="card mt-3 p-3">
-                <h3 class="card-title font-weight-medium">{{ t.cv.sections.Experience | default: t.cv.experience }}</h3>
+                <h2 class="card-title font-weight-medium">{{ t.cv.sections.Experience | default: t.cv.experience }}</h2>
                 <div>
                   {% assign entries = combined_experience %}
                   {% include cv/experience.liquid %}
@@ -309,7 +309,7 @@
 
           <a class="anchor" id="{{ section_title | slugify }}"></a>
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ localized_title }}</h3>
+            <h2 class="card-title font-weight-medium">{{ localized_title }}</h2>
             <div>
               {% if section_title == 'Education' %}
                 {% assign entries = section_entries | al_cv_sort_by_date %}
@@ -362,7 +362,7 @@
         <!-- Contact Information -->
         {% if site.data.resume.basics %}
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ t.cv.contact_information }}</h3>
+            <h2 class="card-title font-weight-medium">{{ t.cv.contact_information }}</h2>
             {% assign basics = site.data.resume.basics %}
             <table class="table table-cv table-sm table-borderless">
               {% if basics.name %}
@@ -427,7 +427,7 @@
         <!-- Summary -->
         {% if site.data.resume.basics.summary %}
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ t.cv.summary }}</h3>
+            <h2 class="card-title font-weight-medium">{{ t.cv.summary }}</h2>
             <p>{{ site.data.resume.basics.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>
           </div>
         {% endif %}
@@ -440,7 +440,7 @@
         {% if combined_experience.size > 0 %}
           <a class="anchor" id="experience"></a>
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ t.cv.experience }}</h3>
+            <h2 class="card-title font-weight-medium">{{ t.cv.experience }}</h2>
             <div>
               {% assign entries = combined_experience %}
               {% include cv/experience.liquid %}
@@ -452,7 +452,7 @@
         {% if site.data.resume.education.size > 0 %}
           <a class="anchor" id="education"></a>
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ t.cv.education }}</h3>
+            <h2 class="card-title font-weight-medium">{{ t.cv.education }}</h2>
             <div>
               {% assign entries = site.data.resume.education | al_cv_sort_by_date %}
               {% include cv/education.liquid %}
@@ -464,7 +464,7 @@
         {% if site.data.resume.awards.size > 0 %}
           <a class="anchor" id="awards"></a>
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ t.cv.awards }}</h3>
+            <h2 class="card-title font-weight-medium">{{ t.cv.awards }}</h2>
             <div>
               {% assign entries = site.data.resume.awards %}
               {% include cv/awards.liquid %}
@@ -476,7 +476,7 @@
         {% if site.data.resume.publications.size > 0 %}
           <a class="anchor" id="publications"></a>
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ t.cv.publications }}</h3>
+            <h2 class="card-title font-weight-medium">{{ t.cv.publications }}</h2>
             <div>
               {% assign entries = site.data.resume.publications %}
               {% include cv/publications.liquid %}
@@ -488,7 +488,7 @@
         {% if site.data.resume.skills.size > 0 %}
           <a class="anchor" id="skills"></a>
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ t.cv.skills }}</h3>
+            <h2 class="card-title font-weight-medium">{{ t.cv.skills }}</h2>
             <div>
               {% assign entries = site.data.resume.skills %}
               {% include cv/skills.liquid %}
@@ -500,7 +500,7 @@
         {% if site.data.resume.languages.size > 0 %}
           <a class="anchor" id="languages"></a>
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ t.cv.languages }}</h3>
+            <h2 class="card-title font-weight-medium">{{ t.cv.languages }}</h2>
             <div>
               {% assign entries = site.data.resume.languages %}
               {% include cv/languages.liquid %}
@@ -512,7 +512,7 @@
         {% if site.data.resume.interests.size > 0 %}
           <a class="anchor" id="interests"></a>
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ t.cv.interests }}</h3>
+            <h2 class="card-title font-weight-medium">{{ t.cv.interests }}</h2>
             <div>
               {% assign entries = site.data.resume.interests %}
               {% include cv/interests.liquid %}
@@ -524,7 +524,7 @@
         {% if site.data.resume.certificates.size > 0 %}
           <a class="anchor" id="certificates"></a>
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ t.cv.certificates }}</h3>
+            <h2 class="card-title font-weight-medium">{{ t.cv.certificates }}</h2>
             <div>
               {% assign entries = site.data.resume.certificates %}
               {% include cv/certificates.liquid %}
@@ -536,7 +536,7 @@
         {% if site.data.resume.projects.size > 0 %}
           <a class="anchor" id="projects"></a>
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ t.cv.projects }}</h3>
+            <h2 class="card-title font-weight-medium">{{ t.cv.projects }}</h2>
             <div>
               {% assign entries = site.data.resume.projects %}
               {% include cv/projects.liquid %}
@@ -548,7 +548,7 @@
         {% if site.data.resume.references.size > 0 %}
           <a class="anchor" id="references"></a>
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ t.cv.references }}</h3>
+            <h2 class="card-title font-weight-medium">{{ t.cv.references }}</h2>
             <div>
               {% assign entries = site.data.resume.references %}
               {% include cv/references.liquid %}

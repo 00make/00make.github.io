@@ -26,6 +26,9 @@ layout: default
     <p class="post-meta">
       {{ t.post.created_on }}
       {{ page.date | date: t.dates.format }}
+      · {{ t.reading_time.prefix }}
+      {% include blog_post_meta.liquid post=page variant='read_time' %}
+      {{ t.reading_time.suffix }}
       {% if page.author %}
         · {{ t.post.by -}}
         {{- page.author -}}
@@ -39,17 +42,25 @@ layout: default
     </p>
     <p class="post-tags">
       {% if url_beginning == '/blog/' %}
-        <a href="{{ year | prepend: '/blog/' | relative_url }}"> <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
+        <a href="{{ year | prepend: '/blog/' | relative_url }}">
+          {% include icon.liquid name='calendar' class='site-icon--sm' %}
+          {{ year }}
+        </a>
       {% else %}
-        <i class="fa-solid fa-calendar fa-sm"></i> {{ year }}
+        {% include icon.liquid name='calendar' class='site-icon--sm' %}
+        {{ year }}
       {% endif %}
       {% if tags != '' %}
         &nbsp; &middot; &nbsp;
         {% for tag in page.tags %}
           {% if url_beginning == '/blog/' %}
-            <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}"> <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}</a>
+            <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}">
+              {% include icon.liquid name='hashtag' class='site-icon--sm' %}
+              {{ tag -}}
+            </a>
           {% else %}
-            <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}
+            {% include icon.liquid name='hashtag' class='site-icon--sm' %}
+            {{ tag }}
           {% endif %}
           {% unless forloop.last %}
             &nbsp;
@@ -61,9 +72,13 @@ layout: default
         &nbsp; &middot; &nbsp;
         {% for category in page.categories %}
           {% if url_beginning == '/blog/' %}
-            <a href="{{ category | slugify | prepend: '/blog/category/' | relative_url }}"> <i class="fa-solid fa-tag fa-sm"></i> {{ category -}}</a>
+            <a href="{{ category | slugify | prepend: '/blog/category/' | relative_url }}">
+              {% include icon.liquid name='tag' class='site-icon--sm' %}
+              {{ category -}}
+            </a>
           {% else %}
-            <i class="fa-solid fa-tag fa-sm"></i> {{ category }}
+            {% include icon.liquid name='tag' class='site-icon--sm' %}
+            {{ category }}
           {% endif %}
           {% unless forloop.last %}
             &nbsp;
@@ -79,9 +94,18 @@ layout: default
         {% toc %}
       </div>
       <hr>
+    {% elsif page.toc != false and page.toc.sidebar == null %}
+      {% assign auto_toc_html = content | post_auto_toc %}
+      {% if auto_toc_html != '' %}
+        <nav id="table-of-contents" class="af-post-toc" aria-label="{{ t.post.toc_aria }}" data-pagefind-ignore>
+          <p class="af-post-toc__title">{{ t.post.toc_heading }}</p>
+          {{ auto_toc_html }}
+        </nav>
+        <hr>
+      {% endif %}
     {% endif %}
     <div id="markdown-content">
-      {{ content }}
+      {{ content | post_heading_anchors: t.post.heading_anchor_label }}
     </div>
   </article>
 
@@ -100,6 +124,8 @@ layout: default
     </div>
   {% endif %}
 
+  {% include post_navigation.liquid %}
+
   {% if site.related_blog_posts and site.related_blog_posts.enabled %}
     {% if page.related_posts == null or page.related_posts %}
       <div data-pagefind-ignore>
@@ -109,8 +135,17 @@ layout: default
   {% endif %}
 
   {% if site.plugins contains 'al_comments' %}
-    <div data-pagefind-ignore>
-      {% include plugins/al_comments.liquid %}
-    </div>
+    {% assign giscus_category_id = site.giscus.category_id | default: '' | strip %}
+    {% assign giscus_ready = false %}
+    {% if giscus_category_id != '' %}
+      {% unless giscus_category_id contains '_TODO' %}
+        {% assign giscus_ready = true %}
+      {% endunless %}
+    {% endif %}
+    {% if page.disqus_comments or giscus_ready %}
+      <div data-pagefind-ignore>
+        {% include plugins/al_comments.liquid %}
+      </div>
+    {% endif %}
   {% endif %}
 </div>

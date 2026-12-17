@@ -50,14 +50,15 @@
 }
 
 .pk-copy-btn--primary {
-  background: var(--global-theme-color, #2698ba);
-  border-color: var(--global-theme-color, #2698ba);
-  color: #fff;
+  background: var(--a11y-accent-bg, var(--global-theme-color, #2698ba));
+  border-color: var(--a11y-accent-bg, var(--global-theme-color, #2698ba));
+  color: var(--a11y-on-accent, #ffffff);
 }
 
 .pk-copy-btn--primary:hover,
 .pk-copy-btn--primary:focus-visible {
-  color: #fff;
+  border-color: var(--a11y-accent-bg, var(--global-theme-color, #2698ba));
+  color: var(--a11y-on-accent, #ffffff);
   opacity: 0.92;
 }
 
@@ -295,14 +296,15 @@
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
-  background: var(--global-theme-color, #2698ba);
-  color: #fff !important;
-  border: 1px solid var(--global-theme-color, #2698ba);
+  background: var(--a11y-accent-bg, var(--global-theme-color, #2698ba));
+  color: var(--a11y-on-accent, #ffffff) !important;
+  border: 1px solid var(--a11y-accent-bg, var(--global-theme-color, #2698ba));
   transition: opacity 0.15s ease;
 }
 
 .talks-cta-link:hover,
 .talks-cta-link:focus-visible {
+  color: var(--a11y-on-accent, #ffffff) !important;
   opacity: 0.9;
   text-decoration: none;
 }

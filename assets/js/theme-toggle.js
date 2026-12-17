@@ -31,23 +31,50 @@
     }
   };
 
-  const setSearchTheme = (theme) => {
-    const ninjaKeys = document.querySelector("ninja-keys");
-    if (!ninjaKeys) return;
-
-    if (theme === "dark") {
-      ninjaKeys.classList.add("dark");
-    } else {
-      ninjaKeys.classList.remove("dark");
-    }
+  const getCurrentThemeSetting = () => {
+    const setting =
+      typeof window.determineThemeSetting === "function"
+        ? window.determineThemeSetting()
+        : document.documentElement.getAttribute("data-theme-setting") || "system";
+    return setting === "dark" || setting === "light" || setting === "system" ? setting : "system";
   };
 
+  const updateThemeToggleState = (computedTheme) => {
+    const modeToggle = document.getElementById("light-toggle");
+    if (!modeToggle) return;
+
+    const themeSetting = getCurrentThemeSetting();
+    const resolvedTheme =
+      computedTheme ||
+      (typeof window.determineComputedTheme === "function"
+        ? window.determineComputedTheme()
+        : document.documentElement.getAttribute("data-theme") || "light");
+
+    const systemLabel = modeToggle.getAttribute("data-theme-label-system") || "跟随系统";
+    const lightLabel = modeToggle.getAttribute("data-theme-label-light") || "浅色";
+    const darkLabel = modeToggle.getAttribute("data-theme-label-dark") || "深色";
+    const resolvedLabel = resolvedTheme === "dark" ? darkLabel : lightLabel;
+
+    let modeLabel;
+    if (themeSetting === "system") {
+      modeLabel = `${systemLabel}·${resolvedLabel}`;
+    } else if (themeSetting === "dark") {
+      modeLabel = darkLabel;
+    } else {
+      modeLabel = lightLabel;
+    }
+
+    const ariaTemplate = modeToggle.getAttribute("data-theme-aria-template") || "切换明暗主题（当前：{mode}）";
+    const titleTemplate = modeToggle.getAttribute("data-theme-title-template") || "切换主题（当前：{mode}）";
+
+    modeToggle.setAttribute("aria-label", ariaTemplate.replace("{mode}", modeLabel));
+    modeToggle.setAttribute("title", titleTemplate.replace("{mode}", modeLabel));
+  };
   const applyTheme = () => {
     const theme = typeof window.determineComputedTheme === "function" ? window.determineComputedTheme() : "light";
 
     transTheme();
     setHighlight(theme);
-    setSearchTheme(theme);
 
     document.documentElement.setAttribute("data-theme", theme);
 
@@ -65,6 +92,8 @@
         background: getComputedStyle(document.documentElement).getPropertyValue("--global-bg-color") + "ee",
       });
     }
+
+    updateThemeToggleState(theme);
   };
 
   const setThemeSetting = (themeSetting) => {
@@ -78,10 +107,7 @@
   };
 
   const toggleThemeSetting = () => {
-    const themeSetting =
-      typeof window.determineThemeSetting === "function"
-        ? window.determineThemeSetting()
-        : document.documentElement.getAttribute("data-theme-setting") || "system";
+    const themeSetting = getCurrentThemeSetting();
 
     if (themeSetting === "system") {
       setThemeSetting("light");
@@ -99,6 +125,8 @@
   const bindThemeToggle = () => {
     const modeToggle = document.getElementById("light-toggle");
     if (!modeToggle) return;
+
+    updateThemeToggleState();
 
     modeToggle.addEventListener("click", () => {
       toggleThemeSetting();

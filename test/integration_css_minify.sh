@@ -73,11 +73,11 @@ if [ "${main_bytes}" -lt 1000 ]; then
   exit 1
 fi
 
-# site-overrides.css must be Sass-minified and smaller than the 14,620 B raw baseline
-# of the six legacy unminified local stylesheets.
+# site-overrides.css must be Sass-minified and smaller than the 28,661 B raw baseline
+# of the consolidated local stylesheets (custom-components.css + accessibility.css).
 overrides_bytes="$(wc -c <"${site_overrides_css}" 2>/dev/null || echo 0)"
-if [ "${overrides_bytes}" -lt 1000 ] || [ "${overrides_bytes}" -ge 14620 ]; then
-  echo "site-overrides.css size (${overrides_bytes} bytes) out of expected minified range (1000..14619)" >&2
+if [ "${overrides_bytes}" -lt 1000 ] || [ "${overrides_bytes}" -ge 28661 ]; then
+  echo "site-overrides.css size (${overrides_bytes} bytes) out of expected minified range (1000..28660)" >&2
   exit 1
 fi
 

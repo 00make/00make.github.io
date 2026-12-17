@@ -1,0 +1,28 @@
+{%- capture social_links_html -%}
+  {%- for social in site.data.socials -%}
+    {%- assign key = social[0] -%}
+    {%- assign value = social[1] -%}
+    {%- if key == 'email' and value and value != '' -%}
+      <a href="mailto:{{ value | encode_email }}" title="Email">{% include icon.liquid name='envelope' %}</a>
+    {%- elsif key == 'rss_icon' and value -%}
+      <a href="{{ '/feed.xml' | relative_url }}" title="RSS 订阅">{% include icon.liquid name='square-rss' %}</a>
+    {%- elsif value.url and value.url != '' -%}
+      {%- assign social_icon = value.icon | default: value.logo -%}
+      {%- assign social_title = value.title | default: key -%}
+      {%- if value.url contains '://' -%}
+        <a href="{{ value.url }}" title="{{ social_title }}" rel="external nofollow noopener" target="_blank">
+          {%- include icon.liquid name=social_icon -%}
+        </a>
+      {%- else -%}
+        <a href="{{ value.url | relative_url }}" title="{{ social_title }}">
+          {%- include icon.liquid name=social_icon -%}
+        </a>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if site.protect_email and site.plugins contains 'al_email_protect' -%}
+  {{ social_links_html | al_email_protect_html }}
+{%- else -%}
+  {{ social_links_html }}
+{%- endif -%}

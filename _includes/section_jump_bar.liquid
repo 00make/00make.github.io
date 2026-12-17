@@ -53,23 +53,23 @@
 
     .section-jump-bar__pill:hover,
     .section-jump-bar__pill:focus-visible {
-      color: var(--global-theme-color);
-      border-color: color-mix(in srgb, var(--global-theme-color) 48%, transparent);
-      background-color: color-mix(in srgb, var(--global-theme-color) 7%, transparent);
+      color: var(--a11y-accent-fg, var(--global-theme-color));
+      border-color: color-mix(in srgb, var(--a11y-accent-fg, var(--global-theme-color)) 48%, transparent);
+      background-color: color-mix(in srgb, var(--a11y-accent-fg, var(--global-theme-color)) 7%, transparent);
     }
 
     .section-jump-bar__pill--highlight {
       font-weight: 500;
-      color: var(--global-theme-color);
-      border-color: color-mix(in srgb, var(--global-theme-color) 48%, transparent);
-      background-color: color-mix(in srgb, var(--global-theme-color) 7%, transparent);
+      color: var(--a11y-accent-fg, var(--global-theme-color));
+      border-color: color-mix(in srgb, var(--a11y-accent-fg, var(--global-theme-color)) 48%, transparent);
+      background-color: color-mix(in srgb, var(--a11y-accent-fg, var(--global-theme-color)) 7%, transparent);
     }
 
     .section-jump-bar__pill.is-active {
       font-weight: 500;
-      color: var(--global-theme-color);
-      border-color: color-mix(in srgb, var(--global-theme-color) 58%, transparent);
-      background-color: color-mix(in srgb, var(--global-theme-color) 12%, transparent);
+      color: var(--a11y-accent-fg, var(--global-theme-color));
+      border-color: color-mix(in srgb, var(--a11y-accent-fg, var(--global-theme-color)) 58%, transparent);
+      background-color: color-mix(in srgb, var(--a11y-accent-fg, var(--global-theme-color)) 12%, transparent);
     }
 
     .post article h2[id],
@@ -127,13 +127,22 @@
         var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
         if (!links.length) return;
 
+        var navbar = document.getElementById('navbar');
+        var navH = 56;
+        var barH = 48;
+
         function syncNavbarOffset() {
-          var navbar = document.getElementById('navbar');
-          if (navbar) {
-            var h = Math.round(navbar.getBoundingClientRect().height);
-            if (h > 0) {
-              document.documentElement.style.setProperty('--jump-bar-top', h + 'px');
-            }
+          if (!navbar) {
+            navbar = document.getElementById('navbar');
+          }
+          var measuredNavH = navbar ? navbar.getBoundingClientRect().height : 0;
+          var measuredBarH = nav.getBoundingClientRect().height;
+          navH = measuredNavH > 0 ? measuredNavH : 56;
+          barH = measuredBarH || 48;
+
+          var roundedNavH = Math.round(measuredNavH);
+          if (roundedNavH > 0) {
+            document.documentElement.style.setProperty('--jump-bar-top', roundedNavH + 'px');
           }
         }
 
@@ -155,29 +164,34 @@
 
         if (!targets.length) return;
 
+        var currentActiveLink = nav.querySelector('.section-jump-bar__pill.is-active');
+
         function setActive(activeLink, scrollPill) {
-          links.forEach(function (link) {
-            var active = link === activeLink;
-            link.classList.toggle('is-active', active);
-            if (active) {
-              link.setAttribute('aria-current', 'location');
-            } else {
-              link.removeAttribute('aria-current');
-            }
-          });
+          if (activeLink === currentActiveLink) return;
+
+          var shouldScrollPill = false;
           if (scrollPill && track && activeLink && typeof activeLink.scrollIntoView === 'function') {
             var trackRect = track.getBoundingClientRect();
             var pillRect = activeLink.getBoundingClientRect();
-            if (pillRect.left < trackRect.left || pillRect.right > trackRect.right) {
-              activeLink.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
-            }
+            shouldScrollPill = pillRect.left < trackRect.left || pillRect.right > trackRect.right;
+          }
+
+          if (currentActiveLink) {
+            currentActiveLink.classList.remove('is-active');
+            currentActiveLink.removeAttribute('aria-current');
+          }
+          if (activeLink) {
+            activeLink.classList.add('is-active');
+            activeLink.setAttribute('aria-current', 'location');
+          }
+          currentActiveLink = activeLink || null;
+
+          if (shouldScrollPill) {
+            activeLink.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
           }
         }
 
         function updateActiveFromScroll() {
-          var navbar = document.getElementById('navbar');
-          var navH = navbar ? navbar.getBoundingClientRect().height : 56;
-          var barH = nav.getBoundingClientRect().height || 48;
           var threshold = navH + barH + 28;
           var current = targets[0];
 

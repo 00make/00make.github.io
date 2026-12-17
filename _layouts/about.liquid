@@ -50,7 +50,7 @@ layout: default
               target="_blank" rel="noopener noreferrer"
             {% endif %}
           >
-            {% if cta.icon %}<i class="{{ cta.icon }} mr-1" aria-hidden="true"></i>{% endif %}
+            {% if cta.icon %}{% include icon.liquid name=cta.icon class='mr-1' %}{% endif %}
             {{ cta.label }}
           </a>
         {% endfor %}
@@ -58,7 +58,7 @@ layout: default
     {% endif %}
     {% if page.social %}
       <div class="social hero-social text-left mt-2 mb-3">
-        <div class="contact-icons">{% social_links %}</div>
+        <div class="contact-icons">{% include social_links.liquid %}</div>
       </div>
     {% endif %}
   </header>
