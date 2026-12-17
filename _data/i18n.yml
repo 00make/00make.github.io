@@ -28,6 +28,12 @@ zh-CN:
     by: "作者："
     last_updated_on: "最后更新于"
     references: "参考文献"
+    previous_post: "上一篇"
+    next_post: "下一篇"
+    nav_aria: "文章上下篇导航"
+    heading_anchor_label: "小节链接"
+    toc_heading: "目录"
+    toc_aria: "文章目录"
   related_posts:
     heading: "喜欢这篇文章吗？"
     prompt: "接下来你可能还想阅读："

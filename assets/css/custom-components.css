@@ -727,3 +727,149 @@ html[data-theme="dark"] {
   color: var(--global-text-color-light);
   white-space: nowrap;
 }
+
+/* Post chronological Previous / Next navigation */
+.af-post-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--af-border-subtle);
+}
+
+.af-post-nav__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.9rem 1rem;
+  background-color: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  border: 1px solid var(--af-border-subtle);
+  border-radius: 0.5rem;
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.af-post-nav__link--prev {
+  grid-column: 1;
+  text-align: left;
+}
+
+.af-post-nav__link--next {
+  grid-column: 2;
+  text-align: right;
+  align-items: flex-end;
+}
+
+.af-post-nav__link:hover,
+.af-post-nav__link:focus-visible {
+  background-color: var(--af-surface-subtle);
+  border-color: var(--global-theme-color);
+  color: var(--global-text-color);
+  text-decoration: none;
+}
+
+.af-post-nav__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--af-muted-color);
+}
+
+.af-post-nav__title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--global-text-color);
+}
+
+.af-post-nav__link:hover .af-post-nav__title,
+.af-post-nav__link:focus-visible .af-post-nav__title {
+  color: var(--global-theme-color);
+}
+
+.af-post-nav__date {
+  font-size: 0.8125rem;
+  color: var(--af-muted-color);
+}
+
+@media (max-width: 639px) {
+  .af-post-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .af-post-nav__link--prev,
+  .af-post-nav__link--next {
+    grid-column: 1;
+    text-align: left;
+    align-items: flex-start;
+  }
+}
+
+/* purgecss start ignore */
+/* Heading permalink anchors inside #markdown-content */
+#markdown-content :is(h2, h3, h4) .af-heading-anchor {
+  display: inline-block;
+  margin-left: 0.35em;
+  padding: 0.05em 0.25em;
+  border-radius: 0.25rem;
+  color: var(--af-muted-color);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+#markdown-content :is(h2, h3, h4) .af-heading-anchor:hover,
+#markdown-content :is(h2, h3, h4) .af-heading-anchor:focus-visible {
+  color: var(--global-theme-color);
+  text-decoration: none;
+}
+
+/* Automatic post Table of Contents */
+.af-post-toc {
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--af-surface-subtle);
+  color: var(--global-text-color);
+  border: 1px solid var(--af-border-subtle);
+  border-radius: 0.5rem;
+}
+
+.af-post-toc__title {
+  margin: 0 0 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--global-text-color);
+}
+
+.af-post-toc ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.af-post-toc ul ul {
+  margin-top: 0.25rem;
+}
+
+.af-post-toc li {
+  margin: 0.25rem 0;
+  line-height: 1.5;
+}
+
+.af-post-toc a {
+  color: var(--global-text-color);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.af-post-toc a:hover,
+.af-post-toc a:focus-visible {
+  color: var(--global-theme-color);
+}
+/* purgecss end ignore */

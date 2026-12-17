@@ -14,7 +14,10 @@
   {% assign read_time_chars = stripped_text | size %}
   {% assign char_count = stripped_text | remove: '　' | size %}
 {% endif %}
-{% assign read_time_minutes = read_time_chars | divided_by: chars_per_minute | plus: 1 %}
+{%- assign read_time_minutes = read_time_chars | divided_by: chars_per_minute | plus: 1 -%}
+{%- if include.variant == 'read_time' -%}
+  {{- read_time_minutes -}}
+{%- else -%}
 {% assign post_lang = post.lang | default: 'zh' | downcase %}
 {% if post_lang contains 'en' %}
   {% assign post_lang_label = 'EN' %}
@@ -48,3 +51,4 @@
     {% endif %}
   {% endif %}
 </p>
+{%- endif -%}

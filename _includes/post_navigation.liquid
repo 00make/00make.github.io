@@ -1,0 +1,68 @@
+{% assign t = site.data.i18n[site.lang] | default: site.data.i18n['zh-CN'] %}
+{% if page.previous or page.next %}
+  <nav class="af-post-nav" aria-label="{{ t.post.nav_aria }}" data-pagefind-ignore>
+    {% if page.previous %}
+      {% if page.previous.redirect == blank %}
+        {% assign prev_href = page.previous.url | relative_url %}
+        {% assign prev_external = false %}
+      {% elsif page.previous.redirect contains '://' %}
+        {% assign prev_href = page.previous.redirect %}
+        {% assign prev_external = true %}
+      {% else %}
+        {% assign prev_href = page.previous.redirect | relative_url %}
+        {% assign prev_external = false %}
+      {% endif %}
+      <a
+        class="af-post-nav__link af-post-nav__link--prev"
+        href="{{ prev_href }}"
+        rel="prev{% if prev_external %} noopener noreferrer{% endif %}"
+        {% if prev_external %}
+          target="_blank"
+        {% endif %}
+      >
+        <span class="af-post-nav__label">
+          <span aria-hidden="true">&larr;</span>
+          {{ t.post.previous_post }}
+        </span>
+        <span class="af-post-nav__title">{{ page.previous.title }}</span>
+        {% if page.previous.date %}
+          <time class="af-post-nav__date" datetime="{{ page.previous.date | date: '%Y-%m-%d' }}">
+            {{ page.previous.date | date: t.dates.format }}
+          </time>
+        {% endif %}
+      </a>
+    {% endif %}
+
+    {% if page.next %}
+      {% if page.next.redirect == blank %}
+        {% assign next_href = page.next.url | relative_url %}
+        {% assign next_external = false %}
+      {% elsif page.next.redirect contains '://' %}
+        {% assign next_href = page.next.redirect %}
+        {% assign next_external = true %}
+      {% else %}
+        {% assign next_href = page.next.redirect | relative_url %}
+        {% assign next_external = false %}
+      {% endif %}
+      <a
+        class="af-post-nav__link af-post-nav__link--next"
+        href="{{ next_href }}"
+        rel="next{% if next_external %} noopener noreferrer{% endif %}"
+        {% if next_external %}
+          target="_blank"
+        {% endif %}
+      >
+        <span class="af-post-nav__label">
+          {{ t.post.next_post }}
+          <span aria-hidden="true">&rarr;</span>
+        </span>
+        <span class="af-post-nav__title">{{ page.next.title }}</span>
+        {% if page.next.date %}
+          <time class="af-post-nav__date" datetime="{{ page.next.date | date: '%Y-%m-%d' }}">
+            {{ page.next.date | date: t.dates.format }}
+          </time>
+        {% endif %}
+      </a>
+    {% endif %}
+  </nav>
+{% endif %}

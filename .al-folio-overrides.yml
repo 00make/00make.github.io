@@ -132,5 +132,5 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _layouts/post.liquid
     upstream_sha256: b70376c20e97692e319650efd8db6e224439f4ea3257bc32a04b3299d54ad94b
-    local_sha256: 84f8f44a3614b0e932908dcf6e4e883adbb1c3a65a8bf39c189ec9d44c5329f5
+    local_sha256: 0e796d5ac80e54c4780acab1a1e3c7f84520ea9a2926bfe5ee956a5042c8f15d
     acknowledged_at: "2026-12-17"
