@@ -34,6 +34,13 @@ on:
       - "test/integration_upgrade_cli.sh"
       - ".github/workflows/upgrade-check.yml"
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   upgrade-check:
     runs-on: ubuntu-latest

@@ -6,12 +6,6 @@
   {% if site.enable_bing_verification %}
     <meta name="msvalidate.01" content="{{ site.bing_site_verification }}">
   {% endif %}
-  <!--
-    Avoid warning on Google Chrome Error with Permissions-Policy header:
-    Origin trial controlled feature not enabled: 'interest-cohort'.
-    see https://stackoverflow.com/a/75119417
-  -->
-  <meta http-equiv="Permissions-Policy" content="interest-cohort=()">
 {% endif %}
 
 {% capture author_name %}{{ site.first_name }}{% if site.middle_name %} {{ site.middle_name }}{% endif %} {{ site.last_name }}{% endcapture %}
@@ -19,7 +13,6 @@
 <!-- Standard metadata -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
 <title>
   {% if site.title == 'blank' %}
     {% capture title %}{{ author_name }}{% endcapture %}
@@ -248,7 +241,7 @@
         "@type": "{% if is_blog_post %}BlogPosting{% else %}WebSite{% endif %}",
         "description": {% if page.description %}{{ page.description | jsonify }}{% elsif site.description %}{{ site.description | jsonify }}{% else %}""{% endif %},
         "headline": {% if page.title %}{{ page.title | jsonify }}{% else %}{{ site.title | jsonify }}{% endif %},
-        {% if sameaslinks != blank %}
+        {% if sameaslinks.size > 0 %}
         "sameAs": {{ sameaslinks | jsonify }},
         {% endif %}
         "name": {{ author_name | strip | jsonify }},
