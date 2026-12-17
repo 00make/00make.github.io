@@ -339,6 +339,19 @@ html[data-theme="dark"] {
   border-color: var(--af-info-accent);
 }
 
+.btn-outline-secondary {
+  color: var(--af-neutral-text);
+  border: 1px solid var(--af-neutral-border);
+  background-color: transparent;
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus {
+  color: var(--af-neutral-text);
+  background-color: var(--af-neutral-bg);
+  border-color: var(--af-neutral-accent);
+}
+
 .af-actions {
   display: flex;
   flex-wrap: wrap;
