@@ -13,3 +13,8 @@ assets/proof/MANIFEST.tsv
 assets/rendercv/design.yaml
 assets/rendercv/locale.yaml
 assets/rendercv/settings.yaml
+assets/rendercv/rendercv_output/*
+
+# WebP-eligible mirrors of legacy/img/portfolio/* required by jekyll-imagemagick
+# and _includes/card_image.liquid (legacy/ stays outside imagemagick.input_directories)
+assets/img/legacy/*
