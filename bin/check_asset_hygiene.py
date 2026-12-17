@@ -43,8 +43,6 @@ SOURCE_DIRS = (
 TEXT_EXTS = (".html", ".css", ".js", ".json")
 IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".gif", ".tiff", ".JPG", ".JPEG", ".PNG")
 TALKS_DIR_PREFIX = "assets/pdf/talks/"
-LEGACY_WEBP_MIRROR_PREFIX = "assets/img/legacy/"
-LEGACY_PORTFOLIO_PREFIX = "legacy/img/portfolio/"
 PPT_EXTS = (".pptx", ".ppt")
 TALKS_PAGE_REL = "_pages/talks.md"
 
@@ -56,7 +54,9 @@ CSS_URL_PAT = re.compile(r'url\(\s*["\']?([^"\')\s]+)["\']?\s*\)', re.I)
 QUOTED_PATH_PAT = re.compile(r'["\'](/?(?:assets|legacy)/[^"\']+)["\']')
 MD_LINK_PAT = re.compile(r'\]\((/?(?:assets|legacy)/[^)]+)\)')
 UNQUOTED_PATH_PAT = re.compile(r'/?(?:assets|legacy)/[^\s"\'<>()\\;,]+')
-WEBP_VARIANT_PAT = re.compile(r"^(assets/img/.+)-(?:480|800|1400)\.webp$")
+WEBP_VARIANT_PAT = re.compile(
+    r"^((?:assets/img|legacy/img/portfolio)/.+)-(?:480|800|1400)\.webp$"
+)
 CARD_OPEN_PAT = re.compile(
     r'<div\b[^>]*\bclass\s*=\s*["\'][^"\']*\bcard\b[^"\']*["\'][^>]*>', re.I
 )
@@ -253,42 +253,16 @@ def compute_reachable(repo: str, site_dir: str | None, all_files: set[str]) -> s
     return reachable
 
 
-def is_legacy_webp_mirror_pair(paths: list[str]) -> bool:
-    """True when paths is an intentional 2-file mirror between assets/img/legacy/<name>
-    (required by jekyll-imagemagick for responsive WebP generation) and
-    legacy/img/portfolio/<name> (referenced by the archived legacy/index.html)."""
-    if len(paths) != 2:
-        return False
-    a, b = sorted(paths)
-    if not (
-        a.startswith(LEGACY_WEBP_MIRROR_PREFIX)
-        and b.startswith(LEGACY_PORTFOLIO_PREFIX)
-    ):
-        return False
-    name_a = a[len(LEGACY_WEBP_MIRROR_PREFIX) :]
-    name_b = b[len(LEGACY_PORTFOLIO_PREFIX) :]
-    return "/" not in name_a and name_a == name_b
-
-
-def find_duplicates(
-    repo: str, all_files: set[str], allowlist: list[str] | None = None
-) -> dict[str, list[str]]:
-    patterns = allowlist or []
+def find_duplicates(repo: str, all_files: set[str]) -> dict[str, list[str]]:
     by_hash: dict[str, list[str]] = defaultdict(list)
     for rel in sorted(all_files):
-        if patterns and is_allowlisted(rel, patterns):
-            continue
         p = os.path.join(repo, rel)
         h = hashlib.sha256()
         with open(p, "rb") as f:
             for chunk in iter(lambda: f.read(65536), b""):
                 h.update(chunk)
         by_hash[h.hexdigest()].append(rel)
-    return {
-        h: fs
-        for h, fs in by_hash.items()
-        if len(fs) > 1 and not is_legacy_webp_mirror_pair(fs)
-    }
+    return {h: fs for h, fs in by_hash.items() if len(fs) > 1}
 
 
 def find_pptx_without_pdf(all_files: set[str]) -> list[str]:
@@ -418,7 +392,9 @@ def main() -> int:
     allowlisted_used = sorted(
         f for f in (all_files - reachable) if is_allowlisted(f, allowlist)
     )
-    duplicates = find_duplicates(repo, all_files, allowlist)
+    duplicates = find_duplicates(
+        repo, {f for f in all_files if not is_allowlisted(f, allowlist)}
+    )
     pptx_without_pdf = find_pptx_without_pdf(all_files)
     pptx_only_talk_cards = find_pptx_only_talk_cards(repo)
 

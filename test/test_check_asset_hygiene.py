@@ -160,13 +160,11 @@ class TestPptxPreviewHygiene(unittest.TestCase):
             self.assertEqual(payload_pass["pptx_without_pdf_count"], 0)
             self.assertEqual(payload_pass["pptx_only_talk_cards_count"], 0)
 
-    def test_find_duplicates_ignores_allowlisted_and_legacy_webp_mirror_pairs(self) -> None:
+    def test_cli_ignores_allowlisted_duplicates(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             files = {
                 "assets/img/prof_pic.jpg": b"profile-photo-bytes",
                 "assets/rendercv/rendercv_output/prof_pic.jpg": b"profile-photo-bytes",
-                "assets/img/legacy/award.jpg": b"legacy-award-bytes",
-                "legacy/img/portfolio/award.jpg": b"legacy-award-bytes",
                 "assets/img/awards/dup.jpg": b"real-dup-bytes",
                 "assets/img/press/dup.jpg": b"real-dup-bytes",
             }
@@ -176,11 +174,29 @@ class TestPptxPreviewHygiene(unittest.TestCase):
                 with open(full, "wb") as fh:
                     fh.write(content)
 
-            all_files = set(files.keys())
-            allowlist = ["assets/rendercv/rendercv_output/*"]
-            dups = self.mod.find_duplicates(tmp, all_files, allowlist)
+            pages_dir = os.path.join(tmp, "_pages")
+            site_dir = os.path.join(tmp, "_site")
+            gh_dir = os.path.join(tmp, ".github")
+            os.makedirs(pages_dir)
+            os.makedirs(site_dir)
+            os.makedirs(gh_dir)
+            with open(os.path.join(gh_dir, "asset-hygiene-allowlist.txt"), "w", encoding="utf-8") as fh:
+                fh.write("assets/rendercv/rendercv_output/*\n")
+            with open(os.path.join(pages_dir, "index.md"), "w", encoding="utf-8") as fh:
+                fh.write(
+                    "![p](/assets/img/prof_pic.jpg) ![a](/assets/img/awards/dup.jpg) ![b](/assets/img/press/dup.jpg)\n"
+                )
+
+            res = subprocess.run(
+                [sys.executable, HYGIENE_PY, "--repo", tmp, "--site", site_dir, "--json"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res.returncode, 1)
+            payload = json.loads(res.stdout)
             self.assertEqual(
-                list(dups.values()),
+                payload["duplicates"],
                 [["assets/img/awards/dup.jpg", "assets/img/press/dup.jpg"]],
             )
 
