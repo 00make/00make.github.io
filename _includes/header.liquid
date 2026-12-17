@@ -119,8 +119,11 @@
           {% if site.pagefind_search or site.search_enabled %}
             <!-- Search -->
             <li class="nav-item">
-              <button id="search-toggle" type="button" title="全站搜索 (Ctrl/Cmd+K)" aria-label="打开全站搜索">
-                <span class="nav-link"><span id="search-shortcut-hint">ctrl k</span> <i class="fa-solid fa-magnifying-glass"></i></span>
+              <button id="search-toggle" type="button" title="全站搜索 (Ctrl/Cmd+K)">
+                <span class="sr-only">Open search </span>
+                <span class="nav-link"
+                  ><span id="search-shortcut-hint">ctrl k</span> <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i
+                ></span>
               </button>
             </li>
           {% endif %}
