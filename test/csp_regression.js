@@ -180,7 +180,13 @@ function auditBuiltHtml() {
     assert.ok(!scriptSrc.includes("'unsafe-eval'"), `script-src must not contain 'unsafe-eval' in ${rel}`);
     assert.ok(!scriptSrc.includes("'unsafe-hashes'"), `script-src must not contain 'unsafe-hashes' in ${rel}`);
     assert.ok(!scriptSrc.includes("https:"), `script-src must not contain wildcard https: in ${rel}`);
-    for (const origin of ["'self'", "https://cdn.jsdelivr.net", "https://badge.dimensions.ai", "https://d1bxh8uas1mnw7.cloudfront.net"]) {
+    for (const origin of [
+      "'self'",
+      "https://cdn.jsdelivr.net",
+      "https://badge.dimensions.ai",
+      "https://d1bxh8uas1mnw7.cloudfront.net",
+      "https://giscus.app",
+    ]) {
       assert.ok(scriptSrc.includes(origin), `script-src missing ${origin} in ${rel}`);
     }
     assert.ok(
@@ -189,10 +195,16 @@ function auditBuiltHtml() {
     );
 
     for (const directiveName of ["style-src", "font-src"]) {
-      const tokens = directives.get(directiveName) || [];
-      assert.ok(!tokens.includes("https:"), `${directiveName} must not contain wildcard https: in ${rel}`);
-      for (const origin of ["https://cdn.jsdelivr.net", "https://fonts.googleapis.com", "https://fonts.gstatic.com"]) {
-        assert.ok(tokens.includes(origin), `${directiveName} missing ${origin} in ${rel}`);
+      const tokenSet = new Set(directives.get(directiveName) || []);
+      assert.ok(!tokenSet.has("https:"), `${directiveName} must not contain wildcard https: in ${rel}`);
+      const requiredOrigins = [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com",
+        "https://fonts.gstatic.com",
+        ...(directiveName === "style-src" ? ["https://giscus.app"] : []),
+      ];
+      for (const origin of requiredOrigins) {
+        assert.ok(tokenSet.has(origin), `${directiveName} missing ${origin} in ${rel}`);
       }
     }
 
