@@ -36,27 +36,20 @@ nav: false
         return;
       }
 
-      const ui = new window.PagefindUI({
+      const pageOverrides = {
         element: "#search",
-        showSubResults: true,
-        showImages: false,
-        showEmptyFilters: false,
         openFilters: ["类型"],
-        resetStyles: false,
         translations: {
           placeholder: "输入中英文关键词，如：代码的重量、NVIDIA Hackathon、人民网、媒体资料包、VLA...",
-          clear_search: "清空",
-          load_more: "加载更多结果",
-          search_label: "全站搜索",
           filters_label: "按内容类型筛选",
-          zero_results: "未找到与 [SEARCH_TERM] 相关的内容",
-          many_results: "找到 [COUNT] 条与 [SEARCH_TERM] 相关的结果",
-          one_result: "找到 1 条与 [SEARCH_TERM] 相关的结果",
-          alt_search: "未找到 [SEARCH_TERM]，以下展示 [DIFFERENT_TERM] 的结果",
-          search_suggestion: "未找到 [SEARCH_TERM]，试试搜索以下关键词：",
-          searching: "正在搜索 [SEARCH_TERM]...",
         },
-      });
+      };
+      const options =
+        window.SitePagefindConfig && typeof window.SitePagefindConfig.createOptions === "function"
+          ? window.SitePagefindConfig.createOptions(pageOverrides)
+          : pageOverrides;
+
+      const ui = new window.PagefindUI(options);
 
       const params = new URLSearchParams(window.location.search);
       const initialQuery = params.get("q");
