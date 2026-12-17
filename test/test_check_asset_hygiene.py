@@ -160,6 +160,30 @@ class TestPptxPreviewHygiene(unittest.TestCase):
             self.assertEqual(payload_pass["pptx_without_pdf_count"], 0)
             self.assertEqual(payload_pass["pptx_only_talk_cards_count"], 0)
 
+    def test_find_duplicates_ignores_allowlisted_and_legacy_webp_mirror_pairs(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            files = {
+                "assets/img/prof_pic.jpg": b"profile-photo-bytes",
+                "assets/rendercv/rendercv_output/prof_pic.jpg": b"profile-photo-bytes",
+                "assets/img/legacy/award.jpg": b"legacy-award-bytes",
+                "legacy/img/portfolio/award.jpg": b"legacy-award-bytes",
+                "assets/img/awards/dup.jpg": b"real-dup-bytes",
+                "assets/img/press/dup.jpg": b"real-dup-bytes",
+            }
+            for rel, content in files.items():
+                full = os.path.join(tmp, rel)
+                os.makedirs(os.path.dirname(full), exist_ok=True)
+                with open(full, "wb") as fh:
+                    fh.write(content)
+
+            all_files = set(files.keys())
+            allowlist = ["assets/rendercv/rendercv_output/*"]
+            dups = self.mod.find_duplicates(tmp, all_files, allowlist)
+            self.assertEqual(
+                list(dups.values()),
+                [["assets/img/awards/dup.jpg", "assets/img/press/dup.jpg"]],
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

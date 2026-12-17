@@ -41,6 +41,8 @@ jobs:
           sudo apt-get update && sudo apt-get install -y imagemagick
           export JEKYLL_ENV=production
           bundle exec jekyll build
+      - name: Build Pagefind search index
+        run: npx --yes pagefind --site _site
       - name: Check static asset hygiene
         run: python3 bin/check_asset_hygiene.py --site _site
       - name: Check internal links
