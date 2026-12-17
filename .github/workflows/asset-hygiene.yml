@@ -34,23 +34,23 @@ jobs:
         with:
           ruby-version: "3.3"
           bundler-cache: true
-      - name: Setup Node
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: ".node-version"
       - name: Setup Python
         uses: actions/setup-python@v7
         with:
           python-version: "3.13"
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: ".node-version"
       - name: Install ImageMagick and build site
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick
           export JEKYLL_ENV=production
           bundle exec jekyll build
-      - name: Check static asset hygiene
-        run: python3 bin/check_asset_hygiene.py --site _site
       - name: Build Pagefind search index
         run: npx --yes pagefind --site _site
+      - name: Check static asset hygiene
+        run: python3 bin/check_asset_hygiene.py --site _site
       - name: Check internal links
         run: bash bin/check_internal_links.sh _site
       - name: Check press page external links
