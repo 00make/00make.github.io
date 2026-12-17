@@ -6,7 +6,7 @@ overrides:
     gem_version: 1.0.2
     upstream_path: templates/cv/render.liquid
     upstream_sha256: eaff444ab8d7407008e422ecc4be3c56c586fe2397951d54dbfb6aef7fc2eac0
-    local_sha256: e7819a586dc1239389688f2eeede838ac55f0cc8b5afebc73ced9ba3dd372b9b
+    local_sha256: 9aec979e2c22eea95c1b1267467fbe7a966c4932bb74ebe04d764e8a9ee255bc
     acknowledged_at: "2026-12-17"
   _includes/figure.liquid:
     owner: al_folio_core
@@ -27,14 +27,14 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _includes/head.liquid
     upstream_sha256: 4e49d3921c880e78cab0158eeca453794c97f5ba26d0f494695fa793e56303a6
-    local_sha256: 358c7eac237f1adeab94bd382e7cf7b7752965192f7f5a1fbdf65dd482446af8
+    local_sha256: 844daae4d03edd2540ca5f43723301e2163dfd0b6cff656620778fab9d394f1c
     acknowledged_at: "2026-12-17"
   _includes/header.liquid:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: _includes/header.liquid
     upstream_sha256: c8663513baded68d9fa5fbe4d6363a976535bbe201efe5138243d0ff03101058
-    local_sha256: 4f4b7593aee82f85f91f85aad02eda128badf11203aba0dda08776ea4ea557ff
+    local_sha256: 0567bc9ed6cfdc0f1e8f9eaab429a4539367052d78fdb089a8b6a05f1319d9f3
     acknowledged_at: "2026-12-17"
   _includes/latest_posts.liquid:
     owner: al_folio_core
@@ -69,14 +69,14 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _includes/projects.liquid
     upstream_sha256: b824fbc63e1fe9cda6280f482ec51db4e6fcbfbbf4e27f55e728664dab9d4f6e
-    local_sha256: 5450a0b4f1cc9c903e9a7184c7b8cffdeaf1eef600f7893240b2b20bac3e4f48
+    local_sha256: 4299e204b459677cfe535735b0bdb291b36170c501d7e22597ab32fa5ae60a75
     acknowledged_at: "2026-12-17"
   _includes/projects_horizontal.liquid:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: _includes/projects_horizontal.liquid
     upstream_sha256: 0e15e46185ab819e275d2e435afc9d2896e373f6c874dcf624dcbc51d2f98e59
-    local_sha256: e00ef8e71ef86e87e65ac0750031fafa45f9e0d277527d8f1728531fb32c4159
+    local_sha256: 7125a24baa083617c5a45312a5aa22d7ec112a74df8cd480b783d330b6a1e456
     acknowledged_at: "2026-12-17"
   _includes/related_posts.liquid:
     owner: al_folio_core
@@ -97,14 +97,14 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _layouts/about.liquid
     upstream_sha256: 2c28eb83b71fe65f252202c11f0b4a19a9b6f1faccdc870b4f91c4ea51d0c6f1
-    local_sha256: 3343e5dbe79690f4a017bcba7a9a4f84da670ceee17f6eaf58e78db8ccdb6d61
+    local_sha256: 735d49509ed5404ecbc3caa800ea21dc657c5297b1250804cb7e40b3425d8ef6
     acknowledged_at: "2026-12-17"
   _layouts/archive.liquid:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: _layouts/archive.liquid
     upstream_sha256: e0a3ad4c44093a67b885f497de53cb65e46890485723e7c3c6afb5dd939baaf0
-    local_sha256: b834a34a5e8a6ba9645e065633baed99324d19855dc000fa30325d7b2879c5b5
+    local_sha256: 39630b5fc39c9b41ff168dab4f17ef0c678c6f29f99c655eed88b7eaa5fbfb08
     acknowledged_at: "2026-12-17"
   _layouts/cv.liquid:
     owner: al_folio_core
@@ -132,5 +132,5 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _layouts/post.liquid
     upstream_sha256: b70376c20e97692e319650efd8db6e224439f4ea3257bc32a04b3299d54ad94b
-    local_sha256: 0e796d5ac80e54c4780acab1a1e3c7f84520ea9a2926bfe5ee956a5042c8f15d
+    local_sha256: 90e5851a8d9fa3b4906b71039171d392eb17e9d99dc8b3a7f73ac73c4a49c9a6
     acknowledged_at: "2026-12-17"

@@ -4,7 +4,26 @@
   "use strict";
 
   var RESET_MS = 2000;
+  var SVG_NS = "http://www.w3.org/2000/svg";
   var resetTimers = new WeakMap();
+  var originalNodes = new WeakMap();
+
+  function createCheckIcon() {
+    var svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("class", "site-icon");
+    svg.setAttribute("viewBox", "0 0 448 512");
+    svg.setAttribute("fill", "currentColor");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+
+    var path = document.createElementNS(SVG_NS, "path");
+    path.setAttribute(
+      "d",
+      "M434.8 70.1c14.3 10.4 17.5 30.4 7.1 44.7l-256 352c-5.5 7.6-14 12.3-23.4 13.1s-18.5-2.7-25.1-9.3l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l101.5 101.5 234-321.7c10.4-14.3 30.4-17.5 44.7-7.1z"
+    );
+    svg.appendChild(path);
+    return svg;
+  }
 
   function announce(message) {
     var live = document.getElementById("pk-copy-live-region");
@@ -102,11 +121,19 @@
   }
 
   function showCopiedState(button) {
-    if (!button.dataset.originalHtml) {
-      button.dataset.originalHtml = button.innerHTML;
+    if (!originalNodes.has(button)) {
+      var saved = [];
+      for (var i = 0; i < button.childNodes.length; i += 1) {
+        saved.push(button.childNodes[i].cloneNode(true));
+      }
+      originalNodes.set(button, saved);
     }
     var copiedLabel = button.getAttribute("data-copied-label") || "已复制";
-    button.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> ' + copiedLabel;
+    while (button.firstChild) {
+      button.removeChild(button.firstChild);
+    }
+    button.appendChild(createCheckIcon());
+    button.appendChild(document.createTextNode(" " + copiedLabel));
     button.classList.add("is-copied");
     announce(copiedLabel);
 
@@ -115,8 +142,14 @@
       clearTimeout(prevTimer);
     }
     var timer = setTimeout(function () {
-      if (button.dataset.originalHtml) {
-        button.innerHTML = button.dataset.originalHtml;
+      var saved = originalNodes.get(button);
+      if (saved) {
+        while (button.firstChild) {
+          button.removeChild(button.firstChild);
+        }
+        for (var j = 0; j < saved.length; j += 1) {
+          button.appendChild(saved[j].cloneNode(true));
+        }
       }
       button.classList.remove("is-copied");
       resetTimers.delete(button);

@@ -30,7 +30,7 @@ pagination:
       <h2>{{ site.blog_description }}</h2>
     </div>
     <a class="blog-header-bar__rss" href="/feed.xml" aria-label="RSS 订阅">
-      <i class="fa-solid fa-rss fa-sm" aria-hidden="true"></i>
+      {% include icon.liquid name='rss' class='site-icon--sm' %}
       <span>RSS 订阅</span>
     </a>
   </div>
@@ -53,7 +53,7 @@ pagination:
 
   <nav class="blog-year-nav" aria-label="按年份快速跳转归档">
     <div class="blog-year-nav__track">
-      <span class="blog-year-nav__label"><i class="fa-solid fa-calendar fa-sm" aria-hidden="true"></i> 年份归档</span>
+      <span class="blog-year-nav__label">{% include icon.liquid name='calendar' class='site-icon--sm' %} 年份归档</span>
       {% for post_year in post_years %}
         <a class="blog-year-nav__pill" href="{{ post_year | prepend: '/blog/' | append: '/' | relative_url }}">{{ post_year }}</a>
       {% endfor %}
@@ -68,15 +68,15 @@ pagination:
   <details class="blog-topic-drawer">
     <summary class="blog-topic-drawer__summary">
       <span class="blog-topic-drawer__title">展开全部主题与分类 ({{ total_topics_count }})</span>
-      <i class="fa-solid fa-chevron-down fa-xs blog-topic-drawer__chevron" aria-hidden="true"></i>
+      {% include icon.liquid name='chevron-down' class='site-icon--xs blog-topic-drawer__chevron' %}
     </summary>
     <div class="tag-category-list blog-topic-drawer__content">
       <ul class="p-0 m-0">
-        {% include blog_taxonomy_links.liquid items=site.display_tags base_path='/blog/tag/' icon_class='fa-solid fa-hashtag fa-sm' variant='list' %}
+        {% include blog_taxonomy_links.liquid items=site.display_tags base_path='/blog/tag/' icon_name='hashtag' variant='list' %}
         {% if display_categories_count > 0 and display_tags_count > 0 %}
           <li aria-hidden="true">&bull;</li>
         {% endif %}
-        {% include blog_taxonomy_links.liquid items=site.display_categories base_path='/blog/category/' icon_class='fa-solid fa-tag fa-sm' variant='list' %}
+        {% include blog_taxonomy_links.liquid items=site.display_categories base_path='/blog/category/' icon_name='tag' variant='list' %}
       </ul>
     </div>
   </details>
@@ -97,7 +97,7 @@ pagination:
 <div class="col-md-12">
 <div class="card-body">
 <div class="float-right">
-<i class="fa-solid fa-thumbtack fa-xs"></i>
+{% include icon.liquid name='thumbtack' class='site-icon--xs' %}
 </div>
 <h3 class="card-title text-lowercase">{{ post.title }}</h3>
 <p class="card-text">{{ post.description }}</p>
@@ -196,16 +196,16 @@ pagination:
       {% include blog_post_meta.liquid post=post variant='list' char_count=char_count read_time_chars=read_time_chars %}
       <p class="post-tags">
         <a href="{{ year | prepend: '/blog/' | append: '/' | relative_url }}">
-          <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
+          {% include icon.liquid name='calendar' class='site-icon--sm' %} {{ year }} </a>
 
           {% if tags != "" %}
           &nbsp; &middot; &nbsp;
-            {% include blog_taxonomy_links.liquid items=post.tags base_path='/blog/tag/' icon_class='fa-solid fa-hashtag fa-sm' variant='inline' %}
+            {% include blog_taxonomy_links.liquid items=post.tags base_path='/blog/tag/' icon_name='hashtag' variant='inline' %}
           {% endif %}
 
           {% if categories != "" %}
           &nbsp; &middot; &nbsp;
-            {% include blog_taxonomy_links.liquid items=post.categories base_path='/blog/category/' icon_class='fa-solid fa-tag fa-sm' variant='inline' %}
+            {% include blog_taxonomy_links.liquid items=post.categories base_path='/blog/category/' icon_name='tag' variant='inline' %}
           {% endif %}
     </p>
 

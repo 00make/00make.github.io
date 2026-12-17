@@ -408,6 +408,40 @@ p.af-metric-value {
   gap: 1rem;
 }
 
+/* Inline SVG icons (replaces FontAwesome / Academicons / Scholar Icons webfonts) */
+.site-icon {
+  display: inline-block;
+  height: 1em;
+  width: auto;
+  vertical-align: -0.125em;
+  fill: currentColor;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.site-icon--sm {
+  height: 0.875em;
+  vertical-align: -0.1em;
+}
+
+.site-icon--xs {
+  height: 0.75em;
+  vertical-align: -0.08em;
+}
+
+.social .contact-icons a svg.site-icon {
+  width: auto;
+  height: 1em;
+  margin-bottom: 0;
+  color: var(--global-text-color);
+  transition: color 0.2s ease-in-out;
+}
+
+.social .contact-icons a:hover svg.site-icon,
+.social .contact-icons a:focus-visible svg.site-icon {
+  color: var(--global-theme-color);
+}
+
 /* Prevent long URLs in article content from overflowing narrow mobile viewports */
 .post article a {
   overflow-wrap: anywhere;

@@ -53,11 +53,6 @@
   >
 {% endif %}
 
-<!-- Icons -->
-{% if site.plugins contains 'al_icons' %}
-  {% capture al_icons_styles %}{% include plugins/al_icons_styles.liquid %}{% endcapture %}
-  {{ al_icons_styles | replace: '<link defer ', '<link ' }}
-{% endif %}
 {% if site.third_party_libraries.google_fonts.url.fonts and site.third_party_libraries.google_fonts.url.fonts != '' %}
   <link
     rel="stylesheet"

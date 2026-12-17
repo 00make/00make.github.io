@@ -42,7 +42,7 @@
         </a>
       {% elsif site.enable_navbar_social %}
         <!-- Social Icons -->
-        <div class="navbar-brand social">{% social_links %}</div>
+        <div class="navbar-brand social">{% include social_links.liquid %}</div>
       {% endif %}
       <!-- Navbar Toggle -->
       <button
@@ -184,8 +184,8 @@
               >
                 <span class="sr-only">{{ t.nav.search_aria }}</span>
                 <span class="nav-link"
-                  ><span id="search-shortcut-hint" aria-hidden="true">ctrl k</span> <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i
-                ></span>
+                  ><span id="search-shortcut-hint" aria-hidden="true">ctrl k</span> {% include icon.liquid name='magnifying-glass' -%}
+                </span>
               </button>
             </li>
           {% endif %}
@@ -203,9 +203,9 @@
                 data-theme-label-light="{{ t.nav.theme_mode_light }}"
                 data-theme-label-dark="{{ t.nav.theme_mode_dark }}"
               >
-                <i class="fa-half-sun-moon" id="light-toggle-system" aria-hidden="true"></i>
-                <i class="fa-solid fa-moon" id="light-toggle-dark" aria-hidden="true"></i>
-                <i class="fa-solid fa-sun" id="light-toggle-light" aria-hidden="true"></i>
+                {% include icon.liquid name='half-sun-moon' id='light-toggle-system' %}
+                {% include icon.liquid name='moon' id='light-toggle-dark' %}
+                {% include icon.liquid name='sun' id='light-toggle-light' %}
               </button>
             </li>
           {% endif %}

@@ -111,7 +111,7 @@
           class="cv-pdf-btn"
           aria-label="{{ t.cv.download_pdf | default: '下载 PDF 简历' }}"
         >
-          <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+          {% include icon.liquid name='file-pdf' %}
           <span>下载 PDF 简历</span>
         </a>
       {% endif %}

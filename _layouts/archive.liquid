@@ -5,13 +5,22 @@ layout: default
 <div class="post">
   <header class="post-header">
     {% if page.type == 'categories' %}
-      <h1 class="post-title"><i class="fa-solid fa-tag fa-sm"></i> {{ page.title }}</h1>
+      <h1 class="post-title">
+        {% include icon.liquid name='tag' class='site-icon--sm' %}
+        {{ page.title }}
+      </h1>
       <p class="post-description">{{ t.archive.category_description }}</p>
     {% elsif page.type == 'year' %}
-      <h1 class="post-title"><i class="fa-solid fa-calendar fa-sm"></i> {{ page.date | date: '%Y' }}</h1>
+      <h1 class="post-title">
+        {% include icon.liquid name='calendar' class='site-icon--sm' %}
+        {{ page.date | date: '%Y' }}
+      </h1>
       <p class="post-description">{{ t.archive.year_description }}</p>
     {% elsif page.type == 'tags' %}
-      <h1 class="post-title"><i class="fa-solid fa-hashtag fa-sm"></i> {{ page.title }}</h1>
+      <h1 class="post-title">
+        {% include icon.liquid name='hashtag' class='site-icon--sm' %}
+        {{ page.title }}
+      </h1>
       <p class="post-description">{{ t.archive.tag_description }}</p>
     {% endif %}
   </header>

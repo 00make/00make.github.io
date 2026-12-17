@@ -37,7 +37,10 @@
       <span class="blog-longform-badge">长文</span>
     {%- endif %}
     &nbsp; &middot; &nbsp;
-    <a href="{{ year | prepend: '/blog/' | append: '/' | relative_url }}"> <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
+    <a href="{{ year | prepend: '/blog/' | append: '/' | relative_url }}">
+      {% include icon.liquid name='calendar' class='site-icon--sm' %}
+      {{ year }}
+    </a>
   {% else %}
     {{ t.reading_time.prefix }}
     {{ read_time_minutes }}

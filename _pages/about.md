@@ -20,16 +20,16 @@ social: true
 hero_ctas:
   - label: 项目作品
     url: /projects/
-    icon: fa-solid fa-code
+    icon: code
   - label: 技术演讲
     url: /talks/
-    icon: fa-solid fa-microphone
+    icon: microphone
   - label: 媒体资料包
     url: /press/#press-kit
-    icon: fa-solid fa-newspaper
+    icon: newspaper
   - label: 个人简历
     url: /cv/
-    icon: fa-solid fa-file-lines
+    icon: file-lines
 
 announcements:
   enabled: true
