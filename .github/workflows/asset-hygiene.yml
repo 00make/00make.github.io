@@ -27,11 +27,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: "3.3"
-          bundler-cache: true
+      - name: Setup site toolchain
+        uses: ./.github/actions/setup-site-toolchain
       - name: Setup Python
         uses: actions/setup-python@v7
         with:
