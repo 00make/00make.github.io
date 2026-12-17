@@ -1,11 +1,28 @@
 {% assign img_path = include.path | remove: '.jpg' | remove: '.jpeg' | remove: '.png' | remove: '.tiff' | remove: '.gif' %}
-{% assign parts = include.path | split: '.' %}
-{% assign ext = parts.last %}
+{% assign clean_path = include.path | default: '' | strip %}
+{% assign first_char = clean_path | slice: 0, 1 %}
+{% if first_char == '/' %}
+  {% assign clean_path = clean_path | remove_first: '/' %}
+{% endif %}
+{% assign parts = clean_path | split: '.' %}
+{% assign ext = parts.last | downcase %}
+{% assign ext_dot = ext | prepend: '.' %}
 {% assign resolved_width = include.width | default: '' %}
 {% assign resolved_height = include.height | default: '' %}
 {% if resolved_width == '' and resolved_height == '' and include.path %}
   {% assign resolved_width = include.path | image_width %}
   {% assign resolved_height = include.path | image_height %}
+{% endif %}
+{% assign in_imagemagick_dir = false %}
+{% if site.imagemagick.enabled and site.imagemagick.input_formats contains ext_dot %}
+  {% for dir in site.imagemagick.input_directories %}
+    {% assign dir_len = dir | size %}
+    {% assign path_prefix = clean_path | slice: 0, dir_len %}
+    {% if path_prefix == dir %}
+      {% assign in_imagemagick_dir = true %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
 {% endif %}
 
 <figure
@@ -22,16 +39,12 @@
       See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
       https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
     -->
-    {% if site.imagemagick.enabled %}
+    {% if in_imagemagick_dir %}
       {% unless include.avoid_scaling %}
         <source
           class="responsive-img-srcset"
-          {% if ext == 'gif' or ext == 'jpeg' or ext == 'jpg' or ext == 'png' or ext == 'tiff' %}
-            srcset="{% for i in site.imagemagick.widths %}{{ img_path | relative_url }}-{{ i }}.webp {{ i }}w,{% endfor %}"
-            type="image/webp"
-          {% else %}
-            srcset="{{ include.path | relative_url }}"
-          {% endif %}
+          srcset="{% for i in site.imagemagick.widths %}{{ img_path | relative_url }}-{{ i }}.webp {{ i }}w{% unless forloop.last %}, {% endunless %}{% endfor %}"
+          type="image/webp"
           {% if include.sizes %}
             sizes="{{ include.sizes }}"
           {% else %}
