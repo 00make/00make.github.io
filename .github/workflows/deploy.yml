@@ -68,7 +68,7 @@ jobs:
       - name: Build Pagefind search index 🔍
         run: npx --yes pagefind --site _site
       - name: Link Checker 🔗
-        uses: lycheeverse/lychee-action@v2.9.0
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           fail: true
           # only check local links; remap only a single-segment baseurl prefix
