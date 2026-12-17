@@ -1,0 +1,7 @@
+/* Accessibility overrides for WCAG 2.2 SC 2.5.8 Target Size (Minimum) */
+#toc-sidebar .toc-link {
+  min-height: 24px;
+  min-width: 24px;
+  margin: 0.125rem 0;
+  padding: 0.25rem 0.25rem 0.25rem 0.4rem;
+}

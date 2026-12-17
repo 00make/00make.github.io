@@ -18,9 +18,9 @@
           target="_blank"
           rel="noopener noreferrer"
           class="float-right"
-          aria-label="PDF"
+          aria-label="{{ t.cv.download_pdf | default: '下载 PDF 简历' }}"
         >
-          <i class="fa-solid fa-file-pdf"></i>
+          <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
         </a>
       {% endif %}
     </h1>

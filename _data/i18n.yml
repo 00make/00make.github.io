@@ -44,6 +44,7 @@ zh-CN:
     impressum: "法律声明"
     last_updated: "最后更新于："
   cv:
+    download_pdf: "下载 PDF 简历"
     contact_information: "基本信息"
     name: "姓名"
     professional_title: "头衔"
