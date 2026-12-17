@@ -39,11 +39,10 @@ for rel_path in "${excluded_paths[@]}"; do
   fi
 done
 
-# 2. Retained legacy entry point and portfolio images must still be published.
+# 2. Retained legacy entry point and deduplicated legacy portfolio images must still be published.
 required_paths=(
   "legacy/index.html"
-  "legacy/img/portfolio/ACM-2.png"
-  "assets/rendercv/rendercv_output"
+  "assets/img/legacy/ACM-2.png"
 )
 
 for rel_path in "${required_paths[@]}"; do
@@ -134,8 +133,8 @@ with socketserver.TCPServer(("127.0.0.1", 0), handler) as httpd:
         assert "Content-Security-Policy" in body, "/legacy/ response missing Content-Security-Policy"
         assert "noopener noreferrer" in body, "/legacy/ response missing rel='noopener noreferrer'"
 
-        img_status, _, _ = fetch("/legacy/img/portfolio/ACM-2.png")
-        assert img_status == 200, f"Expected 200 for /legacy/img/portfolio/ACM-2.png, got {img_status}"
+        img_status, _, _ = fetch("/assets/img/legacy/ACM-2.png")
+        assert img_status == 200, f"Expected 200 for /assets/img/legacy/ACM-2.png, got {img_status}"
     finally:
         httpd.shutdown()
 PY

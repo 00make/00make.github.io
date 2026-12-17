@@ -1,6 +1,27 @@
 name: Asset hygiene check
 
 on:
+  push:
+    branches:
+      - master
+      - main
+    paths:
+      - "assets/**"
+      - "legacy/**"
+      - "_pages/**"
+      - "_posts/**"
+      - "_projects/**"
+      - "_news/**"
+      - "_data/**"
+      - "_includes/**"
+      - "_layouts/**"
+      - "_sass/**"
+      - "_bibliography/**"
+      - "_config.yml"
+      - "bin/check_asset_hygiene.py"
+      - "bin/check_internal_links.sh"
+      - ".github/asset-hygiene-allowlist.txt"
+      - ".github/workflows/asset-hygiene.yml"
   pull_request:
     branches:
       - master
@@ -13,6 +34,9 @@ on:
       - "_projects/**"
       - "_news/**"
       - "_data/**"
+      - "_includes/**"
+      - "_layouts/**"
+      - "_sass/**"
       - "_bibliography/**"
       - "_config.yml"
       - "bin/check_asset_hygiene.py"
@@ -21,19 +45,26 @@ on:
       - ".github/workflows/asset-hygiene.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   asset-hygiene:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
           ruby-version: "3.3"
           bundler-cache: true
       - name: Setup Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
       - name: Install ImageMagick and build site
@@ -41,6 +72,8 @@ jobs:
           sudo apt-get update && sudo apt-get install -y imagemagick
           export JEKYLL_ENV=production
           bundle exec jekyll build
+      - name: Build Pagefind search index
+        run: npx --yes pagefind --site _site
       - name: Check static asset hygiene
         run: python3 bin/check_asset_hygiene.py --site _site
       - name: Check internal links
