@@ -1,0 +1,157 @@
+<script>
+  window.alFolio = {
+    compatBootstrap: {{ site.al_folio.compat.bootstrap.enabled | default: false | jsonify }}
+  };
+</script>
+
+<!-- Core navigation/runtime scripts -->
+<script src="{{ '/assets/js/nav-toggle.js' | relative_url | bust_file_cache }}"></script>
+{% if site.al_folio.compat.bootstrap.enabled %}
+  <script src="{{ '/assets/js/bootstrap-compat.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}
+
+{% if site.enable_masonry %}
+  <!-- Masonry & imagesLoaded -->
+  <script
+    defer
+    src="{{ site.third_party_libraries.masonry.url.js }}"
+    integrity="{{ site.third_party_libraries.masonry.integrity.js }}"
+    crossorigin="anonymous"
+  ></script>
+  <script
+    defer
+    src="{{ site.third_party_libraries.imagesloaded.url.js }}"
+    integrity="{{ site.third_party_libraries.imagesloaded.integrity.js }}"
+    crossorigin="anonymous"
+  ></script>
+  <script defer src="{{ '/assets/js/masonry.js' | relative_url | bust_file_cache }}" type="text/javascript"></script>
+{% endif %}
+
+{% if site.plugins contains 'al_charts' %}
+  <!-- Charts and Diagrams -->
+  {% include plugins/al_charts_scripts.liquid %}
+{% endif %}
+
+{% if page.calendar %}
+  <!-- Calendar setup -->
+  <script defer src="{{ '/assets/js/calendar-setup.js' | relative_url | bust_file_cache }}" type="text/javascript"></script>
+{% endif %}
+
+{% if site.plugins contains 'al_math' %}
+  <!-- Math and Tikzjax -->
+  {% include plugins/al_math_scripts.liquid %}
+{% endif %}
+
+{% if page.typograms %}
+  <!-- Typograms -->
+  <script src="{{ '/assets/js/typograms.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}
+
+<!-- Tooltips & popovers runtime -->
+<script src="{{ '/assets/js/tooltips-setup.js' | relative_url | bust_file_cache }}"></script>
+
+{% if page.pretty_table and site.al_folio.compat.bootstrap.enabled %}
+  <!-- Bootstrap Table -->
+  <!-- Bootstrap Table doesn't go well with diff2html -->
+  <script
+    defer
+    src="{{ site.third_party_libraries.bootstrap-table.url.js }}"
+    integrity="{{ site.third_party_libraries.bootstrap-table.integrity.js }}"
+    crossorigin="anonymous"
+  ></script>
+{% endif %}
+{% if page.pretty_table and site.al_folio.compat.bootstrap.enabled != true %}
+  <script defer src="{{ '/assets/js/table-engine.js' | relative_url | bust_file_cache }}" type="text/javascript"></script>
+{% endif %}
+
+{% if page.toc and page.toc.sidebar %}
+  <!-- Tocbot -->
+  <script
+    defer
+    src="{{ site.third_party_libraries.tocbot.url.js }}"
+    integrity="{{ site.third_party_libraries.tocbot.integrity.js }}"
+    crossorigin="anonymous"
+  ></script>
+{% endif %}
+
+<!-- Load Common JS -->
+<script src="{{ '/assets/js/no_defer.js' | relative_url | bust_file_cache }}"></script>
+<script defer src="{{ '/assets/js/common.js' | relative_url | bust_file_cache }}"></script>
+<script defer src="{{ '/assets/js/copy_code.js' | relative_url | bust_file_cache }}" type="text/javascript"></script>
+
+<!-- Jupyter Open External Links New Tab -->
+<script defer src="{{ '/assets/js/jupyter_new_tab.js' | relative_url | bust_file_cache }}"></script>
+
+<!-- Badges -->
+{% if site.enable_publication_badges.altmetric %}
+  <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+{% endif %}
+{% if site.enable_publication_badges.dimensions %}
+  <script async src="https://badge.dimensions.ai/badge.js"></script>
+{% endif %}
+
+{% if site.enable_cookie_consent and site.plugins contains 'al_cookie' %}
+  <!-- Cookie Consent -->
+  {% include plugins/al_cookie_scripts.liquid %}
+{% endif %}
+{% if site.plugins contains 'al_analytics' %}
+  <!-- Analytics -->
+  {% include plugins/al_analytics_scripts.liquid %}
+{% endif %}
+
+{% if site.plugins contains 'al_img_tools' %}
+  <!-- Image Features -->
+  {% include plugins/al_img_tools_scripts.liquid %}
+{% endif %}
+
+{% if site.enable_progressbar %}
+  <!-- Scrolling Progress Bar -->
+  <script defer src="{{ '/assets/js/progress-bar.js' | relative_url | bust_file_cache }}" type="text/javascript"></script>
+{% endif %}
+
+{% if page.tabs %}
+  <!-- Jekyll Tabs -->
+  <script src="{{ '/assets/js/tabs.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}
+
+{% if site.back_to_top %}
+  <!-- Back to Top -->
+  {% assign back_to_top_js = site.third_party_libraries['vanilla-back-to-top'].url.js
+    | default: 'https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js'
+  %}
+  {% assign back_to_top_integrity = site.third_party_libraries['vanilla-back-to-top'].integrity.js %}
+  {% if back_to_top_integrity %}
+    <script src="{{ back_to_top_js }}" integrity="{{ back_to_top_integrity }}" crossorigin="anonymous"></script>
+  {% else %}
+    <script src="{{ back_to_top_js }}"></script>
+  {% endif %}
+  <script>
+    addBackToTop();
+  </script>
+{% endif %}
+
+{% if site.pagefind_search %}
+  <!-- Lazy Pagefind Search Modal Trigger -->
+  <script defer src="{{ '/assets/js/pagefind-modal.js' | relative_url | bust_file_cache }}"></script>
+{% elsif site.search_enabled %}
+  <!-- Search -->
+  {% if site.plugins contains 'al_search' %}
+    {% include plugins/al_search_assets.liquid %}
+  {% endif %}
+{% endif %}
+
+{% if site.newsletter.enabled %}
+  {% if site.plugins contains 'al_newsletter' %}
+    {% include plugins/al_newsletter_scripts.liquid %}
+  {% endif %}
+{% endif %}
+
+{% if site.protect_email and site.plugins contains 'al_email_protect' %}
+  <!-- Email obfuscation -->
+  {% include plugins/al_email_protect_scripts.liquid %}
+{% endif %}
+
+{% if page.marimo and site.plugins contains 'al_marimo' %}
+  <!-- Marimo notebooks -->
+  {% include plugins/al_marimo_scripts.liquid %}
+{% endif %}

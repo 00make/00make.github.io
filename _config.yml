@@ -7,11 +7,11 @@ first_name: 张振尧
 middle_name:
 last_name:
 contact_note: >
-  合作、演讲邀请与媒体采访，欢迎通过微信或媒体资料包联络。
+  合作、演讲邀请与媒体采访，欢迎通过邮箱、微信或<a href="/press/#press-kit">媒体资料包</a>联络。
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   张振尧，具身智能全栈工程师、机器人开发者生态布道者。NVIDIA Hackathon 年度总决赛冠军。
 footer_text: >
-  © 2026 张振尧 · 零零后科技 CEO<br>合作与媒体采访见
+  零零后科技 CEO<br>合作与媒体采访见
   <a href="/press/#press-kit">媒体资料包</a> · <a href="/privacy/">隐私政策</a> · <a href="/">关于</a> ·
   <a href="/feed.xml"><i class="fa-solid fa-rss fa-sm" aria-hidden="true"></i> RSS 订阅</a> · 站点基于
   <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> 构建
@@ -37,7 +37,7 @@ repo_theme_dark: dark # https://github.com/stats-organization/github-stats-exten
 # `user@host` and no `mailto:` for harvesters to scrape, and clicking one copies
 # it to the clipboard instead of opening a mail client.
 # See "Protecting email addresses from scrapers" in docs/CUSTOMIZE.md.
-protect_email: false
+protect_email: true
 
 # Off by default: the free public github-profile-trophy instance is disabled
 # (its Vercel deployment answers HTTP 402 / DEPLOYMENT_DISABLED), so every trophy
@@ -76,12 +76,6 @@ al_folio:
       enabled: true
     distill:
       enabled: true
-  compat:
-    bootstrap:
-      enabled: false
-      support_window: v1.0-v1.2
-      deprecates_in: v1.3
-      removed_in: v2.0
   upgrade:
     channel: stable
     auto_apply_safe_fixes: false
@@ -98,10 +92,11 @@ al_folio:
 
 navbar_fixed: true
 footer_fixed: true
-search_enabled: true
-socials_in_search: true
-posts_in_search: true
-bib_search: true
+search_enabled: false
+pagefind_search: true
+socials_in_search: false
+posts_in_search: false
+bib_search: false
 
 # Dimensions
 max_width: 930px
@@ -165,10 +160,6 @@ giscus:
   light_theme: light # name of the light color scheme (preferred works well with al-folio light mode)
   emit_metadata: 0
   lang: zh-CN
-
-# Disqus comments (DEPRECATED)
-disqus_shortname: false # put your disqus shortname
-# https://help.disqus.com/en/articles/1717111-what-s-a-shortname
 
 # External sources.
 external_sources: []
@@ -256,71 +247,11 @@ exclude:
   # `/requirements.txt` were all publicly reachable).
   - test/
   - requirements.txt
-  # Archived unreferenced assets moved out of `assets/img/`, `assets/proof/`,
-  # and `assets/pdf/` so they stay intact in git without bloating `_site/` or
-  # triggering wasted `jekyll-imagemagick` WebP transcoding. To re-enable an
-  # asset, move it back to its active `assets/` directory.
-  - archive/
   # Build-only metadata and RenderCV config/output kept at their original paths
   # for `bin/build_journal_posts.py`, `bin/ingest_screened_images.py`, and
-  # `.github/workflows/render-cv.yml`, but not served as part of `_site/`.
+  # `.github/workflows/render-cv.yml`, but never served publicly in `_site/`.
   - assets/proof/MANIFEST.tsv
   - assets/rendercv/
-  # Unused copies, alternate themes, source maps, and unreferenced assets in
-  # `legacy/`. `legacy/index.html`, `legacy/css/style.css`, `legacy/js/main.js`,
-  # and all `/legacy/img/portfolio/` & `legacy/lib/` files referenced by the
-  # live site remain published. To re-enable any file, delete its line here.
-  - legacy/index1.html
-  - legacy/blog-single.html
-  - legacy/robots.txt
-  - legacy/2020qnfwgj.pdf
-  - legacy/2020青年服务国家表彰名单.pdf
-  - legacy/Participation certificate - Zhenyao.pdf
-  - legacy/2020yxsjtd.png
-  - legacy/shsjjj.jpg
-  - legacy/css/scss-files.txt
-  - legacy/css/style-green.css
-  - legacy/css/style-orange.css
-  - legacy/css/style-purple.css
-  - legacy/css/style-red.css
-  - legacy/css/style-sky-blue.css
-  - legacy/lib/**/*.map
-  - legacy/lib/popper/popper.min.js.map.json
-  - legacy/lib/animate/animate.css
-  - legacy/lib/bootstrap/css/bootstrap.css
-  - legacy/lib/bootstrap/js/bootstrap.js
-  - legacy/lib/counterup/jquery.counterup.min.js
-  - legacy/lib/easing/easing.js
-  - legacy/lib/font-awesome/css/font-awesome.css
-  - legacy/lib/font-awesome/fonts/FontAwesome.otf
-  - legacy/lib/ionicons/css/ionicons.css
-  - legacy/lib/lightbox/css/lightbox.css
-  - legacy/lib/lightbox/js/lightbox.js
-  - legacy/lib/owlcarousel/LICENSE
-  - legacy/lib/owlcarousel/owl.carousel.js
-  - legacy/lib/owlcarousel/assets/ajax-loader.gif
-  - legacy/lib/owlcarousel/assets/owl.carousel.css
-  - legacy/lib/owlcarousel/assets/owl.theme.default.css
-  - legacy/lib/owlcarousel/assets/owl.theme.default.min.css
-  - legacy/lib/owlcarousel/assets/owl.theme.green.css
-  - legacy/lib/owlcarousel/assets/owl.theme.green.min.css
-  - legacy/lib/typed/typed.js
-  - legacy/img/bilibili.jpg
-  - legacy/img/head0.png
-  - legacy/img/intro-bg - Copy.jpg
-  - legacy/img/qqzone.jpg
-  - legacy/img/weibo.png
-  - legacy/img/portfolio/00-open.png
-  - legacy/img/portfolio/00-zero.jpg
-  - legacy/img/portfolio/2021gcxl.jpg
-  - legacy/img/portfolio/2021rzjd.jpg
-  - legacy/img/portfolio/2021rzsd.jpg
-  - legacy/img/portfolio/b-phone.jpg
-  - legacy/img/portfolio/ccf-pass.jpg
-  - legacy/img/portfolio/cet-4-pass.png
-  - legacy/img/portfolio/erp-2-broken.jpg
-  - legacy/img/portfolio/gzh-1.png
-  - legacy/img/portfolio/star-UP.jpg
 keep_files:
   - CNAME
   - .nojekyll
@@ -333,7 +264,6 @@ plugins:
   - jekyll-3rd-party-libraries
   - jekyll-archives-v2
   - jekyll-cache-bust
-  - jekyll-email-protect
   - jekyll-feed
   - jekyll-get-json
   - jekyll-imagemagick
@@ -357,7 +287,6 @@ plugins:
   - al_folio_cv
   - al_folio_distill
   - al_folio_upgrade
-  - al_folio_bootstrap_compat
   - al_cookie
   - al_analytics
   - al_citations
@@ -640,7 +569,7 @@ third_party_libraries:
     version: "5.5.0"
   google_fonts:
     url:
-      fonts: "https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&display=swap"
+      fonts: "https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700&display=swap"
   highlightjs:
     integrity:
       css:

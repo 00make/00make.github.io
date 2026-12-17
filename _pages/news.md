@@ -1,6 +1,6 @@
 ---
 layout: page
-title: 动态
+title: 最新动态
 permalink: /news/
 ---
 

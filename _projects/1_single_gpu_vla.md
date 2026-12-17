@@ -8,7 +8,7 @@ category: 具身智能
 related_publications: false
 ---
 
-### 🌟 项目背景与核心痛点
+## 🌟 项目背景与核心痛点
 
 高校实验室与个人开发者在具身智能（Embodied AI）研究中，往往面临严重的算力瓶颈——缺乏 8 卡高端服务器，无法对大规模 Vision-Language-Action (VLA) 模型进行本地微调与真实机械臂部署。
 
@@ -16,7 +16,7 @@ related_publications: false
 
 ---
 
-### ⚡ 核心技术方案与突破
+## ⚡ 核心技术方案与突破
 
 - **极限显存优化**：
   - 引入 8-bit AdamW 优化器，显存占用直降 50%
@@ -31,7 +31,7 @@ related_publications: false
 
 ---
 
-### 🔗 开源与相关资源
+## 🔗 开源与相关资源
 
 - **开源代码**：[GitHub - 00make](https://github.com/00make)
 - **数据集**：HuggingFace 机械臂轨迹数据集

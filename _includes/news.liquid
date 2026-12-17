@@ -1,3 +1,4 @@
+{% assign t = site.data.i18n[site.lang] | default: site.data.i18n['zh-CN'] %}
 <div class="news">
   {% if site.news != blank %}
     {% assign news_size = site.news | size %}
@@ -16,7 +17,7 @@
         {% endif %}
         {% for item in news limit: news_limit %}
           <tr>
-            <th scope="row" style="width: 20%">{{ item.date | date: '%Y-%m-%d' }}</th>
+            <th scope="row" style="width: 20%">{{ item.date | date: t.dates.short_format }}</th>
             <td>
               {% if item.inline %}
                 {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
@@ -29,6 +30,6 @@
       </table>
     </div>
   {% else %}
-    <p>暂无动态</p>
+    <p>{{ t.news.empty }}</p>
   {% endif %}
 </div>
