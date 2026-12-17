@@ -104,6 +104,12 @@ Build and run a new docker image using:
 docker compose up --build
 ```
 
+The container runs as a non-root user (`UID`/`GID` `1000` by default). On Linux hosts where your user or group ID differs from `1000`, pass your host IDs as build arguments so the container can write to the bind-mounted workspace without `Errno::EACCES` permission errors:
+
+```bash
+USERID=$(id -u) GROUPID=$(id -g) docker compose up --build
+```
+
 > If you want to update jekyll, install new ruby packages, etc., all you have to do is build the image again using `--force-recreate` argument at the end of the previous command! It will download Ruby and Jekyll and install all Ruby packages again from scratch.
 
 If you want to use a specific docker version, you can do so by changing the version tag to `your_version` in `docker-compose.yml` (for example, `image: amirpourmand/al-folio:v1.0.0`). Plugin patch releases do not require a new starter Docker image unless the starter wiring, lockfile, Dockerfile, or image build inputs change.

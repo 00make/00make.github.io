@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+{% assign t = site.data.i18n[site.lang] | default: site.data.i18n['zh-CN'] %}
 <div class="post">
   <header class="post-header">
     <h1 class="post-title">
@@ -12,6 +13,54 @@ layout: default
       {% endif %}
     </h1>
     <p class="desc">{{ page.subtitle }}</p>
+    {% if page.hero_ctas or page.social %}
+      <style>
+        .hero-cta-bar {
+          gap: 0.5rem;
+        }
+        .hero-cta-bar .btn {
+          margin: 0;
+          padding: 0.35rem 0.75rem;
+          font-size: 0.875rem;
+          line-height: 1.4;
+        }
+        .hero-social .contact-icons {
+          font-size: 1.75rem;
+          line-height: 1.4;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.85rem;
+        }
+        .hero-cta-bar .btn:focus-visible,
+        .hero-social .contact-icons a:focus-visible,
+        a.card:focus-visible {
+          outline: 2px solid var(--global-theme-color);
+          outline-offset: 2px;
+        }
+      </style>
+    {% endif %}
+    {% if page.hero_ctas %}
+      <nav class="hero-cta-bar d-flex flex-wrap align-items-center mt-3 mb-2" aria-label="快捷导航">
+        {% for cta in page.hero_ctas %}
+          <a
+            href="{{ cta.url | relative_url }}"
+            class="btn btn-outline-primary"
+            {% if cta.external %}
+              target="_blank" rel="noopener noreferrer"
+            {% endif %}
+          >
+            {% if cta.icon %}<i class="{{ cta.icon }} mr-1" aria-hidden="true"></i>{% endif %}
+            {{ cta.label }}
+          </a>
+        {% endfor %}
+      </nav>
+    {% endif %}
+    {% if page.social %}
+      <div class="social hero-social text-left mt-2 mb-3">
+        <div class="contact-icons">{% social_links %}</div>
+      </div>
+    {% endif %}
   </header>
 
   <article>
@@ -44,7 +93,7 @@ layout: default
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
       <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
+        <a href="{{ '/news/' | relative_url }}" style="color: inherit">{{ t.about.news }}</a>
       </h2>
       {% include news.liquid limit=true %}
     {% endif %}
@@ -52,7 +101,7 @@ layout: default
     <!-- Latest posts -->
     {% if page.latest_posts and page.latest_posts.enabled %}
       <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
+        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">{{ t.about.latest_posts }}</a>
       </h2>
       {% include latest_posts.liquid %}
     {% endif %}
@@ -60,16 +109,14 @@ layout: default
     <!-- Selected papers -->
     {% if page.selected_papers %}
       <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
+        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">{{ t.about.selected_publications }}</a>
       </h2>
       {% include selected_papers.liquid %}
     {% endif %}
 
     <!-- Social -->
-    {% if page.social %}
+    {% if page.social and site.contact_note %}
       <div class="social">
-        <div class="contact-icons">{% social_links %}</div>
-
         <div class="contact-note">{{ site.contact_note }}</div>
       </div>
     {% endif %}
