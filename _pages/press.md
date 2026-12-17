@@ -83,6 +83,30 @@ _styles: |
     outline: 2px solid var(--global-theme-color);
     outline-offset: 2px;
   }
+
+  .press-outlet-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.6rem;
+    margin-top: 0.25rem;
+    border-radius: 0.375rem;
+    border: 1px solid var(--global-divider-color);
+    background-color: var(--global-card-bg-color);
+    color: var(--global-text-color);
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.4;
+    vertical-align: middle;
+  }
+
+  .press-retrieval-note {
+    display: inline-block;
+    margin-left: 0.45rem;
+    color: var(--global-text-color-light);
+    font-size: 0.875rem;
+    vertical-align: middle;
+  }
 </style>
 
 <div class="press-top-jump">
@@ -146,7 +170,7 @@ _styles: |
 - **报道主题**：**《在程序和建模中精进，在求真与务实中探索——北京化工大学创业者张振尧的奋斗记》**
 - **发布时间**：2020.10
 - **核心内容**：北化新闻网与国家大学科技园深度长篇特写，系统回顾张振尧从大一创立“新干线”解决师生电子设备痛点、成立零零后科技入选中关村高新技术企业，到带着科研扎根安徽乡村、以自研“屋必安”系统为 4,784 户建档立卡贫困户建立住房档案并落实 985 户低保户危房改造，助力石台县退出贫困县序列的求真务实创业奋斗历程。
-- **报道出处**：<a href="https://news.buct.edu.cn/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary af-mt-1"><i class="fa-solid fa-arrow-up-right-from-square"></i> 查看北化官方奋斗记专访</a>
+- **报道出处**：<span class="press-outlet-badge"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> 北京化工大学新闻网 · 2020.10</span><span class="press-retrieval-note">未附稳定直达原文链接，可按下方<a href="#press-retrieval-guide">检索指引</a>定位或联系索取存档</span>
 
 ---
 
@@ -186,7 +210,7 @@ _styles: |
 
 - **报道主题**：**《人形机器人商业化冰火两重天：一线创业者的租赁与应用实录》**
 - **报道切入**：结合张振尧在四足机器狗与人形机器人租赁、多机型二次开发测试中的真实一线数据，深度剖析机器人订单闲置率、技术泡沫与场景真实落地的痛点。
-- **报道出处**：<a href="https://www.tmtpost.com/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary af-mt-1"><i class="fa-solid fa-arrow-up-right-from-square"></i> 阅读钛媒体深度专稿</a>
+- **报道出处**：<span class="press-outlet-badge"><i class="fa-regular fa-newspaper" aria-hidden="true"></i> 钛媒体 (TMTPost)</span><span class="press-retrieval-note">未附稳定直达原文链接，可按下方<a href="#press-retrieval-guide">检索指引</a>定位或联系索取存档</span>
 
 ---
 
@@ -226,7 +250,7 @@ _styles: |
 
 - **报道主题**：**《具身前沿：小鹏机器人 IRON 核心技术及专利整理》**
 - **核心内容**：系统剖析人形机器人机械关节自由度、驱动拓扑、传感器选型及相关发明专利布局。
-- **报道出处**：<a href="https://www.bjnews.com.cn/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary af-mt-1"><i class="fa-solid fa-arrow-up-right-from-square"></i> 阅读新京报前沿深度拆解</a>
+- **报道出处**：<span class="press-outlet-badge"><i class="fa-regular fa-newspaper" aria-hidden="true"></i> 新京报</span><span class="press-retrieval-note">未附稳定直达原文链接，可按下方<a href="#press-retrieval-guide">检索指引</a>定位或联系索取存档</span>
 
 ---
 
@@ -261,7 +285,7 @@ _styles: |
 - **形式**：线下具身智能体验会 & 录播对话
 - **分享主题**：**《具身智能的深水区：从玩家到开发者，我为什么要给机器狗写 SDK？》**
 - **核心内容**：分享从多本体玩家到开发 Agent-OS、封装底层运动控制 API 的心路历程。
-- **播客收听**：<a href="https://www.xiaoyuzhoufm.com/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary af-mt-1"><i class="fa-solid fa-podcast"></i> 小宇宙播客收听</a>
+- **播客收听**：<span class="press-outlet-badge"><i class="fa-solid fa-podcast" aria-hidden="true"></i> 小宇宙 · 脑放电波</span><span class="press-retrieval-note">未附稳定单集直达链接，可按下方<a href="#press-retrieval-guide">检索指引</a>在小宇宙 App 内检索收听</span>
 
 ---
 
@@ -414,16 +438,20 @@ _styles: |
 
 ---
 
-### 🔎 检索指引（供媒体与研究者定位原文）
+<h3 id="press-retrieval-guide">🔎 检索指引（供媒体与研究者定位原文）</h3>
 
-| 想要定位的报道                                  | 建议检索方式                                                                                                       |
-| :---------------------------------------------- | :----------------------------------------------------------------------------------------------------------------- |
-| 央视财经《消费主张》WAIC 报道                   | 已核证转载页见上方第 2 条（光明网，2026-07-27，注明节目 7 月 20 日播出）；央视网栏目页检索「消费主张 WAIC 小红书」 |
-| 极客公园 / 少数派 / 张江发布                    | 极客公园站内搜「小红书 黑客松」；少数派搜「黑客松 具身」；「张江发布」微信公众号历史消息 2026.04                   |
-| 镜相工作室 · 机器人租赁调查                     | 腾讯新闻 (news.qq.com) 检索「人形机器人 租赁 调查 镜相」                                                           |
-| 江苏经济报                                      | 已核证转载页见上方第 11 条（记者 樊骏，2025-05-09）                                                                |
-| 新京报贝壳财经 / 极客公园 / 少数派 / 镜相工作室 | 各媒体官网或电子报按对应年月 +「机器人 00后 / 租赁 / 黑客松」检索；本人可另提供采访录音与现场素材                  |
-| 第四波 · 探月计划专访                           | 2026.07 探月计划 · Physical AI 黑客松 收官后的专访稿                                                               |
+| 想要定位的报道                                  | 建议检索方式                                                                                                          |
+| :---------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------- |
+| 北京化工大学新闻网 · 创业者奋斗记 (2020.10)     | 北化新闻网 (news.buct.edu.cn) 或国家大学科技园检索「在程序和建模中精进 张振尧」或「北京化工大学创业者张振尧的奋斗记」 |
+| 钛媒体 (TMTPost) · 人形机器人商业化调研         | 钛媒体 (tmtpost.com) 站内检索「人形机器人 商业化 租赁 张振尧」或「人形机器人商业化冰火两重天」                        |
+| 新京报 · 小鹏机器人 IRON 技术解析               | 新京报 (bjnews.com.cn) 站内检索「小鹏机器人 IRON 核心技术 专利」                                                      |
+| 科技播客《脑放电波》专访                        | 小宇宙 App 检索播客「脑放电波」及关键词「具身智能 机器狗 SDK 张振尧」；同场线下活动记录见上方 Luma 活动页             |
+| 央视财经《消费主张》WAIC 报道                   | 已核证转载页见上方第 2 条（光明网，2026-07-27，注明节目 7 月 20 日播出）；央视网栏目页检索「消费主张 WAIC 小红书」    |
+| 极客公园 / 少数派 / 张江发布                    | 极客公园站内搜「小红书 黑客松」；少数派搜「黑客松 具身」；「张江发布」微信公众号历史消息 2026.04                      |
+| 镜相工作室 · 机器人租赁调查                     | 腾讯新闻 (news.qq.com) 检索「人形机器人 租赁 调查 镜相」                                                              |
+| 江苏经济报                                      | 已核证转载页见上方第 11 条（记者 樊骏，2025-05-09）                                                                   |
+| 新京报贝壳财经 / 极客公园 / 少数派 / 镜相工作室 | 各媒体官网或电子报按对应年月 +「机器人 00后 / 租赁 / 黑客松」检索；本人可另提供采访录音与现场素材                     |
+| 第四波 · 探月计划专访                           | 2026.07 探月计划 · Physical AI 黑客松 收官后的专访稿                                                                  |
 
 > **需要原始报道 PDF / 截图作为引用依据？** 请通过下方联络通道索取（请注明媒体名称与所需条目）。
 
@@ -434,7 +462,7 @@ _styles: |
 <div class="row my-4">
   <div class="col-md-6 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/star-UP-Page.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="B站官方校园星UP认证" %}
+      {% include card_image.liquid path="legacy/img/portfolio/star-UP-Page.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="B站官方校园星UP认证" %}
       <div class="card-body">
         <h6 class="font-weight-bold">B站官方“校园星 UP”认证主页</h6>
         <p class="af-caption">频道「超级无敌麻辣串」，长期专注机器人软硬件设计、单片机、电机驱动与 AI 大模型应用。</p>
@@ -444,7 +472,7 @@ _styles: |
 
   <div class="col-md-6 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/b-phone2.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="B站视频播放破百万" %}
+      {% include card_image.liquid path="legacy/img/portfolio/b-phone2.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="B站视频播放破百万" %}
       <div class="card-body">
         <h6 class="font-weight-bold">原创科技内容播放突破 200 万次</h6>
         <p class="af-caption">单期硬核拆解与算法演示视频引发开发者广泛讨论，沉淀了高粘性的开发者读者群体。</p>
@@ -537,8 +565,8 @@ _styles: |
         </button>
       </span>
       <span class="pk-portrait-item">
-        <a href="/assets/img/legacy/191207-DevFEST.jpg" target="_blank" rel="noopener noreferrer">开发者大会现场照</a>
-        <button type="button" class="pk-copy-btn" data-copy-text="{{ site.url }}/assets/img/legacy/191207-DevFEST.jpg" aria-label="复制开发者大会现场照链接">
+        <a href="/legacy/img/portfolio/191207-DevFEST.jpg" target="_blank" rel="noopener noreferrer">开发者大会现场照</a>
+        <button type="button" class="pk-copy-btn" data-copy-text="{{ site.url }}/legacy/img/portfolio/191207-DevFEST.jpg" aria-label="复制开发者大会现场照链接">
           <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制链接
         </button>
       </span>
