@@ -369,23 +369,41 @@ nav_order: 5
 
 ---
 
+<link rel="stylesheet" href="{{ '/assets/css/press-kit.css' | relative_url }}">
+<script defer src="{{ '/assets/js/press-kit.js' | relative_url }}"></script>
+
 <div id="press-kit" class="border rounded p-4 bg-light my-5">
 
 <h3 class="font-weight-bold text-dark border-bottom pb-2">📦 媒体资料包 (Press Kit)</h3>
-<p class="text-muted">欢迎媒体记者、播客制作人、技术会议主办方与合作伙伴直接引用以下标准化介绍资料。</p>
+<p class="text-muted">欢迎媒体记者、播客制作人、技术会议主办方与合作伙伴直接引用以下标准化介绍资料，支持一键复制。</p>
 
-<h5 class="font-weight-bold mt-4">一句话简介 (One-Liner)</h5>
-<blockquote class="bg-white p-3 border-left border-primary rounded">
+<div class="pk-block-header">
+  <h5 class="font-weight-bold">一句话简介 (One-Liner)</h5>
+  <button type="button" class="pk-copy-btn" data-copy-target="press-kit-oneliner" aria-label="复制一句话简介">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制简介
+  </button>
+</div>
+<blockquote id="press-kit-oneliner" class="bg-white p-3 border-left border-primary rounded">
 张振尧，具身智能全栈工程师、NVIDIA 生态机器人技术布道者，2025 NVIDIA Hackathon 年度总决赛冠军，B站科技 UP 主（累计播放量 200 万+），曾获人民网、解放日报、China Daily、腾讯科技等主流媒体深度报道。
 </blockquote>
 
-<h5 class="font-weight-bold mt-4">短版简介 (~100 字)</h5>
-<div class="bg-white p-3 border rounded">
+<div class="pk-block-header">
+  <h5 class="font-weight-bold">短版简介 (~100 字)</h5>
+  <button type="button" class="pk-copy-btn" data-copy-target="press-kit-short-bio" aria-label="复制短版简介">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制短版
+  </button>
+</div>
+<div id="press-kit-short-bio" class="bg-white p-3 border rounded">
 张振尧，全栈具身智能工程师、机器人开发者生态布道者。斩获 2025 NVIDIA Hackathon 年度总决赛冠军、小红书首届黑客松硬件赛道三等奖，并作为清华大学紫荆战队成员在国际人形机器人技能大赛（上海张江）取得 1 项世界纪录 · 3 项冠军 · 4 项亚军。突破单张 RTX 5090 跑通 80 层 VLA 模型真机闭环；研发成果亮相世界人工智能大会 (WAIC)；B站原创科技内容播放超 200 万次。
 </div>
 
-<h5 class="font-weight-bold mt-4">完整版简介 (~300 字)</h5>
-<div class="bg-white p-3 border rounded">
+<div class="pk-block-header">
+  <h5 class="font-weight-bold">完整版简介 (~300 字)</h5>
+  <button type="button" class="pk-copy-btn" data-copy-target="press-kit-full-bio" aria-label="复制完整版简介">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制完整版
+  </button>
+</div>
+<div id="press-kit-full-bio" class="bg-white p-3 border rounded">
 张振尧（Max），毕业于北京化工大学机械设计制造及其自动化专业，大学期间创立零零后（北京）科技有限公司——全国首家零零后高新技术企业，个人入选中关村 U30 雏鹰人才。现任 Genesis 开源具身 AI 社区中国区产品创新与推广负责人、地瓜机器人开发者代表、探月具身智能社区 CTO。他兼具硬核极客工程力与高影响力技术布道力：曾斩获 2025 NVIDIA Hackathon 年度总决赛冠军、小红书黑客松巅峰赛硬件赛道三等奖，并作为清华大学紫荆战队成员在国际人形机器人技能大赛（上海张江）取得 1 项世界纪录 · 3 项冠军 · 4 项亚军；成功在单张 32GB 显存消费级显卡上跑通 80 层 VLA 模型（WALL-OSS）全链路微调与机械臂真机闭环；项目受邀在 2026 世界人工智能大会（WAIC）展出，并接受人民网、解放日报、China Daily、腾讯科技、钛媒体等权威媒体深度报道与专访。
 </div>
 
@@ -398,9 +416,14 @@ nav_order: 5
   <li><strong>开源生态与开发者网络</strong>：开源物理仿真（Genesis / Isaac）、国产芯片平台与开发者社区运营</li>
 </ul>
 
-<h5 class="font-weight-bold mt-4">硬事实速查表 (Fact Sheet，可直接引用)</h5>
+<div class="pk-block-header">
+  <h5 class="font-weight-bold">硬事实速查表 (Fact Sheet，可直接引用)</h5>
+  <button type="button" class="pk-copy-btn" data-copy-target="press-kit-fact-sheet" aria-label="复制硬事实速查表">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制速查表
+  </button>
+</div>
 <div class="table-responsive">
-<table class="table table-sm table-bordered bg-white mb-0">
+<table id="press-kit-fact-sheet" class="table table-sm table-bordered bg-white mb-0">
   <tbody>
     <tr><th scope="row" class="w-25">企业实体</th><td>零零后（北京）科技有限公司，2019 年 4 月创立（大学期间），北京市中关村高新技术企业，认定编号 20202010386401</td></tr>
     <tr><th scope="row">人才认定</th><td>个人入选中关村 U30 雏鹰人才；公司获雏鹰人才企业支持</td></tr>
@@ -416,10 +439,71 @@ nav_order: 5
 </table>
 </div>
 
-<h5 class="font-weight-bold mt-4">官方肖像照与联络通道</h5>
-<ul>
-  <li><strong>肖像照下载</strong>：<a href="/assets/img/prof_pic.jpg" target="_blank">高清证件肖像照</a> ｜ <a href="/assets/img/events/191207-DevFEST.jpg" target="_blank">开发者大会现场照</a></li>
-  <li><strong>微信</strong>：towardsdawn（添加请备注媒体/机构名称）</li>
+<h5 class="font-weight-bold mt-4 mb-3">官方肖像照与联络通道</h5>
+<ul class="pk-contact-list">
+  <li class="pk-contact-item">
+    <span class="pk-contact-label">官方肖像照</span>
+    <div class="pk-portrait-group">
+      <span class="pk-portrait-item">
+        <a href="/assets/img/prof_pic.jpg" target="_blank" rel="noopener noreferrer">高清证件肖像照</a>
+        <button type="button" class="pk-copy-btn" data-copy-text="{{ site.url }}/assets/img/prof_pic.jpg" aria-label="复制高清证件肖像照链接">
+          <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制链接
+        </button>
+      </span>
+      <span class="pk-portrait-item">
+        <a href="/assets/img/events/191207-DevFEST.jpg" target="_blank" rel="noopener noreferrer">开发者大会现场照</a>
+        <button type="button" class="pk-copy-btn" data-copy-text="{{ site.url }}/assets/img/events/191207-DevFEST.jpg" aria-label="复制开发者大会现场照链接">
+          <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制链接
+        </button>
+      </span>
+    </div>
+  </li>
+  <li class="pk-contact-item">
+    <span class="pk-contact-label"><i class="fa-solid fa-envelope" aria-hidden="true"></i> 官方邮箱</span>
+    {% al_email_protect_link site.data.socials.email %}
+    <span class="pk-contact-hint">（点击直接复制邮箱地址，适用于演讲邀请、海外合作及原始素材 / PDF 索取）</span>
+  </li>
+  <li class="pk-contact-item">
+    <span class="pk-contact-label"><i class="fa-brands fa-weixin" aria-hidden="true"></i> 微信联络</span>
+    <code>towardsdawn</code>
+    <button type="button" class="pk-copy-btn" data-copy-text="towardsdawn" aria-label="复制微信号 towardsdawn">
+      <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制微信号
+    </button>
+    <button type="button" class="pk-copy-btn pk-copy-btn--primary" data-open-wechat-dialog aria-haspopup="dialog" aria-controls="wechat-contact-dialog">
+      <i class="fa-solid fa-qrcode" aria-hidden="true"></i> 微信名片 / 二维码
+    </button>
+    <span class="pk-contact-hint">（添加请备注媒体/机构名称）</span>
+  </li>
 </ul>
 
 </div>
+
+{% assign wechat_qr_path = nil %}
+{% for file in site.static_files %}
+{% if file.path == '/assets/img/wechat-qr.png' or file.path == '/assets/img/wechat-qr.jpg' or file.path == '/assets/img/wechat-qr.webp' %}
+    {% assign wechat_qr_path = file.path %}
+    {% break %}
+{% endif %}
+{% endfor %}
+
+<dialog id="wechat-contact-dialog" class="pk-wechat-dialog" aria-labelledby="wechat-contact-dialog-title">
+  <div class="pk-wechat-dialog-header">
+    <h4 id="wechat-contact-dialog-title" class="pk-wechat-dialog-title">
+      <i class="fa-brands fa-weixin" aria-hidden="true"></i> 添加微信联络
+    </h4>
+    <button type="button" class="pk-wechat-dialog-close" data-close-wechat-dialog aria-label="关闭微信联络弹窗">&times;</button>
+  </div>
+  <div class="pk-wechat-dialog-body">
+    {% if wechat_qr_path %}
+      <img src="{{ wechat_qr_path | relative_url }}" alt="张振尧微信二维码 (towardsdawn)" class="pk-wechat-qr">
+    {% endif %}
+    <div class="pk-wechat-id-box">
+      <span>微信号：</span>
+      <code class="pk-wechat-id-code">towardsdawn</code>
+      <button type="button" class="pk-copy-btn pk-copy-btn--primary" data-copy-text="towardsdawn" aria-label="复制微信号 towardsdawn">
+        <i class="fa-regular fa-copy" aria-hidden="true"></i> 一键复制
+      </button>
+    </div>
+    <p class="pk-wechat-note">添加好友时请备注您的<strong>机构 / 媒体名称与来意</strong>，以便第一时间通过并对接。</p>
+  </div>
+</dialog>
