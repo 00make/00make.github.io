@@ -51,29 +51,112 @@ function parseCsp(cspContent) {
   return directives;
 }
 
-function findInlineEventHandlers(html) {
-  const withoutScriptsAndStyles = html
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "")
-    .replace(/<!--[\s\S]*?-->/g, "");
+function findRawTextCloseTagEnd(html, startIndex, tagName) {
+  let pos = startIndex;
+  while (pos < html.length) {
+    const closeStart = html.indexOf("</", pos);
+    if (closeStart === -1) return html.length;
 
-  const handlers = [];
-  const tagRegex = /<([a-zA-Z][^\s/>]*)(\s+(?:[^>"']|"[^"]*"|'[^']*')*)?>/g;
-  const attrRegex = /\s([a-zA-Z_:][a-zA-Z0-9_.:-]*)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+)/g;
-
-  let tagMatch;
-  while ((tagMatch = tagRegex.exec(withoutScriptsAndStyles)) !== null) {
-    const tagName = tagMatch[1].toLowerCase();
-    const attrs = tagMatch[2] || "";
-    let attrMatch;
-    attrRegex.lastIndex = 0;
-    while ((attrMatch = attrRegex.exec(attrs)) !== null) {
-      const attrName = attrMatch[1];
-      if (/^on[a-z]+$/i.test(attrName)) {
-        handlers.push(`<${tagName} ${attrName}=...>`);
+    const nameEnd = closeStart + 2 + tagName.length;
+    if (html.slice(closeStart + 2, nameEnd).toLowerCase() === tagName) {
+      const boundary = html[nameEnd];
+      if (boundary === ">" || boundary === "/" || (boundary !== undefined && /\s/.test(boundary))) {
+        const gtIndex = html.indexOf(">", nameEnd);
+        return gtIndex === -1 ? html.length : gtIndex + 1;
       }
     }
+    pos = closeStart + 2;
   }
+  return html.length;
+}
+
+function findInlineEventHandlers(html) {
+  const handlers = [];
+  let i = 0;
+
+  while (i < html.length) {
+    const ltIndex = html.indexOf("<", i);
+    if (ltIndex === -1) break;
+
+    if (html.startsWith("<!--", ltIndex)) {
+      const commentEnd = html.indexOf("-->", ltIndex + 4);
+      if (commentEnd === -1) break;
+      i = commentEnd + 3;
+      continue;
+    }
+
+    const nextChar = html[ltIndex + 1];
+    if (nextChar === "!" || nextChar === "?" || nextChar === "/") {
+      const gtIndex = html.indexOf(">", ltIndex + 2);
+      if (gtIndex === -1) break;
+      i = gtIndex + 1;
+      continue;
+    }
+
+    if (!nextChar || !/[a-zA-Z]/.test(nextChar)) {
+      i = ltIndex + 1;
+      continue;
+    }
+
+    let pos = ltIndex + 1;
+    while (pos < html.length && !/[\s/>]/.test(html[pos])) {
+      pos += 1;
+    }
+    const tagName = html.slice(ltIndex + 1, pos).toLowerCase();
+
+    while (pos < html.length) {
+      while (pos < html.length && /\s/.test(html[pos])) {
+        pos += 1;
+      }
+      if (pos >= html.length) break;
+
+      if (html[pos] === ">") {
+        pos += 1;
+        break;
+      }
+      if (html[pos] === "/") {
+        pos += 1;
+        continue;
+      }
+
+      const attrStart = pos;
+      while (pos < html.length && !/[\s=/>]/.test(html[pos])) {
+        pos += 1;
+      }
+      const attrName = html.slice(attrStart, pos);
+
+      while (pos < html.length && /\s/.test(html[pos])) {
+        pos += 1;
+      }
+
+      if (html[pos] === "=") {
+        pos += 1;
+        while (pos < html.length && /\s/.test(html[pos])) {
+          pos += 1;
+        }
+        if (html[pos] === '"' || html[pos] === "'") {
+          const quote = html[pos];
+          pos += 1;
+          const quoteEnd = html.indexOf(quote, pos);
+          pos = quoteEnd === -1 ? html.length : quoteEnd + 1;
+        } else {
+          while (pos < html.length && !/[\s>]/.test(html[pos])) {
+            pos += 1;
+          }
+        }
+
+        if (/^on[a-z]+$/i.test(attrName)) {
+          handlers.push(`<${tagName} ${attrName}=...>`);
+        }
+      }
+    }
+
+    i = pos;
+    if (tagName === "script" || tagName === "style") {
+      i = findRawTextCloseTagEnd(html, i, tagName);
+    }
+  }
+
   return handlers;
 }
 
