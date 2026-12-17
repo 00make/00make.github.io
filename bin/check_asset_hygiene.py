@@ -49,7 +49,7 @@ QUOTED_PATH_PAT = re.compile(r'["\'](/?(?:assets|legacy)/[^"\']+)["\']')
 MD_LINK_PAT = re.compile(r'\]\((/?(?:assets|legacy)/[^)]+)\)')
 UNQUOTED_PATH_PAT = re.compile(r'/?(?:assets|legacy)/[^\s"\'<>()\\;,]+')
 WEBP_VARIANT_PAT = re.compile(
-    r"^((?:assets/img|legacy/img/portfolio)/.+)-(?:480|800|1400)\.webp$"
+    r"^((?:assets/(?:img|proof)|legacy/img/portfolio)/.+)-(?:480|800|1400)\.webp$"
 )
 
 
