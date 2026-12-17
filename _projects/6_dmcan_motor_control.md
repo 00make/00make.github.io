@@ -8,7 +8,7 @@ category: 边缘智能与嵌入式
 related_publications: false
 ---
 
-### ⚙️ 项目背景
+## ⚙️ 项目背景
 
 在四足机器人、双足步行机器人以及高动态机械臂的研发中，高频力控伺服（Impedance/Torque Control）是决定运控柔顺性与抗扰动能力的核心基础。
 
@@ -16,7 +16,7 @@ related_publications: false
 
 ---
 
-### 🛠️ 技术特点
+## 🛠️ 技术特点
 
 - **完整协议封装**：
   - 支持 MIT 模式（位置-速度-前馈力矩-Kp-Kd）、位置速度模式与直接力矩模式
