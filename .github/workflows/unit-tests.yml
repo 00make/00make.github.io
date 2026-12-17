@@ -98,3 +98,6 @@ jobs:
 
       - name: Run new plugin integration checks 🧩
         run: bash test/integration_new_plugins.sh
+
+      - name: Run security excludes & legacy HTML hardening checks 🔒
+        run: bash test/integration_security_excludes.sh

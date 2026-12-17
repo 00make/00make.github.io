@@ -257,6 +257,14 @@ exclude:
   # `/requirements.txt` were all publicly reachable).
   - test/
   - requirements.txt
+  # Internal screening manifest, RenderCV build configs, and unused legacy templates.
+  # Keep `assets/rendercv/rendercv_output/` and `/legacy/index.html` + `/legacy/img/portfolio/`.
+  - assets/proof/MANIFEST.tsv
+  - assets/rendercv/design.yaml
+  - assets/rendercv/locale.yaml
+  - assets/rendercv/settings.yaml
+  - legacy/blog-single.html
+  - legacy/index1.html
 keep_files:
   - CNAME
   - .nojekyll
