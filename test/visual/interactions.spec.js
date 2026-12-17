@@ -43,6 +43,41 @@ test("blog pagination uses core Tailwind-native styling contract", async ({ page
   expect(styles.backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
   expect(styles.paddingTop).not.toBe("0px");
   expect(styles.paddingLeft).not.toBe("0px");
+
+  const page1PrevLink = pagination.first().locator(".af-page-item").first().locator(".af-page-link");
+  await expect(page1PrevLink).toHaveAttribute("role", "link");
+  await expect(page1PrevLink).toHaveAttribute("aria-disabled", "true");
+  expect(await page1PrevLink.getAttribute("href")).toBeNull();
+  expect(await page1PrevLink.getAttribute("tabindex")).toBeNull();
+
+  const page1Current = pagination.first().locator('.af-page-link[aria-current="page"]');
+  await expect(page1Current).toHaveCount(1);
+  await expect(page1Current).toHaveText("1");
+  await expect(pagination.first().locator(".af-page-item.active .af-page-link")).toHaveAttribute("aria-current", "page");
+
+  const page1NextLink = pagination.first().locator(".af-page-item").last().locator(".af-page-link");
+  expect(await page1NextLink.getAttribute("href")).toBeTruthy();
+  expect(await page1NextLink.getAttribute("aria-disabled")).toBeNull();
+  expect(await page1NextLink.getAttribute("tabindex")).toBeNull();
+
+  await page.goto("/al-folio/blog/page/2/", { waitUntil: "networkidle" });
+  await stabilizeVisuals(page);
+
+  const page2Pagination = page.locator(".af-pagination").first();
+  await expect(page2Pagination).toBeVisible();
+
+  const page2PrevLink = page2Pagination.locator(".af-page-item").first().locator(".af-page-link");
+  expect(await page2PrevLink.getAttribute("href")).toBeTruthy();
+  expect(await page2PrevLink.getAttribute("aria-disabled")).toBeNull();
+  expect(await page2PrevLink.getAttribute("tabindex")).toBeNull();
+  expect(await page2PrevLink.evaluate((node) => node.tabIndex)).toBe(0);
+  await page2PrevLink.focus();
+  await expect(page2PrevLink).toBeFocused();
+
+  const page2Current = page2Pagination.locator('.af-page-link[aria-current="page"]');
+  await expect(page2Current).toHaveCount(1);
+  await expect(page2Current).toHaveText("2");
+  await expect(page2Pagination.locator(".af-page-item.active .af-page-link")).toHaveAttribute("aria-current", "page");
 });
 
 test("navbar menu stays right-aligned on desktop pages", async ({ page }, testInfo) => {
