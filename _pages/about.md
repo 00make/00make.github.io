@@ -48,13 +48,13 @@ latest_posts:
 ## ⚡ 核心数据与关键成果
 
 <div class="row text-center my-4">
-  <div class="col-6 col-md-3 mb-3">
+  <div class="col-6 mb-3">
     <div class="card h-100 shadow-sm p-3">
       <h2 class="text-primary font-weight-bold mb-1">3 项</h2>
       <small class="text-muted">顶级黑客松 / 机器人大赛冠军</small>
     </div>
   </div>
-  <div class="col-6 col-md-3 mb-3">
+  <div class="col-6 mb-3">
     <a
       href="https://space.bilibili.com/450924546"
       target="_blank"
@@ -67,13 +67,13 @@ latest_posts:
       <small class="text-muted">B站科技内容播放量 (校园星UP)</small>
     </a>
   </div>
-  <div class="col-6 col-md-3 mb-3">
+  <div class="col-6 mb-3">
     <div class="card h-100 shadow-sm p-3">
       <h2 class="text-primary font-weight-bold mb-1">RTX 5090</h2>
       <small class="text-muted">单卡跑通 80层 VLA 模型真机闭环</small>
     </div>
   </div>
-  <div class="col-6 col-md-3 mb-3">
+  <div class="col-6 mb-3">
     <div class="card h-100 shadow-sm p-3">
       <h2 class="text-primary font-weight-bold mb-1">500+ 台</h2>
       <small class="text-muted">端侧离线语音与硬件量产交付</small>
@@ -84,6 +84,8 @@ latest_posts:
 ---
 
 ## 🗓️ 2018–2026 关键节点速览
+
+<div class="table-responsive" markdown="1">
 
 | 年份 | 关键节点                                                                                                                                                                                                                                                                     |
 | :--- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -96,6 +98,8 @@ latest_posts:
 | 2024 | 首次参加黑客马拉松即完成从概念到路演的全周期，确立"以赛代练"的敏捷交付方法论                                                                                                                                                                                                 |
 | 2025 | 获 **2025 NVIDIA Hackathon 年度总决赛冠军**、亚马逊开发者峰会现场挑战赛冠军；作为清华大学紫荆战队成员参加 2025 国际人形机器人技能大赛（上海张江），取得 1 项赛会纪录 · 3 项冠军 · 4 项亚军；成立机器人租赁与二次开发业务，接受新京报贝壳财经、镜相工作室等一线产业调研采访   |
 | 2026 | 单张 32GB 消费级显卡跑通 80 层 VLA 模型全链路微调与真机闭环并开源 8,199 帧遥操作数据集；"吹了么"具身理容机械臂获小红书首届黑客松硬件赛道三等奖并亮相 WAIC 2026；担任中国首届"探月计划 · Physical AI 黑客松"赛事主理人与决赛评委；在深圳会展中心完成嘉立创星火大会主题演讲    |
+
+</div>
 
 ---
 
