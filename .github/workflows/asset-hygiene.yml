@@ -15,8 +15,10 @@ on:
       - "_data/**"
       - "_bibliography/**"
       - "_config.yml"
+      - "bin/build_journal_posts.py"
       - "bin/check_asset_hygiene.py"
       - "bin/check_internal_links.sh"
+      - "test/test_post_images.py"
       - ".github/asset-hygiene-allowlist.txt"
       - ".github/workflows/asset-hygiene.yml"
   workflow_dispatch:
@@ -36,6 +38,8 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.13"
+      - name: Check post image pipeline regressions
+        run: python3 test/test_post_images.py
       - name: Install ImageMagick and build site
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick

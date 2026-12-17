@@ -315,7 +315,8 @@ def render(item: dict, body: str, images: list[str], era: str, tags: list[str]) 
             fm.append(
                 '  <div class="col-6 col-md-3">'
                 f'<a href="/{path}" target="_blank" rel="noopener noreferrer">'
-                f'<img src="/{path}" class="img-fluid rounded border" loading="lazy" alt="{d} 现场记录"></a></div>'
+                f'{{% include card_image.liquid path="{path}" class="img-fluid rounded border" sizes="(min-width: 768px) 25vw, 50vw" alt="{d} 现场记录" %}}'
+                "</a></div>"
             )
         fm.append("</div>")
     fm.append("")

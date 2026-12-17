@@ -48,7 +48,7 @@ CSS_URL_PAT = re.compile(r'url\(\s*["\']?([^"\')\s]+)["\']?\s*\)', re.I)
 QUOTED_PATH_PAT = re.compile(r'["\'](/?(?:assets|legacy)/[^"\']+)["\']')
 MD_LINK_PAT = re.compile(r'\]\((/?(?:assets|legacy)/[^)]+)\)')
 UNQUOTED_PATH_PAT = re.compile(r'/?(?:assets|legacy)/[^\s"\'<>()\\;,]+')
-WEBP_VARIANT_PAT = re.compile(r"^(assets/img/.+)-(?:480|800|1400)\.webp$")
+WEBP_VARIANT_PAT = re.compile(r"^(assets/(?:img|proof)/.+)-(?:480|800|1400)\.webp$")
 
 
 def load_config_excludes(repo: str) -> set[str]:
