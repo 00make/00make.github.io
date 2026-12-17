@@ -7,7 +7,7 @@
  * Cascade order:
  * 1. Contrast tokens and theme-aware Press Kit surfaces (WCAG 2.2 SC 1.4.3)
  * 2. Keyboard focus rings, skip-to-content link, and #main-content target (WCAG 2.2 SC 2.4.7, 2.4.1)
- * 3. Sidebar TOC target-size overrides (WCAG 2.2 SC 2.5.8)
+ * 3. Target size & flow footer layout (WCAG 2.2 SC 2.4.11 & SC 2.5.8)
  * 4. Prose/footer link underlines, main/footer link focus refinement, and forced-colors (WCAG 2.2 SC 1.4.1)
  */
 
@@ -18,11 +18,19 @@
 :root {
   /* #666666 on #ffffff => 5.74:1 (meets WCAG AA 4.5:1 for .post-meta / .post-tags) */
   --global-text-color-light: #666666;
+  /* Semantic accent tokens: light mode keeps --global-theme-color (#b509ac) with #ffffff (5.83:1) */
+  --a11y-accent-fg: var(--global-theme-color);
+  --a11y-accent-bg: var(--global-theme-color);
+  --a11y-on-accent: #ffffff;
 }
 
 html[data-theme="dark"] {
   /* #a6a6a6 on #1c1c1d => 7.00:1, on #212529 => 6.34:1 */
   --global-text-color-light: #a6a6a6;
+  /* #0b1215 on #4ec5e6 => 9.40:1; #4ec5e6 on 12% mixed #223035 => 6.78:1 */
+  --a11y-accent-fg: #4ec5e6;
+  --a11y-accent-bg: #4ec5e6;
+  --a11y-on-accent: #0b1215;
 }
 
 /* Project category headings: use primary text color while preserving the subtle divider border */
@@ -140,7 +148,7 @@ button:focus-visible {
 }
 
 /* ==========================================================================
- * 3. Sidebar TOC target size (WCAG 2.2 SC 2.5.8 Target Size Minimum)
+ * 3. Target size & flow footer layout (WCAG 2.2 SC 2.4.11 & SC 2.5.8)
  * ========================================================================== */
 
 #toc-sidebar .toc-link {
@@ -150,12 +158,47 @@ button:focus-visible {
   padding: 0.25rem 0.25rem 0.25rem 0.4rem;
 }
 
+/* Keep flow footer at the bottom of short pages without overlapping main content */
+body.sticky-bottom-footer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+}
+
+body.sticky-bottom-footer #main-content {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+/* Provide clear vertical line spacing and wrap separation on narrow viewports */
+footer.sticky-bottom .container {
+  line-height: 2;
+  row-gap: 0.25rem;
+}
+
+/* Ensure all footer links meet WCAG 2.2 SC 2.5.8 Target Size (Minimum) >= 24x24 CSS px */
+footer.sticky-bottom a,
+footer.fixed-bottom a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 4px 6px;
+  line-height: 1.25;
+  vertical-align: middle;
+  margin-block: 2px;
+}
+
 /* ==========================================================================
  * 4. Prose/footer link underlines & forced-colors (WCAG 2.2 SC 1.4.1 / G182)
  * ========================================================================== */
 
 :is([role="main"], main)
-  :is(p, li, dd, dt, td, th, blockquote, figcaption, .caption)
+  :is(p, li, dd, dt, td, th, blockquote, figcaption, .caption, .contact-note)
   a:not(.btn, .badge, .nav-link, .dropdown-item, .navbar-brand, .page-link, .af-page-link, .toc-link, .post-title, .anchor, [role="button"]) {
   text-decoration: underline;
   text-decoration-line: underline;
