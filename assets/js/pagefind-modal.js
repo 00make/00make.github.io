@@ -42,6 +42,52 @@
   let modalEl = null;
   let pagefindInitialized = false;
   let lastFocusedEl = null;
+  let statusObserver = null;
+  let statusDebounceTimer = null;
+  let lastAnnouncedStatus = "";
+
+  function announceModalStatus(text) {
+    if (!modalEl) return;
+    const liveRegion = modalEl.querySelector("#pagefind-modal-live-status");
+    if (!liveRegion) return;
+
+    const normalized = text ? text.replace(/\s+/g, " ").trim() : "";
+    if (!normalized) {
+      lastAnnouncedStatus = "";
+      if (liveRegion.textContent !== "") {
+        liveRegion.textContent = "";
+      }
+      return;
+    }
+
+    if (normalized !== lastAnnouncedStatus) {
+      lastAnnouncedStatus = normalized;
+      liveRegion.textContent = normalized;
+    }
+  }
+
+  function observeModalSearchStatus(container) {
+    if (!container || statusObserver || typeof MutationObserver === "undefined") return;
+
+    function syncStatus() {
+      const messageEl = container.querySelector(".pagefind-ui__message");
+      const nextText = messageEl ? messageEl.textContent : "";
+      announceModalStatus(nextText);
+    }
+
+    statusObserver = new MutationObserver(function () {
+      if (statusDebounceTimer !== null) {
+        window.clearTimeout(statusDebounceTimer);
+      }
+      statusDebounceTimer = window.setTimeout(function () {
+        statusDebounceTimer = null;
+        syncStatus();
+      }, 120);
+    });
+
+    statusObserver.observe(container, { childList: true, subtree: true, characterData: true });
+    syncStatus();
+  }
 
   function loadStylesheet(href) {
     if (document.querySelector('link[rel="stylesheet"][href="' + href + '"]')) {
@@ -109,7 +155,8 @@
       "    </div>" +
       "  </div>" +
       '  <div class="pagefind-modal-body">' +
-      '    <div id="pagefind-modal-search"><p class="pagefind-modal-status">正在加载搜索索引...</p></div>' +
+      '    <div id="pagefind-modal-search"><p class="pagefind-modal-status" role="status" aria-live="polite" aria-atomic="true">正在加载搜索索引...</p></div>' +
+      '    <div id="pagefind-modal-live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>' +
       "  </div>" +
       "</div>";
 
@@ -156,8 +203,13 @@
     if (!pagefindInitialized) {
       const container = backdrop.querySelector("#pagefind-modal-search");
       if (container) {
-        container.innerHTML = '<p class="pagefind-modal-status">正在加载搜索索引...</p>';
+        container.innerHTML = '<p class="pagefind-modal-status" role="status" aria-live="polite" aria-atomic="true">正在加载搜索索引...</p>';
       }
+      window.setTimeout(function () {
+        if (!pagefindInitialized && isModalOpen()) {
+          announceModalStatus("正在加载搜索索引...");
+        }
+      }, 50);
     }
 
     ensureAssetsLoaded()
@@ -169,6 +221,8 @@
           }
           new window.PagefindUI(createOptions({ element: "#pagefind-modal-search" }));
           pagefindInitialized = true;
+          announceModalStatus("");
+          observeModalSearchStatus(container);
         }
         window.setTimeout(focusSearchInput, 30);
       })
@@ -177,7 +231,12 @@
         const container = backdrop.querySelector("#pagefind-modal-search");
         if (container) {
           container.innerHTML =
-            '<p class="pagefind-modal-status">站内搜索暂时无法加载，请稍后重试，或前往 <a href="/search/">全站搜索页</a> / <a href="/">首页</a> 浏览内容。</p>';
+            '<p class="pagefind-modal-status" role="status" aria-live="polite" aria-atomic="true">站内搜索暂时无法加载，请稍后重试，或前往 <a href="/search/">全站搜索页</a> / <a href="/">首页</a> 浏览内容。</p>';
+          if (statusDebounceTimer !== null) {
+            window.clearTimeout(statusDebounceTimer);
+            statusDebounceTimer = null;
+          }
+          announceModalStatus(container.textContent);
         }
       });
   }

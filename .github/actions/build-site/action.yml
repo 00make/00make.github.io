@@ -1,5 +1,5 @@
 name: Build Jekyll site
-description: Set up Ruby, Python, Node, ImageMagick, and nbconvert, build the Jekyll site, and purge unused CSS
+description: Set up Ruby and Node, restore or generate cached WebP images with ImageMagick, build the Jekyll site, and purge unused CSS
 
 inputs:
   clear-baseurl:
@@ -14,11 +14,6 @@ runs:
       uses: ./.github/actions/setup-site-toolchain
       with:
         setup-node: "true"
-    - name: Setup Python 🐍
-      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-      with:
-        python-version: "3.13"
-        cache: "pip" # caching pip dependencies
     - name: Update _config.yml ⚙️
       if: inputs.clear-baseurl != 'true'
       uses: fjogeleit/yaml-update-action@dffe9a5223d84653c13374032382f6bb5de8e5ef # v0.17.0
@@ -38,13 +33,56 @@ runs:
             "giscus.repo": "${{ github.repository }}",
             "baseurl": ""
           }
-    - name: Install and Build 🔧
+    - name: Compute WebP cache key 🔑
+      id: webp-cache-key
+      shell: bash
+      run: |
+        config_hash=$(ruby -ryaml -rjson -rdigest -rdate -e '
+          cfg = YAML.safe_load_file("_config.yml", permitted_classes: [Date, Time]) || {}
+          puts Digest::SHA256.hexdigest(JSON.generate(cfg["imagemagick"]))
+        ')
+        if [ -d assets/img ]; then
+          assets_hash=$(find assets/img -type f -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum | sha256sum | awk '{print $1}')
+        else
+          assets_hash="empty"
+        fi
+        echo "config-hash=${config_hash}" >> "$GITHUB_OUTPUT"
+        echo "assets-hash=${assets_hash}" >> "$GITHUB_OUTPUT"
+    - name: Cache generated WebP images 🖼️
+      id: webp-cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .cache/webp/assets/img
+        key: webp-${{ runner.os }}-${{ steps.webp-cache-key.outputs.config-hash }}-${{ steps.webp-cache-key.outputs.assets-hash }}
+    - name: Build site (WebP cache hit) ⚡
+      if: steps.webp-cache.outputs.cache-hit == 'true'
+      shell: bash
+      run: |
+        overlay_config="${RUNNER_TEMP}/webp-cache-hit.yml"
+        cat <<'EOF' > "$overlay_config"
+        imagemagick:
+          output_formats: []
+        EOF
+        export JEKYLL_ENV=production
+        bundle exec jekyll build --config "_config.yml,${overlay_config}"
+        dest_dir="$PWD/_site/assets/img"
+        mkdir -p "$dest_dir"
+        if [ -d .cache/webp/assets/img ]; then
+          (cd .cache/webp/assets/img && find . -type f -name '*.webp' -print0 | xargs -0 -r cp --parents -t "$dest_dir")
+        fi
+    - name: Install ImageMagick and Build (WebP cache miss) 🔧
+      if: steps.webp-cache.outputs.cache-hit != 'true'
       shell: bash
       run: |
         sudo apt-get update && sudo apt-get install -y imagemagick
-        pip3 install nbconvert==7.18.0
         export JEKYLL_ENV=production
         bundle exec jekyll build
+        rm -rf .cache/webp/assets/img
+        stage_dir="$PWD/.cache/webp/assets/img"
+        mkdir -p "$stage_dir"
+        if [ -d _site/assets/img ]; then
+          (cd _site/assets/img && find . -type f -name '*.webp' -print0 | xargs -0 -r cp --parents -t "$stage_dir")
+        fi
     - name: Purge unused CSS 🧹
       shell: bash
       run: npx --no-install purgecss -c purgecss.config.js
