@@ -45,13 +45,17 @@ Read [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#failure-modes-that-produce-no
 
 ## Validated local command set
 
-Run from the repo root, in this order:
+Run from the repo root, in this order (local `bundle install` and Jekyll checks target Ruby 3.3, matching CI):
 
 ```bash
 bundle install
 npm ci
 npm run lint:prettier
+pip install pre-commit
+pre-commit run --all-files
 npm run lint:style-contract
+bundle exec jekyll build
+bin/check_internal_links.sh _site
 bundle exec jekyll build --baseurl /al-folio
 bash test/integration_comments.sh
 bash test/integration_plugin_toggles.sh
@@ -67,16 +71,19 @@ bundle exec al-folio upgrade overrides audit
 bundle exec al-folio upgrade report
 docker compose up -d
 curl -fsS http://127.0.0.1:8080/al-folio/ >/dev/null
+bin/check_internal_links.sh
 docker compose logs --tail=80
 docker compose down
 ```
 
-All seven `test/integration_*.sh` scripts are gated by `unit-tests.yml`; run the ones your change touches. Docker note: v1 uses `/srv/jekyll/bin/entry_point.sh` and serves from container-local `/tmp/_site` to avoid host bind-mount write deadlocks.
+All seven `test/integration_*.sh` scripts are gated by `unit-tests.yml`; run the ones your change touches. For this personal site's blank `baseurl`, run `bin/check_internal_links.sh _site` after a plain `bundle exec jekyll build` (matching `deploy.yml`), or run `bin/check_internal_links.sh` with no arguments while `docker compose up -d` is running to copy `_site` from the container. Docker note: v1 uses `/srv/jekyll/bin/entry_point.sh` and serves from container-local `/tmp/_site` to avoid host bind-mount write deadlocks.
 
 ## Before you open a PR
 
 - Keep starter work here; route runtime behavior to the owning plugin repo.
 - Run `npm run lint:prettier` (Prettier with `@shopify/prettier-plugin-liquid`, `printWidth: 150`). `npx prettier . --write` fixes formatting.
+- Run `pre-commit run --all-files` (install with `pip install pre-commit`; run `pre-commit install` to enable local git hooks). CI enforces all hooks in `.pre-commit-config.yaml` on pull requests and pushes to `main`/`master`.
+- Run `bin/check_internal_links.sh _site` after a plain `bundle exec jekyll build` (blank `baseurl`), or `bin/check_internal_links.sh` against the running Docker container, to verify internal links and assets before pushing.
 - Keep docs aligned with v1 ownership, and keep each fact in one place — link rather than restate.
 - If you create or keep local overrides of plugin-owned files, run `bundle exec al-folio upgrade overrides audit` and commit `.al-folio-overrides.yml` after review.
 
