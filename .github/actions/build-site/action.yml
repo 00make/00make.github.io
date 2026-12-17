@@ -47,5 +47,4 @@ runs:
         bundle exec jekyll build
     - name: Purge unused CSS 🧹
       shell: bash
-      run: |
-        npx --no-install purgecss -c purgecss.config.js
+      run: npx --no-install purgecss -c purgecss.config.js
