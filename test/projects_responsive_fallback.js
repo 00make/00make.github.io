@@ -5,7 +5,8 @@ const path = require("node:path");
 const { chromium } = require("@playwright/test");
 
 const repoRoot = path.resolve(__dirname, "..");
-const siteDir = path.join(repoRoot, "_site");
+const siteDir = path.resolve(repoRoot, "_site");
+const siteDirWithSep = siteDir.endsWith(path.sep) ? siteDir : siteDir + path.sep;
 
 const MIME_TYPES = {
   ".css": "text/css; charset=utf-8",
@@ -27,12 +28,28 @@ const MIME_TYPES = {
 function startStaticServer() {
   return new Promise((resolve, reject) => {
     const server = http.createServer((req, res) => {
-      const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
-      let filePath = path.join(siteDir, urlPath);
-      if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
-        filePath = path.join(filePath, "index.html");
+      let urlPath;
+      try {
+        urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
+      } catch {
+        res.writeHead(400, { "Content-Type": "text/plain" });
+        res.end("Bad request");
+        return;
       }
-      if (!filePath.startsWith(siteDir) || !fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
+      const relativePath = path
+        .normalize(urlPath)
+        .replace(/^(\.\.(\/|\\|$))+/, "")
+        .replace(/^[/\\]+/, "");
+      let filePath = path.resolve(siteDir, relativePath || "index.html");
+      if (!filePath.startsWith(siteDirWithSep)) {
+        res.writeHead(403, { "Content-Type": "text/plain" });
+        res.end("Forbidden");
+        return;
+      }
+      if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+        filePath = path.resolve(filePath, "index.html");
+      }
+      if (!filePath.startsWith(siteDirWithSep) || !fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
         res.writeHead(404, { "Content-Type": "text/plain" });
         res.end("Not found");
         return;
