@@ -493,8 +493,8 @@ _styles: |
 
 <div class="pk-block-header">
   <h3 class="h5 font-weight-bold">一句话简介 (One-Liner)</h3>
-  <button type="button" class="pk-copy-btn" data-copy-target="press-kit-oneliner" aria-label="复制一句话简介">
-    <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制简介
+  <button type="button" class="pk-copy-btn" data-copy-target="press-kit-oneliner">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制简介<span class="sr-only">（一句话简介）</span>
   </button>
 </div>
 <blockquote id="press-kit-oneliner" class="af-quote-block press-kit-surface">
@@ -503,8 +503,8 @@ _styles: |
 
 <div class="pk-block-header">
   <h3 class="h5 font-weight-bold">短版简介 (~100 字)</h3>
-  <button type="button" class="pk-copy-btn" data-copy-target="press-kit-short-bio" aria-label="复制短版简介">
-    <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制短版
+  <button type="button" class="pk-copy-btn" data-copy-target="press-kit-short-bio">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制短版<span class="sr-only">简介</span>
   </button>
 </div>
 <div id="press-kit-short-bio" class="af-surface-card press-kit-surface">
@@ -513,8 +513,8 @@ _styles: |
 
 <div class="pk-block-header">
   <h3 class="h5 font-weight-bold">完整版简介 (~300 字)</h3>
-  <button type="button" class="pk-copy-btn" data-copy-target="press-kit-full-bio" aria-label="复制完整版简介">
-    <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制完整版
+  <button type="button" class="pk-copy-btn" data-copy-target="press-kit-full-bio">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制完整版<span class="sr-only">简介</span>
   </button>
 </div>
 <div id="press-kit-full-bio" class="af-surface-card press-kit-surface">
@@ -532,8 +532,8 @@ _styles: |
 
 <div class="pk-block-header">
   <h3 class="h5 font-weight-bold">硬事实速查表 (Fact Sheet，可直接引用)</h3>
-  <button type="button" class="pk-copy-btn" data-copy-target="press-kit-fact-sheet" aria-label="复制硬事实速查表">
-    <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制速查表
+  <button type="button" class="pk-copy-btn" data-copy-target="press-kit-fact-sheet">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制速查表<span class="sr-only">（硬事实速查表）</span>
   </button>
 </div>
 <div class="table-responsive">
@@ -560,14 +560,14 @@ _styles: |
     <div class="pk-portrait-group">
       <span class="pk-portrait-item">
         <a href="/assets/img/prof_pic.jpg" target="_blank" rel="noopener noreferrer">高清证件肖像照</a>
-        <button type="button" class="pk-copy-btn" data-copy-text="{{ site.url }}/assets/img/prof_pic.jpg" aria-label="复制高清证件肖像照链接">
-          <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制链接
+        <button type="button" class="pk-copy-btn" data-copy-text="{{ site.url }}/assets/img/prof_pic.jpg">
+          <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制链接<span class="sr-only">（高清证件肖像照）</span>
         </button>
       </span>
       <span class="pk-portrait-item">
         <a href="/legacy/img/portfolio/191207-DevFEST.jpg" target="_blank" rel="noopener noreferrer">开发者大会现场照</a>
-        <button type="button" class="pk-copy-btn" data-copy-text="{{ site.url }}/legacy/img/portfolio/191207-DevFEST.jpg" aria-label="复制开发者大会现场照链接">
-          <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制链接
+        <button type="button" class="pk-copy-btn" data-copy-text="{{ site.url }}/legacy/img/portfolio/191207-DevFEST.jpg">
+          <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制链接<span class="sr-only">（开发者大会现场照）</span>
         </button>
       </span>
     </div>
@@ -580,8 +580,8 @@ _styles: |
   <li class="pk-contact-item">
     <span class="pk-contact-label"><i class="fa-brands fa-weixin" aria-hidden="true"></i> 微信联络</span>
     <code>towardsdawn</code>
-    <button type="button" class="pk-copy-btn" data-copy-text="towardsdawn" aria-label="复制微信号 towardsdawn">
-      <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制微信号
+    <button type="button" class="pk-copy-btn" data-copy-text="towardsdawn">
+      <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制微信号<span class="sr-only"> towardsdawn</span>
     </button>
     <button type="button" class="pk-copy-btn pk-copy-btn--primary" data-open-wechat-dialog aria-haspopup="dialog" aria-controls="wechat-contact-dialog">
       <i class="fa-solid fa-qrcode" aria-hidden="true"></i> 微信名片 / 二维码
@@ -614,8 +614,8 @@ _styles: |
     <div class="pk-wechat-id-box">
       <span>微信号：</span>
       <code class="pk-wechat-id-code">towardsdawn</code>
-      <button type="button" class="pk-copy-btn pk-copy-btn--primary" data-copy-text="towardsdawn" aria-label="复制微信号 towardsdawn">
-        <i class="fa-regular fa-copy" aria-hidden="true"></i> 一键复制
+      <button type="button" class="pk-copy-btn pk-copy-btn--primary" data-copy-text="towardsdawn">
+        <i class="fa-regular fa-copy" aria-hidden="true"></i> 一键复制<span class="sr-only">微信号 towardsdawn</span>
       </button>
     </div>
     <p class="pk-wechat-note">添加好友时请备注您的<strong>机构 / 媒体名称与来意</strong>，以便第一时间通过并对接。</p>
