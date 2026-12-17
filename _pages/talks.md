@@ -5,15 +5,18 @@ permalink: /talks/
 description: 公开技术演讲、开发者大会、高校学术报告与实战工作坊。记录从校园极客到具身智能前沿的实战思考与工程总结，提供完整课件 PDF、演讲大纲与现场记录。
 nav: true
 nav_order: 3
+_styles: |
+  article > h2 { font-size: 1.75rem; }
+  article > h3 { font-size: 1.5rem; }
 ---
 
-### 🎙️ 精选公开演讲、技术研讨与实战工坊
+## 🎙️ 精选公开演讲、技术研讨与实战工坊
 
 > “论文里的机器人永远不会摔倒，摩擦力永远是线性的。但现实不是。算法可以在云端飘逸，但硬件必须在泥泞里打滚——请把手弄脏（Get your hands dirty），去感受物理世界的真实阻抗。”
 
 ---
 
-#### 🤖 一、 具身智能与大模型软硬协同 (Embodied AI & VLA)
+### 🤖 一、 具身智能与大模型软硬协同 (Embodied AI & VLA)
 
 <div class="card mb-4 shadow-sm border-left-primary">
   <div class="card-body">
@@ -22,7 +25,7 @@ nav_order: 3
       <span class="text-muted small">2026 · 清华大学</span>
     </div>
     <h4 class="card-title font-weight-bold">《代码的重量——如何用一行 Python 撬动物理世界》</h4>
-    <h6 class="card-subtitle text-muted mb-3">副题：跨越“虚实鸿沟”——从 GitHub 开源到具身智能的工程着陆 | 主办：清华大学具身智能俱乐部 (THU Embodied AI Club)</h6>
+    <p class="card-subtitle h6 text-muted mb-3">副题：跨越“虚实鸿沟”——从 GitHub 开源到具身智能的工程着陆 | 主办：清华大学具身智能俱乐部 (THU Embodied AI Club)</p>
     <p class="card-text">
       <strong>演讲背景与摘要：</strong>面对高校顶尖机器人与 AI 开发者，深度剖析从纯数字世界（LLM / VLM）走向物理实体世界的阻抗匹配。开篇直面 2025 国际人形机器人技能大赛夺冠背后的“工程幸存者偏差”，讲述在决赛前一周为消除步态抖动连续熬夜调试、在焊锡焦味与电机过热中攻坚真机闭环的战壕经历；详解消费级单卡上优化 80 层 VLA 模型推理与 LeRobot 机械臂低延迟控制的软硬件协同方法。
     </p>
@@ -48,7 +51,7 @@ nav_order: 3
       <span class="text-muted small">2026.03 · 具身智能创新评审</span>
     </div>
     <h4 class="card-title font-weight-bold">《打通具身智能落地的最后一公里：基于单卡的 WALL-OSS 机械臂全栈部署闭环》</h4>
-    <h6 class="card-subtitle text-muted mb-3">“具亮计划 2026” 答辩演讲 | 汇报人：张振尧（零零后科技）</h6>
+    <p class="card-subtitle h6 text-muted mb-3">“具亮计划 2026” 答辩演讲 | 汇报人：张振尧（零零后科技）</p>
     <p class="card-text">
       <strong>演讲背景与摘要：</strong>针对具身智能动辄依赖 8 卡集群与高昂算力的痛点，系统汇报团队在<strong>单张 32GB 显存消费级显卡 (RTX 5090)</strong> 上实现 80 层 VLA 大模型端到端微调与 LeRobot SO-101 真机平滑闭环的极致工程突破。现场展示抓取腕带与溜溜球任务的丝滑操作。
     </p>
@@ -74,7 +77,7 @@ nav_order: 3
       <span class="text-muted small">2026 · 开发者社群</span>
     </div>
     <h4 class="card-title font-weight-bold">《Single GPU Full Stack Embodied AI：消费级硬件上的具身智能全栈探索》</h4>
-    <h6 class="card-subtitle text-muted mb-3">单卡全栈具身智能实践分享</h6>
+    <p class="card-subtitle h6 text-muted mb-3">单卡全栈具身智能实践分享</p>
     <p class="card-text">
       <strong>演讲背景与摘要：</strong>向开源社区开发者系统讲解如何用一台单卡消费级主机完成从机器人硬件搭设、数据遥操作采集（LeRobot / SO-100）、异构传感器 Key Mapping 统一、流式数据微调到轻量化真机部署的全流程，打消初学者“没有算力集群就无法做具身智能”的壁垒。
     </p>
@@ -86,7 +89,7 @@ nav_order: 3
 
 ---
 
-#### 🛠️ 二、 开源硬件、极限压榨与工程量产 (Hardware Engineering & Maker)
+### 🛠️ 二、 开源硬件、极限压榨与工程量产 (Hardware Engineering & Maker)
 
 <div class="card mb-4 shadow-sm border-left-warning">
   <div class="card-body">
@@ -95,7 +98,7 @@ nav_order: 3
       <span class="text-muted small">2026.09 · 深圳会展中心</span>
     </div>
     <h4 class="card-title font-weight-bold">《从原型到真实应用：跨学科硬件项目的落地实践》</h4>
-    <h6 class="card-subtitle text-muted mb-3">第四届嘉立创开源硬件星火会主会场演讲 | 主讲人：张振尧（零零后科技 CEO）</h6>
+    <p class="card-subtitle h6 text-muted mb-3">第四届嘉立创开源硬件星火会主会场演讲 | 主讲人：张振尧（零零后科技 CEO）</p>
     <p class="card-text">
       <strong>演讲背景与摘要：</strong>在深圳会展中心 3.72:1 超宽屏主会场，面向数千名硬核硬件开发者、嵌入式工程师与创客同仁展开 15 分钟深度主题演讲。通过生动的“个人编年史”叙事，剖析一个跨学科硬件产品如何从学生时代的“玩具原型”一步步走向真实世界量产。
     </p>
@@ -121,7 +124,7 @@ nav_order: 3
       <span class="text-muted small">2025–2026 · 字节跳动</span>
     </div>
     <h4 class="card-title font-weight-bold">《用 Vibe Coding 与 Skill 打造具身智能 Agent：从“手搓”几千行 C++ 到一句话让机器人跳舞》</h4>
-    <h6 class="card-subtitle text-muted mb-3">字节跳动 AI+ 主题演讲 / ADG 技术研讨与工作坊 | 主讲人：张振尧</h6>
+    <p class="card-subtitle h6 text-muted mb-3">字节跳动 AI+ 主题演讲 / ADG 技术研讨与工作坊 | 主讲人：张振尧</p>
     <p class="card-text">
       <strong>演讲背景与摘要：</strong>传统机器人开发门槛极高，复杂的正逆运动学解算、ROS 环境配置、异构网络接口让大量富有创意的开发者和跨界设计师望而却步。张振尧现场展示如何借助以 Trae 为代表的现代 AI 编码助手开启 <strong>Vibe Coding</strong> 范式，通过自然语言编排 Agent Skill，将开发者从底层繁琐语法与环境报错中解放出来。
     </p>
@@ -145,7 +148,7 @@ nav_order: 3
       <span class="text-muted small">2026 · 地瓜机器人</span>
     </div>
     <h4 class="card-title font-weight-bold">《RDK 机器人操作系统与算法演进：从算力芯片到通用运动大脑》</h4>
-    <h6 class="card-subtitle text-muted mb-3">地瓜机器人开发者生态大会 | 特邀分享：地瓜生态资深开发者代表 张振尧</h6>
+    <p class="card-subtitle h6 text-muted mb-3">地瓜机器人开发者生态大会 | 特邀分享：地瓜生态资深开发者代表 张振尧</p>
     <p class="card-text">
       <strong>演讲背景与摘要：</strong>基于旭日/地瓜 RDK 系列嵌入式边缘算力套件，深入剖析国产端侧芯片在嵌入式 ROS2 桥接、多路 CSI 摄像头硬件编码、轻量化 Yolov8 目标追踪以及多传感器时间同步上的工程优化方案，助力开发者低成本打造高性能机器人系统。
     </p>
@@ -157,7 +160,7 @@ nav_order: 3
 
 ---
 
-#### 💡 三、 智能体变革与黑客松路演 (AI Engineering & Hackathon)
+### 💡 三、 智能体变革与黑客松路演 (AI Engineering & Hackathon)
 
 <div class="card mb-4 shadow-sm border-left-info">
   <div class="card-body">
@@ -166,7 +169,7 @@ nav_order: 3
       <span class="text-muted small">2026 · 扣子 AI 开发者大赛</span>
     </div>
     <h4 class="card-title font-weight-bold">《AI Engineering Revolution：智能体驱动的工程范式跃迁》</h4>
-    <h6 class="card-subtitle text-muted mb-3">扣子 (Coze) 开发者路演分享</h6>
+    <p class="card-subtitle h6 text-muted mb-3">扣子 (Coze) 开发者路演分享</p>
     <p class="card-text">
       <strong>演讲背景与摘要：</strong>探讨大型语言模型从“Chat 对话助手”走向“自动化工程全流程”的变革。深度解析多智能体任务拆解、状态机路由、工具动态调用以及基于上下文记忆的长链路任务执行方案。
     </p>
@@ -183,7 +186,7 @@ nav_order: 3
       <span class="text-muted small">2025–2026 · 开发者大赛</span>
     </div>
     <h4 class="card-title font-weight-bold">《PCBTool AI：基于大模型微调的电路硬件设计专家智能体》</h4>
-    <h6 class="card-subtitle text-muted mb-3">智能硬件设计与 EDA 自动化路演（该项目入选英伟达官方展台展示案例）</h6>
+    <p class="card-subtitle h6 text-muted mb-3">智能硬件设计与 EDA 自动化路演（该项目入选英伟达官方展台展示案例）</p>
     <p class="card-text">
       <strong>演讲背景与摘要：</strong>介绍利用 NVIDIA NIM 微服务架构与专用电路设计语料微调构建的 PCBTool AI 智能体系统。系统打通了从硬件原理图校验、元器件封装库推荐、阻抗走线建议到 Gerber 制造可行性分析的自动化全流程，将传统数天的硬件原理图初审缩短至数分钟。
     </p>
@@ -195,7 +198,7 @@ nav_order: 3
 
 ---
 
-#### 🎓 四、 青年创新、高校巡讲与闭门对谈 (University, Media & Industry Talks)
+### 🎓 四、 青年创新、高校巡讲与闭门对谈 (University, Media & Industry Talks)
 
 <div class="card mb-4 shadow-sm border-left-success">
   <div class="card-body">
@@ -204,7 +207,7 @@ nav_order: 3
       <span class="text-muted small">2025 · 北京化工大学</span>
     </div>
     <h4 class="card-title font-weight-bold">《从校园创客到技术创业者：一块碎屏引发的硬核探索》</h4>
-    <h6 class="card-subtitle text-muted mb-3">北京化工大学机工系生产实习大会 & 巴黎居里工程师学院特邀主题讲座 | 主讲人：张振尧</h6>
+    <p class="card-subtitle h6 text-muted mb-3">北京化工大学机工系生产实习大会 & 巴黎居里工程师学院特邀主题讲座 | 主讲人：张振尧</p>
     <p class="card-text">
       <strong>演讲背景与摘要：</strong>受母校邀请为机工系与工程师学院学弟学妹开展创新创业经验报告。张振尧以“一块摔碎的手机屏幕”为引子，坦诚分享如何从大一在宿舍里帮室友换屏、自学维修技术创立“新干线维修”服务 3000+ 订单、设立 100+ 勤工助学岗位，再到获得学校孵化基地支持创办零零后科技，研发“屋必安”物联网危房监测传感器助力脱贫攻坚防灾减灾，并最终跨入前沿具身智能赛道的真实蜕变历程。
     </p>
@@ -222,7 +225,7 @@ nav_order: 3
       <span class="text-muted small">2026 · 清华科技园 Luma</span>
     </div>
     <h4 class="card-title font-weight-bold">《从玩家到开发者，我为什么要给机器狗写 SDK？》</h4>
-    <h6 class="card-subtitle text-muted mb-3">清华科技园 Luma 具身智能闭门沙龙 | 对谈嘉宾：张振尧 × 维他动力赵哲伦 × 脑放电波 Nixon</h6>
+    <p class="card-subtitle h6 text-muted mb-3">清华科技园 Luma 具身智能闭门沙龙 | 对谈嘉宾：张振尧 × 维他动力赵哲伦 × 脑放电波 Nixon</p>
     <p class="card-text">
       <strong>沙龙核心观点：</strong>与具身机器人创业一线核心创始人展开长达数小时的高浓度硬核对话。剖析当前四足机器人赛道“硬件堆料过剩但开发者体验极差”的现实矛盾；分享为什么坚持逆向通讯协议并开源易用 Python SDK；展望四足机器狗从“展示大玩具”向巡检、科研以及桌面级物理执行终端演进的破局点。
     </p>
@@ -236,7 +239,7 @@ nav_order: 3
       <span class="text-muted small">2025.05 · 腾讯科技《具身之路》</span>
     </div>
     <h4 class="card-title font-weight-bold">《桌面机器人：下一代陪伴宠物，还是下一代智商税？》</h4>
-    <h6 class="card-subtitle text-muted mb-3">腾讯科技《具身之路》系列专题直播与产业深度研讨</h6>
+    <p class="card-subtitle h6 text-muted mb-3">腾讯科技《具身之路》系列专题直播与产业深度研讨</p>
     <p class="card-text">
       <strong>研讨重点：</strong>
       <ul class="mb-0 mt-2 pl-3">
@@ -251,14 +254,14 @@ nav_order: 3
 
 ---
 
-### 📸 开发者大会现场与演讲掠影
+## 📸 开发者大会现场与演讲掠影
 
 <div class="row my-4">
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
       <img src="/legacy/img/portfolio/191207-DevFEST.jpg" class="card-img-top img-fluid" alt="Google DevFest 现场">
       <div class="card-body p-3">
-        <h6 class="font-weight-bold mb-1">Google DevFest 开发者大会</h6>
+        <h3 class="h6 font-weight-bold mb-1">Google DevFest 开发者大会</h3>
         <small class="text-muted">参与 Google 开发者社区前沿技术分享与工作坊研讨</small>
       </div>
     </div>
@@ -268,7 +271,7 @@ nav_order: 3
     <div class="card h-100 shadow-sm">
       <img src="/legacy/img/portfolio/gdg2020.jpg" class="card-img-top img-fluid" alt="2020 谷歌开发者大会">
       <div class="card-body p-3">
-        <h6 class="font-weight-bold mb-1">谷歌开发者大会 (GDG) PRE</h6>
+        <h3 class="h6 font-weight-bold mb-1">谷歌开发者大会 (GDG) PRE</h3>
         <small class="text-muted">开源开发工具、Web 前沿与端侧计算实践交流</small>
       </div>
     </div>
@@ -278,7 +281,7 @@ nav_order: 3
     <div class="card h-100 shadow-sm">
       <img src="/legacy/img/portfolio/cxsqyj.jpg" class="card-img-top img-fluid" alt="创享商圈年会特邀演讲现场">
       <div class="card-body p-3">
-        <h6 class="font-weight-bold mb-1">创享商圈年会特邀演讲</h6>
+        <h3 class="h6 font-weight-bold mb-1">创享商圈年会特邀演讲</h3>
         <small class="text-muted">汇报高校青年硬核科技创业、技术服务与社会价值实践</small>
       </div>
     </div>
@@ -290,7 +293,7 @@ nav_order: 3
     <div class="card h-100 shadow-sm">
       <img src="/assets/img/awards/humanoid_robot_skills_champion.png" class="card-img-top img-fluid" alt="2025 国际人形机器人技能大赛（张江启动赛）人形机器人应用场景挑战赛张江记录第一名 荣誉证书">
       <div class="card-body p-3">
-        <h6 class="font-weight-bold mb-1">清华紫荆战队 · 张江启动赛纪录第一名证书</h6>
+        <h3 class="h6 font-weight-bold mb-1">清华紫荆战队 · 张江启动赛纪录第一名证书</h3>
         <small class="text-muted">2025 国际人形机器人技能大赛（上海张江）荣誉证书，参赛成员含本人</small>
       </div>
     </div>
@@ -300,8 +303,8 @@ nav_order: 3
     <div class="card h-100 shadow-sm">
       <img src="/assets/img/awards/nvidia_booth_showcase.jpg" class="card-img-top img-fluid" alt="英伟达展台现场案例展示">
       <div class="card-body p-3">
-        <h6 class="font-weight-bold mb-1">英伟达展台项目优秀案例展示</h6>
-        <h6 class="card-subtitle text-muted mb-2 font-size-sm">NVIDIA 官方展台深度展示与官方签署授权案例</h6>
+        <h3 class="h6 font-weight-bold mb-1">英伟达展台项目优秀案例展示</h3>
+        <p class="card-subtitle h6 text-muted mb-2 font-size-sm">NVIDIA 官方展台深度展示与官方签署授权案例</p>
         <small class="text-muted">PCBTool AI 电路设计专家智能体入选官方展台展示案例</small>
       </div>
     </div>
@@ -310,7 +313,7 @@ nav_order: 3
 
 ---
 
-### 📅 公开演讲与技术布道年表 (2019–2026)
+## 📅 公开演讲与技术布道年表 (2019–2026)
 
 上表为本人在影像与文字档案中**逐条可核证的 18 场次**（2019—2026），并非完整全量；平台覆盖 Google、腾讯科技、智源研究院、地瓜机器人、嘉立创、火山引擎、NVIDIA 生态、清华 MBA 具身智能俱乐部与小红书科技。线下单场规模最大为嘉立创星火大会（现场 2,000+ 工程师开发者），单场报名最快满员为模力营公开课（400+ 人）。各场次人数为**独立现场数据，非累计去重**。
 
@@ -337,14 +340,14 @@ nav_order: 3
 
 ---
 
-### 🎪 现场掠影与布道影像
+## 🎪 现场掠影与布道影像
 
 <div class="row my-4">
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
       <img src="/assets/img/journal/214-2026-robot_15014227296568480373-0.jpg" class="card-img-top img-fluid" alt="嘉立创第四届开源硬件星火会展馆现场，人群密集的蓝色展位">
       <div class="card-body p-3">
-        <h6 class="font-weight-bold mb-1">嘉立创开源硬件星火会 · 主会场演讲</h6>
+        <h3 class="h6 font-weight-bold mb-1">嘉立创开源硬件星火会 · 主会场演讲</h3>
         <small class="text-muted">2026.09 深圳会展中心，面向 2000+ 硬件工程师与创客，超宽屏主会场 15 分钟主题演讲。</small>
       </div>
     </div>
@@ -354,7 +357,7 @@ nav_order: 3
     <div class="card h-100 shadow-sm">
       <img src="/assets/img/journal/282-2026-robot_14846461585053848190-0.jpg" class="card-img-top img-fluid" alt="智算启航 AI 融合实战活动海报">
       <div class="card-body p-3">
-        <h6 class="font-weight-bold mb-1">火山引擎深圳社区 ADG 分享会</h6>
+        <h3 class="h6 font-weight-bold mb-1">火山引擎深圳社区 ADG 分享会</h3>
         <small class="text-muted">2026.01 Intel 大湾区创新中心，主讲《用 Vibe Coding 打造机器人 Agent》。</small>
       </div>
     </div>
@@ -364,7 +367,7 @@ nav_order: 3
     <div class="card h-100 shadow-sm">
       <img src="/assets/img/journal/142-2026-talk_15006050226552247034-0.jpg" class="card-img-top img-fluid" alt="展台前众人围观机器人演示">
       <div class="card-body p-3">
-        <h6 class="font-weight-bold mb-1">上海具身智能师资培训</h6>
+        <h3 class="h6 font-weight-bold mb-1">上海具身智能师资培训</h3>
         <small class="text-muted">2026.09 面向职教师资班讲授具身智能课程建设与真机实训，台下为未来的机器人专业教师。</small>
       </div>
     </div>
@@ -374,7 +377,7 @@ nav_order: 3
     <div class="card h-100 shadow-sm">
       <img src="/assets/img/journal/018-2026-talk_14877951463515558508-0.jpg" class="card-img-top img-fluid" alt="白板前授课与听众">
       <div class="card-body p-3">
-        <h6 class="font-weight-bold mb-1">开源硬件项目实战授课</h6>
+        <h3 class="h6 font-weight-bold mb-1">开源硬件项目实战授课</h3>
         <small class="text-muted">2026 社群公开课，白板推导 + 真机演示，讲解开源硬件从原型到可复现交付的全过程。</small>
       </div>
     </div>
@@ -384,7 +387,7 @@ nav_order: 3
     <div class="card h-100 shadow-sm">
       <img src="/assets/img/journal/141-2026-robot_14992955533069587062-0.jpg" class="card-img-top img-fluid" alt="WRC 北京站地瓜精酿馆活动观众席坐满听众">
       <div class="card-body p-3">
-        <h6 class="font-weight-bold mb-1">世界机器人大会 · 生态专场交流</h6>
+        <h3 class="h6 font-weight-bold mb-1">世界机器人大会 · 生态专场交流</h3>
         <small class="text-muted">2026 亦庄机器人主题酒馆场，与机器人团队及产业链上下游伙伴同台交流。</small>
       </div>
     </div>
@@ -394,7 +397,7 @@ nav_order: 3
     <div class="card h-100 shadow-sm">
       <img src="/assets/img/journal/318-2024-talk_14359734704853553670-0.jpg" class="card-img-top img-fluid" alt="AI Hacker House 活动海报">
       <div class="card-body p-3">
-        <h6 class="font-weight-bold mb-1">黑客松方法论分享</h6>
+        <h3 class="h6 font-weight-bold mb-1">黑客松方法论分享</h3>
         <small class="text-muted">2024 年起在多个 Hacker House 与开发者社区分享极限开发经验：作品 30%、演讲 30%、PPT 30%、运气 10%。</small>
       </div>
     </div>
@@ -404,7 +407,7 @@ nav_order: 3
     <div class="card h-100 shadow-sm">
       <img src="/assets/img/journal/171-2023-talk_14137199111566398198-0.jpg" class="card-img-top img-fluid" alt="中关村论坛众人参观圆形展项">
       <div class="card-body p-3">
-        <h6 class="font-weight-bold mb-1">中关村论坛 · 青年创新展区</h6>
+        <h3 class="h6 font-weight-bold mb-1">中关村论坛 · 青年创新展区</h3>
         <small class="text-muted">2023 年受邀参与中关村论坛展区交流与现场讲解，是早期以在校创业者身份亮相的国家级科技平台。</small>
       </div>
     </div>
@@ -414,7 +417,7 @@ nav_order: 3
     <div class="card h-100 shadow-sm">
       <img src="/assets/img/journal/015-2025-talk_14613282929681175074-0.jpg" class="card-img-top img-fluid" alt="展台人形机器人立姿展示">
       <div class="card-body p-3">
-        <h6 class="font-weight-bold mb-1">腾讯科技《具身之路》桌面机器人专场</h6>
+        <h3 class="h6 font-weight-bold mb-1">腾讯科技《具身之路》桌面机器人专场</h3>
         <small class="text-muted">2025.05 主持腾讯科技具身智能系列深度直播，围绕桌面陪伴机器人的真伪需求与商业化路径展开研讨。</small>
       </div>
     </div>

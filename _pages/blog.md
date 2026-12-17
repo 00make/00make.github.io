@@ -33,24 +33,22 @@ pagination:
 
   <div class="tag-category-list">
     <ul class="p-0 m-0">
+      {% assign has_categories = site.display_categories.size | default: 0 %}
       {% for tag in site.display_tags %}
         <li>
           <i class="fa-solid fa-hashtag fa-sm"></i> <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}">{{ tag }}</a>
+          {% if forloop.last == false or has_categories > 0 %}
+            <span aria-hidden="true" style="margin-left: 1rem">&bull;</span>
+          {% endif %}
         </li>
-        {% unless forloop.last %}
-          <p>&bull;</p>
-        {% endunless %}
       {% endfor %}
-      {% if site.display_categories.size > 0 and site.display_tags.size > 0 %}
-        <p>&bull;</p>
-      {% endif %}
       {% for category in site.display_categories %}
         <li>
           <i class="fa-solid fa-tag fa-sm"></i> <a href="{{ category | slugify | prepend: '/blog/category/' | relative_url }}">{{ category }}</a>
+          {% unless forloop.last %}
+            <span aria-hidden="true" style="margin-left: 1rem">&bull;</span>
+          {% endunless %}
         </li>
-        {% unless forloop.last %}
-          <p>&bull;</p>
-        {% endunless %}
       {% endfor %}
     </ul>
   </div>
@@ -179,7 +177,7 @@ pagination:
 </div>
 
   <div class="col-sm-3">
-    <img class="card-img" src="{{ post.thumbnail | relative_url }}" style="object-fit: cover; height: 90%" alt="image">
+    <img class="card-img" src="{{ post.thumbnail | relative_url }}" style="object-fit: cover; height: 90%" alt="{{ post.thumbnail_alt | default: '' | escape }}">
   </div>
 </div>
 {% endif %}
