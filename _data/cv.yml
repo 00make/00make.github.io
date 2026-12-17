@@ -1,6 +1,7 @@
 cv:
   name: 张振尧
   location: 中国·北京
+  email: contact@zhangzhenyao.com
   social_networks:
     - network: GitHub
       username: 00make

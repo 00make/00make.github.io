@@ -7,9 +7,22 @@ nav: true
 nav_order: 3
 ---
 
+<link rel="stylesheet" href="{{ '/assets/css/press-kit.css' | relative_url }}">
+
 ### 🎙️ 精选公开演讲、技术研讨与实战工坊
 
 > “论文里的机器人永远不会摔倒，摩擦力永远是线性的。但现实不是。算法可以在云端飘逸，但硬件必须在泥泞里打滚——请把手弄脏（Get your hands dirty），去感受物理世界的真实阻抗。”
+
+<div class="talks-cta-banner" role="region" aria-label="演讲邀请与媒体资料包">
+  <div class="talks-cta-content">
+    <p class="talks-cta-title">🎤 演讲邀请、学术报告与工作坊邀约</p>
+    <p class="talks-cta-desc">欢迎大会主办方、高校实验室与播客团队直接获取标准化演讲者简介与高清肖像照，或一键复制联络邮箱。</p>
+  </div>
+  <div class="talks-cta-actions">
+    <a href="/press/#press-kit" class="talks-cta-link"><i class="fa-solid fa-box-open" aria-hidden="true"></i> 媒体资料包与简介</a>
+    <span class="talks-cta-email-pill"><i class="fa-solid fa-envelope" aria-hidden="true"></i> {% al_email_protect_link site.data.socials.email %}</span>
+  </div>
+</div>
 
 ---
 
@@ -418,5 +431,16 @@ nav_order: 3
         <small class="text-muted">2025.05 主持腾讯科技具身智能系列深度直播，围绕桌面陪伴机器人的真伪需求与商业化路径展开研讨。</small>
       </div>
     </div>
+  </div>
+</div>
+
+<div class="talks-cta-banner" role="region" aria-label="底部演讲邀请与媒体资料包">
+  <div class="talks-cta-content">
+    <p class="talks-cta-title">📩 希望邀请分享或筹备活动主页？</p>
+    <p class="talks-cta-desc">媒体资料包内含一句话/短版/完整版简介、硬事实速查表与高清肖像照，均支持一键复制。</p>
+  </div>
+  <div class="talks-cta-actions">
+    <a href="/press/#press-kit" class="talks-cta-link"><i class="fa-solid fa-box-open" aria-hidden="true"></i> 前往媒体资料包</a>
+    <span class="talks-cta-email-pill"><i class="fa-solid fa-envelope" aria-hidden="true"></i> {% al_email_protect_link site.data.socials.email %}</span>
   </div>
 </div>
