@@ -3,12 +3,14 @@
     "format:prettier": "prettier . --write",
     "lint:prettier": "prettier . --check",
     "test:csp": "node test/csp_regression.js",
+    "test:unused-scripts": "node test/unused_scripts_regression.js",
     "test:visual": "playwright test --config test/visual/playwright.config.js",
     "test:visual:update": "playwright test --config test/visual/playwright.config.js --update-snapshots"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.1",
     "@shopify/prettier-plugin-liquid": "^1.11.1",
+    "pagefind": "1.6.0",
     "prettier": "^3.9.9",
     "purgecss": "9.1.0"
   }
