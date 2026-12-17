@@ -7,6 +7,293 @@ nav: true
 nav_order: 5
 ---
 
+<style>
+  .press-top-jump {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 0.375rem;
+    background-color: var(--global-card-bg-color);
+    font-size: 0.9rem;
+  }
+
+  .press-top-jump-note {
+    color: var(--global-text-color-light);
+    margin: 0;
+  }
+
+  .press-jump-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 0.375rem;
+    border: 1px solid var(--global-theme-color);
+    color: var(--global-theme-color) !important;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .press-jump-link:hover,
+  .press-jump-link:hover span,
+  .press-jump-link:hover i {
+    background-color: var(--global-theme-color);
+    color: #ffffff !important;
+    text-decoration: none !important;
+  }
+
+  html[data-theme="dark"] .press-jump-link:hover,
+  html[data-theme="dark"] .press-jump-link:hover span,
+  html[data-theme="dark"] .press-jump-link:hover i {
+    color: #0f172a !important;
+  }
+
+  .press-jump-link:focus-visible,
+  .press-kit-copy-btn:focus-visible,
+  .press-kit-quickbar-links a:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
+  }
+
+  #press-kit {
+    scroll-margin-top: 5.5rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 0.5rem;
+    background-color: var(--global-card-bg-color);
+    color: var(--global-text-color);
+    padding: 1.75rem;
+  }
+
+  .press-kit-title {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--global-divider-color);
+    color: var(--global-text-color);
+    font-weight: 700;
+  }
+
+  .press-kit-subtitle {
+    color: var(--global-text-color-light);
+    font-size: 0.92rem;
+    margin-bottom: 1rem;
+  }
+
+  .press-kit-quickbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    padding: 0.7rem 0.95rem;
+    margin-top: 0.75rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 0.375rem;
+    background-color: var(--global-bg-color);
+  }
+
+  .press-kit-quickbar-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .press-kit-wechat-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--global-text-color);
+  }
+
+  .press-kit-wechat-icon {
+    color: #07c160;
+    font-size: 1.05rem;
+  }
+
+  .press-kit-quickbar-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .press-kit-quickbar-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    font-size: 0.85rem;
+  }
+
+  .press-kit-quickbar-links a {
+    color: var(--global-text-color-light);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .press-kit-quickbar-links a:hover {
+    color: var(--global-theme-color);
+  }
+
+  .press-kit-qr-slot {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding-left: 0.75rem;
+    border-left: 1px solid var(--global-divider-color);
+  }
+
+  .press-kit-qr-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 0.25rem;
+    border: 1px solid var(--global-divider-color);
+    object-fit: cover;
+  }
+
+  .press-kit-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    line-height: 1.25;
+    border-radius: 0.3rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+  }
+
+  .press-kit-copy-primary {
+    background-color: var(--global-theme-color);
+    color: #ffffff !important;
+    border: 1px solid var(--global-theme-color);
+  }
+
+  .press-kit-copy-primary span,
+  .press-kit-copy-primary i {
+    color: #ffffff !important;
+  }
+
+  .press-kit-copy-primary:hover {
+    opacity: 0.9;
+  }
+
+  html[data-theme="dark"] .press-kit-copy-primary,
+  html[data-theme="dark"] .press-kit-copy-primary span,
+  html[data-theme="dark"] .press-kit-copy-primary i {
+    color: #0f172a !important;
+  }
+
+  .press-kit-copy-outline,
+  .press-kit-copy-outline span,
+  .press-kit-copy-outline i {
+    color: var(--global-theme-color) !important;
+  }
+
+  .press-kit-copy-outline {
+    background-color: transparent;
+    border: 1px solid var(--global-theme-color);
+  }
+
+  .press-kit-copy-outline:hover {
+    background-color: color-mix(in srgb, var(--global-theme-color) 10%, transparent);
+  }
+
+  .press-kit-copy-btn[data-copied="true"].press-kit-copy-outline {
+    background-color: color-mix(in srgb, var(--global-theme-color) 12%, transparent);
+  }
+
+  .press-kit-bio-section {
+    margin-top: 1.6rem;
+  }
+
+  .press-kit-bio-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.65rem;
+  }
+
+  .press-kit-bio-header h5 {
+    margin: 0;
+    font-weight: 700;
+    color: var(--global-text-color);
+  }
+
+  .press-kit-oneliner {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--global-theme-color);
+    background-color: var(--global-bg-color);
+    color: var(--global-text-color);
+    border-radius: 0 0.375rem 0.375rem 0;
+    font-size: 0.96rem;
+    line-height: 1.7;
+  }
+
+  .press-kit-bio-box {
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 0.375rem;
+    background-color: var(--global-bg-color);
+    color: var(--global-text-color);
+    font-size: 0.93rem;
+    line-height: 1.75;
+  }
+
+  .press-kit-table {
+    background-color: var(--global-bg-color);
+    color: var(--global-text-color);
+  }
+
+  .press-kit-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 576px) {
+    #press-kit {
+      padding: 1.15rem;
+    }
+
+    .press-kit-qr-slot {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+</style>
+
+<div class="press-top-jump">
+  <p class="press-top-jump-note">媒体采访、播客邀约与会议主办方？可直接获取标准化简介、肖像照与微信联络方式。</p>
+  <a href="#press-kit" class="press-jump-link" aria-label="直达媒体资料包">
+    <i class="fa-solid fa-box-open" aria-hidden="true"></i>
+    <span>直达媒体资料包</span>
+  </a>
+</div>
+
 ### 🏛️ 国家级权威主流媒体报道
 
 ---
@@ -369,57 +656,255 @@ nav_order: 5
 
 ---
 
-<div id="press-kit" class="border rounded p-4 bg-light my-5">
+<div id="press-kit" class="my-5">
+  <h3 class="press-kit-title">📦 媒体资料包 (Press Kit)</h3>
+  <p class="press-kit-subtitle">欢迎媒体记者、播客制作人、技术会议主办方与合作伙伴直接引用以下标准化介绍资料。</p>
 
-<h3 class="font-weight-bold text-dark border-bottom pb-2">📦 媒体资料包 (Press Kit)</h3>
-<p class="text-muted">欢迎媒体记者、播客制作人、技术会议主办方与合作伙伴直接引用以下标准化介绍资料。</p>
+{% assign wechat_qr_path = nil %}
+{% for file in site.static_files %}
+    {% if file.path == '/assets/img/wechat-qr.png' or file.path == '/assets/img/wechat-qr.jpg' or file.path == '/assets/img/wechat-qr.webp' %}
+      {% assign wechat_qr_path = file.path %}
+      {% break %}
+    {% endif %}
+{% endfor %}
 
-<h5 class="font-weight-bold mt-4">一句话简介 (One-Liner)</h5>
-<blockquote class="bg-white p-3 border-left border-primary rounded">
-张振尧，具身智能全栈工程师、NVIDIA 生态机器人技术布道者，2025 NVIDIA Hackathon 年度总决赛冠军，B站科技 UP 主（累计播放量 200 万+），曾获人民网、解放日报、China Daily、腾讯科技等主流媒体深度报道。
-</blockquote>
+  <div class="press-kit-quickbar" role="region" aria-label="快速联络栏">
+    <div class="press-kit-quickbar-left">
+      <span class="press-kit-wechat-label">
+        <i class="fa-brands fa-weixin press-kit-wechat-icon" aria-hidden="true"></i>
+        <span>微信：towardsdawn</span>
+      </span>
+      <button
+        type="button"
+        class="press-kit-copy-btn press-kit-copy-primary"
+        data-copy-text="towardsdawn"
+        data-default-label="复制微信号"
+        data-copied="false"
+        aria-label="复制微信号 towardsdawn"
+      >
+        <span class="press-kit-btn-label">复制微信号</span>
+      </button>
+    </div>
 
-<h5 class="font-weight-bold mt-4">短版简介 (~100 字)</h5>
-<div class="bg-white p-3 border rounded">
-张振尧，全栈具身智能工程师、机器人开发者生态布道者。斩获 2025 NVIDIA Hackathon 年度总决赛冠军、小红书首届黑客松硬件赛道三等奖，并作为清华大学紫荆战队成员在国际人形机器人技能大赛（上海张江）取得 1 项世界纪录 · 3 项冠军 · 4 项亚军。突破单张 RTX 5090 跑通 80 层 VLA 模型真机闭环；研发成果亮相世界人工智能大会 (WAIC)；B站原创科技内容播放超 200 万次。
+    <div class="press-kit-quickbar-right">
+      <div class="press-kit-quickbar-links">
+        <a href="/assets/img/prof_pic.jpg" target="_blank" rel="noopener noreferrer">高清证件肖像照</a>
+        <a href="/assets/img/events/191207-DevFEST.jpg" target="_blank" rel="noopener noreferrer">开发者大会现场照</a>
+      </div>
+      {% if wechat_qr_path %}
+        <div class="press-kit-qr-slot">
+          <img src="{{ wechat_qr_path | relative_url }}" alt="张振尧微信二维码" class="press-kit-qr-img" loading="lazy">
+        </div>
+      {% endif %}
+    </div>
+
+  </div>
+
+  <div class="press-kit-bio-section">
+    <div class="press-kit-bio-header">
+      <h5>一句话简介 (One-Liner)</h5>
+      <button
+        type="button"
+        class="press-kit-copy-btn press-kit-copy-outline"
+        data-copy-target="press-bio-one-liner"
+        data-default-label="复制简介"
+        data-copied="false"
+        aria-label="复制一句话简介"
+      >
+        <i class="fa-regular fa-copy" aria-hidden="true"></i>
+        <span class="press-kit-btn-label">复制简介</span>
+      </button>
+    </div>
+    <blockquote id="press-bio-one-liner" class="press-kit-oneliner">
+      张振尧，具身智能全栈工程师、NVIDIA 生态机器人技术布道者，2025 NVIDIA Hackathon 年度总决赛冠军，B站科技 UP 主（累计播放量 200 万+），曾获人民网、解放日报、China Daily、腾讯科技等主流媒体深度报道。
+    </blockquote>
+  </div>
+
+  <div class="press-kit-bio-section">
+    <div class="press-kit-bio-header">
+      <h5>短版简介 (~100 字)</h5>
+      <button
+        type="button"
+        class="press-kit-copy-btn press-kit-copy-outline"
+        data-copy-target="press-bio-short"
+        data-default-label="复制简介"
+        data-copied="false"
+        aria-label="复制短版简介"
+      >
+        <i class="fa-regular fa-copy" aria-hidden="true"></i>
+        <span class="press-kit-btn-label">复制简介</span>
+      </button>
+    </div>
+    <div id="press-bio-short" class="press-kit-bio-box">
+      张振尧，全栈具身智能工程师、机器人开发者生态布道者。斩获 2025 NVIDIA Hackathon 年度总决赛冠军、小红书首届黑客松硬件赛道三等奖，并作为清华大学紫荆战队成员在国际人形机器人技能大赛（上海张江）取得 1 项世界纪录 · 3 项冠军 · 4 项亚军。突破单张 RTX 5090 跑通 80 层 VLA 模型真机闭环；研发成果亮相世界人工智能大会 (WAIC)；B站原创科技内容播放超 200 万次。
+    </div>
+  </div>
+
+  <div class="press-kit-bio-section">
+    <div class="press-kit-bio-header">
+      <h5>完整版简介 (~300 字)</h5>
+      <button
+        type="button"
+        class="press-kit-copy-btn press-kit-copy-outline"
+        data-copy-target="press-bio-full"
+        data-default-label="复制简介"
+        data-copied="false"
+        aria-label="复制完整版简介"
+      >
+        <i class="fa-regular fa-copy" aria-hidden="true"></i>
+        <span class="press-kit-btn-label">复制简介</span>
+      </button>
+    </div>
+    <div id="press-bio-full" class="press-kit-bio-box">
+      张振尧（Max），毕业于北京化工大学机械设计制造及其自动化专业，大学期间创立零零后（北京）科技有限公司——全国首家零零后高新技术企业，个人入选中关村 U30 雏鹰人才。现任 Genesis 开源具身 AI 社区中国区产品创新与推广负责人、地瓜机器人开发者代表、探月具身智能社区 CTO。他兼具硬核极客工程力与高影响力技术布道力：曾斩获 2025 NVIDIA Hackathon 年度总决赛冠军、小红书黑客松巅峰赛硬件赛道三等奖，并作为清华大学紫荆战队成员在国际人形机器人技能大赛（上海张江）取得 1 项世界纪录 · 3 项冠军 · 4 项亚军；成功在单张 32GB 显存消费级显卡上跑通 80 层 VLA 模型（WALL-OSS）全链路微调与机械臂真机闭环；项目受邀在 2026 世界人工智能大会（WAIC）展出，并接受人民网、解放日报、China Daily、腾讯科技、钛媒体等权威媒体深度报道与专访。
+    </div>
+  </div>
+
+  <h5 class="font-weight-bold mt-4">可接受采访与演讲议题</h5>
+  <ul>
+    <li><strong>消费级硬件极限部署</strong>：没有 8 卡服务器，如何用单卡玩转具身智能 VLA 大模型？</li>
+    <li><strong>黑客松敏捷交付方法论</strong>：如何在 48 小时内从零完成软硬件一体具身机器人？</li>
+    <li><strong>机器人商业化与租赁现实</strong>：人形机器人与四足狗的落地真实现状与二次开发成本</li>
+    <li><strong>机器人工程学科普</strong>：人形机器人运动控制、冲击力学、散热与换电架构设计</li>
+    <li><strong>开源生态与开发者网络</strong>：开源物理仿真（Genesis / Isaac）、国产芯片平台与开发者社区运营</li>
+  </ul>
+
+  <h5 class="font-weight-bold mt-4">硬事实速查表 (Fact Sheet，可直接引用)</h5>
+  <div class="table-responsive">
+    <table class="table table-sm table-bordered press-kit-table mb-0">
+      <tbody>
+        <tr><th scope="row" class="w-25">企业实体</th><td>零零后（北京）科技有限公司，2019 年 4 月创立（大学期间），北京市中关村高新技术企业，认定编号 20202010386401</td></tr>
+        <tr><th scope="row">人才认定</th><td>个人入选中关村 U30 雏鹰人才；公司获雏鹰人才企业支持</td></tr>
+        <tr><th scope="row">代表作品</th><td>「吹了么」(TRI.ME) 具身浴室理容机械臂 —— 模块化七轴机械臂 + 视觉大模型，48 小时极限开发</td></tr>
+        <tr><th scope="row">算力突破</th><td>单张 32GB 显存消费级显卡 (RTX 5090) 跑通 80 层 VLA 模型 (WALL-OSS) 全链路微调与机械臂真机闭环</td></tr>
+        <tr><th scope="row">开放数据</th><td>HuggingFace 公开 8199 帧遥操作物理轨迹数据集 (so100_teleoperation_dataset)</td></tr>
+        <tr><th scope="row">赛事成绩</th><td>2025 NVIDIA Hackathon 年度总决赛冠军 · 亚马逊开发者峰会现场挑战赛冠军 · 小红书首届黑客松硬件赛道三等奖 · 2025 国际人形机器人技能大赛（清华大学紫荆战队）1 项赛会纪录 · 3 项冠军 · 4 项亚军</td></tr>
+        <tr><th scope="row">赛事组织</th><td>中国首届"探月计划 · Physical AI 黑客松"赛事主理人兼决赛评委（北京中关村，200 位开发者 · 50 支战队）；2026 年一年内以参赛者 / 官方讲师 / 决赛评委 / 赞助商四类身份参与 4 场行业级黑客松</td></tr>
+        <tr><th scope="row">开源工作</th><td>四足机器人底层驱动 <code>dmcan</code> 与 <code>robodog</code> 等开源项目，已开源并被开发者社区使用</td></tr>
+        <tr><th scope="row">现任职务</th><td>Genesis 开源具身 AI 社区中国区产品创新与推广负责人 · 地瓜机器人开发者代表 · 探月具身智能社区 CTO</td></tr>
+        <tr><th scope="row">内容影响力</th><td>B 站官方"校园星 UP"认证，原创科技内容累计播放超 200 万次</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h5 class="font-weight-bold mt-4">官方肖像照与联络通道</h5>
+  <ul class="mb-0">
+    <li><strong>肖像照下载</strong>：<a href="/assets/img/prof_pic.jpg" target="_blank" rel="noopener noreferrer">高清证件肖像照</a> ｜ <a href="/assets/img/events/191207-DevFEST.jpg" target="_blank" rel="noopener noreferrer">开发者大会现场照</a></li>
+    <li>
+      <strong>微信</strong>：towardsdawn（添加请备注媒体/机构名称）
+      <button
+        type="button"
+        class="press-kit-copy-btn press-kit-copy-outline ml-2"
+        data-copy-text="towardsdawn"
+        data-default-label="复制微信号"
+        data-copied="false"
+        aria-label="复制微信号 towardsdawn"
+      >
+        <i class="fa-regular fa-copy" aria-hidden="true"></i>
+        <span class="press-kit-btn-label">复制微信号</span>
+      </button>
+    </li>
+  </ul>
+
+<span id="press-kit-copy-status" class="press-kit-sr-only" aria-live="polite"></span>
 </div>
 
-<h5 class="font-weight-bold mt-4">完整版简介 (~300 字)</h5>
-<div class="bg-white p-3 border rounded">
-张振尧（Max），毕业于北京化工大学机械设计制造及其自动化专业，大学期间创立零零后（北京）科技有限公司——全国首家零零后高新技术企业，个人入选中关村 U30 雏鹰人才。现任 Genesis 开源具身 AI 社区中国区产品创新与推广负责人、地瓜机器人开发者代表、探月具身智能社区 CTO。他兼具硬核极客工程力与高影响力技术布道力：曾斩获 2025 NVIDIA Hackathon 年度总决赛冠军、小红书黑客松巅峰赛硬件赛道三等奖，并作为清华大学紫荆战队成员在国际人形机器人技能大赛（上海张江）取得 1 项世界纪录 · 3 项冠军 · 4 项亚军；成功在单张 32GB 显存消费级显卡上跑通 80 层 VLA 模型（WALL-OSS）全链路微调与机械臂真机闭环；项目受邀在 2026 世界人工智能大会（WAIC）展出，并接受人民网、解放日报、China Daily、腾讯科技、钛媒体等权威媒体深度报道与专访。
-</div>
+<script>
+  (function () {
+    const statusEl = document.getElementById("press-kit-copy-status");
+    const timers = new WeakMap();
 
-<h5 class="font-weight-bold mt-4">可接受采访与演讲议题</h5>
-<ul>
-  <li><strong>消费级硬件极限部署</strong>：没有 8 卡服务器，如何用单卡玩转具身智能 VLA 大模型？</li>
-  <li><strong>黑客松敏捷交付方法论</strong>：如何在 48 小时内从零完成软硬件一体具身机器人？</li>
-  <li><strong>机器人商业化与租赁现实</strong>：人形机器人与四足狗的落地真实现状与二次开发成本</li>
-  <li><strong>机器人工程学科普</strong>：人形机器人运动控制、冲击力学、散热与换电架构设计</li>
-  <li><strong>开源生态与开发者网络</strong>：开源物理仿真（Genesis / Isaac）、国产芯片平台与开发者社区运营</li>
-</ul>
+    function fallbackCopyText(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.top = "-9999px";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(textarea);
+      return ok;
+    }
 
-<h5 class="font-weight-bold mt-4">硬事实速查表 (Fact Sheet，可直接引用)</h5>
-<div class="table-responsive">
-<table class="table table-sm table-bordered bg-white mb-0">
-  <tbody>
-    <tr><th scope="row" class="w-25">企业实体</th><td>零零后（北京）科技有限公司，2019 年 4 月创立（大学期间），北京市中关村高新技术企业，认定编号 20202010386401</td></tr>
-    <tr><th scope="row">人才认定</th><td>个人入选中关村 U30 雏鹰人才；公司获雏鹰人才企业支持</td></tr>
-    <tr><th scope="row">代表作品</th><td>「吹了么」(TRI.ME) 具身浴室理容机械臂 —— 模块化七轴机械臂 + 视觉大模型，48 小时极限开发</td></tr>
-    <tr><th scope="row">算力突破</th><td>单张 32GB 显存消费级显卡 (RTX 5090) 跑通 80 层 VLA 模型 (WALL-OSS) 全链路微调与机械臂真机闭环</td></tr>
-    <tr><th scope="row">开放数据</th><td>HuggingFace 公开 8199 帧遥操作物理轨迹数据集 (so100_teleoperation_dataset)</td></tr>
-    <tr><th scope="row">赛事成绩</th><td>2025 NVIDIA Hackathon 年度总决赛冠军 · 亚马逊开发者峰会现场挑战赛冠军 · 小红书首届黑客松硬件赛道三等奖 · 2025 国际人形机器人技能大赛（清华大学紫荆战队）1 项赛会纪录 · 3 项冠军 · 4 项亚军</td></tr>
-    <tr><th scope="row">赛事组织</th><td>中国首届"探月计划 · Physical AI 黑客松"赛事主理人兼决赛评委（北京中关村，200 位开发者 · 50 支战队）；2026 年一年内以参赛者 / 官方讲师 / 决赛评委 / 赞助商四类身份参与 4 场行业级黑客松</td></tr>
-    <tr><th scope="row">开源工作</th><td>四足机器人底层驱动 <code>dmcan</code> 与 <code>robodog</code> 等开源项目，已开源并被开发者社区使用</td></tr>
-    <tr><th scope="row">现任职务</th><td>Genesis 开源具身 AI 社区中国区产品创新与推广负责人 · 地瓜机器人开发者代表 · 探月具身智能社区 CTO</td></tr>
-    <tr><th scope="row">内容影响力</th><td>B 站官方"校园星 UP"认证，原创科技内容累计播放超 200 万次</td></tr>
-  </tbody>
-</table>
-</div>
+    function copyText(text) {
+      if (window.isSecureContext && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        return navigator.clipboard.writeText(text).then(
+          function () {
+            return true;
+          },
+          function () {
+            return fallbackCopyText(text);
+          }
+        );
+      }
+      return Promise.resolve(fallbackCopyText(text));
+    }
 
-<h5 class="font-weight-bold mt-4">官方肖像照与联络通道</h5>
-<ul>
-  <li><strong>肖像照下载</strong>：<a href="/assets/img/prof_pic.jpg" target="_blank">高清证件肖像照</a> ｜ <a href="/assets/img/events/191207-DevFEST.jpg" target="_blank">开发者大会现场照</a></li>
-  <li><strong>微信</strong>：towardsdawn（添加请备注媒体/机构名称）</li>
-</ul>
+    function setCopiedState(btn, copied) {
+      const labelEl = btn.querySelector(".press-kit-btn-label");
+      const iconEl = btn.querySelector("i");
+      const defaultLabel = btn.getAttribute("data-default-label") || "复制";
 
-</div>
+      if (copied) {
+        btn.setAttribute("data-copied", "true");
+        if (labelEl) labelEl.textContent = "已复制";
+        if (iconEl) {
+          iconEl.className = "fa-solid fa-check";
+        }
+      } else {
+        btn.setAttribute("data-copied", "false");
+        if (labelEl) labelEl.textContent = defaultLabel;
+        if (iconEl) {
+          iconEl.className = "fa-regular fa-copy";
+        }
+      }
+    }
+
+    document.querySelectorAll("#press-kit .press-kit-copy-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const directText = btn.getAttribute("data-copy-text");
+        const targetId = btn.getAttribute("data-copy-target");
+        let text = directText || "";
+        if (!text && targetId) {
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            text = targetEl.textContent.trim();
+          }
+        }
+        if (!text) return;
+
+        copyText(text).then(function (ok) {
+          const existingTimer = timers.get(btn);
+          if (existingTimer) clearTimeout(existingTimer);
+
+          if (ok) {
+            setCopiedState(btn, true);
+            if (statusEl) {
+              statusEl.textContent = "已复制到剪贴板";
+            }
+          } else {
+            const labelEl = btn.querySelector(".press-kit-btn-label");
+            if (labelEl) labelEl.textContent = "请手动复制";
+            if (statusEl) {
+              statusEl.textContent = "无法自动复制，请手动选择复制";
+            }
+          }
+
+          const timer = setTimeout(function () {
+            setCopiedState(btn, false);
+            timers.delete(btn);
+          }, 2000);
+          timers.set(btn, timer);
+        });
+      });
+    });
+  })();
+</script>

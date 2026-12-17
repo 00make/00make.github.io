@@ -4,4 +4,4 @@ cv_pdf: /assets/pdf/resume/resume.pdf
 wechat:
   logo: fa-brands fa-weixin
   title: 微信 (towardsdawn)
-  url: https://zhangzhenyao.com/press/#press-kit
+  url: /press/#press-kit

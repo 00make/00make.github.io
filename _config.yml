@@ -7,7 +7,7 @@ first_name: 张振尧
 middle_name:
 last_name:
 contact_note: >
-  合作、演讲邀请与媒体采访，欢迎通过微信或媒体资料包联络。
+  合作、演讲邀请与媒体采访，欢迎通过微信或 <a href="/press/#press-kit">媒体资料包</a> 联络。
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   张振尧，具身智能全栈工程师、机器人开发者生态布道者。NVIDIA Hackathon 年度总决赛冠军。
 footer_text: >
