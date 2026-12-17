@@ -1,12 +1,16 @@
-{% assign img_path = include.path | remove: '.jpg' | remove: '.jpeg' | remove: '.png' | remove: '.tiff' | remove: '.gif' %}
 {% assign clean_path = include.path | default: '' | strip %}
 {% assign first_char = clean_path | slice: 0, 1 %}
 {% if first_char == '/' %}
   {% assign clean_path = clean_path | remove_first: '/' %}
 {% endif %}
 {% assign parts = clean_path | split: '.' %}
-{% assign ext = parts.last | downcase %}
+{% assign ext_raw = parts.last %}
+{% assign ext = ext_raw | downcase %}
 {% assign ext_dot = ext | prepend: '.' %}
+{% assign ext_suffix = ext_raw | prepend: '.' %}
+{% assign ext_len = ext_suffix | size %}
+{% assign base_len = clean_path | size | minus: ext_len %}
+{% assign img_path = clean_path | slice: 0, base_len %}
 {% assign resolved_width = include.width | default: '' %}
 {% assign resolved_height = include.height | default: '' %}
 {% if resolved_width == '' and resolved_height == '' and include.path %}
@@ -24,6 +28,12 @@
     {% endif %}
   {% endfor %}
 {% endif %}
+{% assign emit_responsive_source = false %}
+{% if in_imagemagick_dir %}
+  {% unless include.avoid_scaling %}
+    {% assign emit_responsive_source = true %}
+  {% endunless %}
+{% endif %}
 
 <figure
   {% if include.figure_class %}
@@ -39,19 +49,17 @@
       See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
       https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
     -->
-    {% if in_imagemagick_dir %}
-      {% unless include.avoid_scaling %}
-        <source
-          class="responsive-img-srcset"
-          srcset="{% for i in site.imagemagick.widths %}{{ img_path | relative_url }}-{{ i }}.webp {{ i }}w{% unless forloop.last %}, {% endunless %}{% endfor %}"
-          type="image/webp"
-          {% if include.sizes %}
-            sizes="{{ include.sizes }}"
-          {% else %}
-            sizes="95vw"
-          {% endif %}
-        >
-      {% endunless %}
+    {% if emit_responsive_source %}
+      <source
+        class="responsive-img-srcset"
+        srcset="{% for i in site.imagemagick.widths %}{{ img_path | relative_url }}-{{ i }}.webp {{ i }}w{% unless forloop.last %}, {% endunless %}{% endfor %}"
+        type="image/webp"
+        {% if include.sizes %}
+          sizes="{{ include.sizes }}"
+        {% else %}
+          sizes="95vw"
+        {% endif %}
+      >
     {% endif %}
     <img
       src="{% if include.url %}{{ include.url }}{% elsif include.cache_bust %}{{ include.path | relative_url | bust_file_cache }}{% else %}{{ include.path | relative_url }}{% endif %}"
@@ -99,7 +107,9 @@
         loading="lazy"
       {% endif %}
       decoding="{% if include.decoding %}{{ include.decoding }}{% else %}async{% endif %}"
-      onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"
+      {% if emit_responsive_source %}
+        onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"
+      {% endif %}
     >
   </picture>
 

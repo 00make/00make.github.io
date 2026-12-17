@@ -2,7 +2,7 @@
 layout: page
 title: 农村住房安全管理系统 (屋必安)
 description: 作为公司创始人带领零零后科技独立自研并在安徽青阳县政府落地，录入 4,784 户建档立卡贫困户、落实 985 户低保户危房改造，助力石台县退出贫困县序列；获挑战杯省部级奖、国家级大创立项结题与国家计算机软件著作权登记。
-img: legacy/img/portfolio/hms-sys2.png
+img: assets/img/legacy/hms-sys2.png
 importance: 8
 category: 开源生态与创业
 related_publications: false
