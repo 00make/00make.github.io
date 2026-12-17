@@ -143,7 +143,9 @@ pagination:
 </div>
 
   <div class="col-sm-3">
-    <img class="card-img" src="{{ post.thumbnail | relative_url }}" style="object-fit: cover; height: 90%" alt="image">
+    {% assign thumb_w = post.thumbnail | image_width %}
+    {% assign thumb_h = post.thumbnail | image_height %}
+    <img class="card-img" src="{{ post.thumbnail | relative_url }}"{% if thumb_w and thumb_h %} width="{{ thumb_w }}" height="{{ thumb_h }}"{% endif %} loading="lazy" decoding="async" style="object-fit: cover; height: 90%" alt="{{ post.title | escape }}">
   </div>
 </div>
 {% endif %}
