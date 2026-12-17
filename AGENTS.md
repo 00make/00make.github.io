@@ -45,7 +45,7 @@ Read [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#failure-modes-that-produce-no
 
 ## Validated local command set
 
-Run from the repo root, in this order:
+Run from the repo root, in this order (local `bundle install` and Jekyll checks target Ruby 3.3, matching CI):
 
 ```bash
 bundle install
