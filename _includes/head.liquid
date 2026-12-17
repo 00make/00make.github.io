@@ -63,7 +63,6 @@
     >
   </noscript>
 {% endif %}
-
 {% assign has_code_highlight = false %}
 {% if page.code_highlight or content contains 'class="highlight"' %}
   {% assign has_code_highlight = true %}
@@ -100,11 +99,11 @@
 {% endcomment %}
 {% if site.icon.size <= 4 %}
   <link
-    rel="shortcut icon"
+    rel="icon"
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ site.icon }}</text></svg>"
   >
 {% elsif site.icon and site.icon != '' %}
-  <link rel="shortcut icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url | bust_file_cache}}">
+  <link rel="icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url | bust_file_cache}}">
 {% endif %}
 {% comment %}
   iOS home-screen bookmarks need `rel="apple-touch-icon"` pointing at a real raster
@@ -134,9 +133,11 @@
   <link rel="apple-touch-icon" href="{{ apple_touch_icon_url }}">
 {% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url | bust_css_cache }}">
+<link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url | bust_file_cache }}">
 {% if page.layout == 'cv' and site.plugins contains 'al_folio_cv' and site.al_folio.features.cv.enabled != false %}
   <link rel="stylesheet" href="{{ '/assets/css/al-folio-cv.css' | relative_url | bust_file_cache }}">
 {% endif %}
+<link rel="stylesheet" href="{{ '/assets/css/a11y-overrides.css' | relative_url | bust_file_cache }}">
 <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
 
 {% if site.enable_darkmode %}
