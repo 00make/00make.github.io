@@ -5,6 +5,13 @@
   const PAGEFIND_UI_CSS = "/pagefind/pagefind-ui.css";
   const PAGEFIND_THEME_CSS = "/assets/css/search/pagefind-theme.css";
 
+  const PAGEFIND_BASE_OPTIONS = {
+    showSubResults: true,
+    showImages: false,
+    showEmptyFilters: false,
+    resetStyles: false,
+  };
+
   const PAGEFIND_TRANSLATIONS = {
     placeholder: "搜索演讲、荣誉、媒体、项目、博客、简历...",
     clear_search: "清空",
@@ -17,6 +24,18 @@
     alt_search: "未找到 [SEARCH_TERM]，以下展示 [DIFFERENT_TERM] 的结果",
     search_suggestion: "未找到 [SEARCH_TERM]，试试搜索以下关键词：",
     searching: "正在搜索 [SEARCH_TERM]...",
+  };
+
+  function createOptions(overrides) {
+    const extra = overrides || {};
+    const translations = Object.assign({}, PAGEFIND_TRANSLATIONS, extra.translations || {});
+    return Object.assign({}, PAGEFIND_BASE_OPTIONS, extra, {
+      translations: translations,
+    });
+  }
+
+  window.SitePagefindConfig = {
+    createOptions: createOptions,
   };
 
   let assetsPromise = null;
@@ -54,7 +73,10 @@
       script.src = src;
       script.async = true;
       script.onload = resolve;
-      script.onerror = reject;
+      script.onerror = function (err) {
+        script.remove();
+        reject(err);
+      };
       document.head.appendChild(script);
     });
   }
@@ -131,6 +153,13 @@
     backdrop.classList.add("is-open");
     document.body.style.overflow = "hidden";
 
+    if (!pagefindInitialized) {
+      const container = backdrop.querySelector("#pagefind-modal-search");
+      if (container) {
+        container.innerHTML = '<p class="pagefind-modal-status">正在加载搜索索引...</p>';
+      }
+    }
+
     ensureAssetsLoaded()
       .then(function () {
         if (!pagefindInitialized && typeof window.PagefindUI !== "undefined") {
@@ -138,25 +167,22 @@
           if (container) {
             container.innerHTML = "";
           }
-          new window.PagefindUI({
-            element: "#pagefind-modal-search",
-            showSubResults: true,
-            showImages: false,
-            showEmptyFilters: false,
-            resetStyles: false,
-            translations: PAGEFIND_TRANSLATIONS,
-          });
+          new window.PagefindUI(createOptions({ element: "#pagefind-modal-search" }));
           pagefindInitialized = true;
         }
         window.setTimeout(focusSearchInput, 30);
       })
       .catch(function () {
+        assetsPromise = null;
         const container = backdrop.querySelector("#pagefind-modal-search");
         if (container) {
-          container.innerHTML = '<p class="pagefind-modal-status">搜索索引暂未就绪，请前往 <a href="/search/">搜索页</a> 或运行构建后重试。</p>';
+          container.innerHTML =
+            '<p class="pagefind-modal-status">站内搜索暂时无法加载，请稍后重试，或前往 <a href="/search/">全站搜索页</a> / <a href="/">首页</a> 浏览内容。</p>';
         }
       });
   }
+
+  window.openSearchModal = openModal;
 
   function closeModal() {
     if (!modalEl) return;
@@ -181,12 +207,22 @@
   }
 
   function init() {
-    window.openSearchModal = openModal;
     initShortcutHint();
 
     const toggleBtn = document.getElementById("search-toggle");
     if (toggleBtn) {
       toggleBtn.addEventListener("click", function (event) {
+        event.preventDefault();
+        openModal();
+      });
+    }
+
+    const notFoundSearchBtn = document.getElementById("not-found-search-btn");
+    if (notFoundSearchBtn) {
+      notFoundSearchBtn.addEventListener("click", function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+          return;
+        }
         event.preventDefault();
         openModal();
       });
