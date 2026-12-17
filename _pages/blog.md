@@ -199,8 +199,17 @@ pagination:
                       {% assign read_time = 1 %}
                     {% endif %}
                     {% assign year = post.date | date: "%Y" %}
+                    {% assign post_lang = post.lang | default: 'zh' | downcase %}
+                    {% if post_lang contains 'en' %}
+                      {% assign post_lang_label = 'EN' %}
+                      {% assign post_lang_badge_class = 'badge badge-primary' %}
+                    {% else %}
+                      {% assign post_lang_label = '中文' %}
+                      {% assign post_lang_badge_class = 'badge badge-secondary' %}
+                    {% endif %}
 
                     <p class="post-meta">
+                      <span class="{{ post_lang_badge_class }} mr-1">{{ post_lang_label }}</span>
                       {{ t.reading_time.prefix }} {% include blog_post_read_time.liquid post=post %} {{ t.reading_time.suffix }}{% if char_count > 200 %} <span class="blog-longform-badge">长文</span>{% endif %} &nbsp; &middot; &nbsp;
                       <a href="{{ year | prepend: '/blog/' | append: '/' | relative_url }}">
                         <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
@@ -375,6 +384,14 @@ pagination:
     {% assign year = post.date | date: "%Y" %}
     {% assign tags = post.tags | join: "" %}
     {% assign categories = post.categories | join: "" %}
+    {% assign post_lang = post.lang | default: 'zh' | downcase %}
+    {% if post_lang contains 'en' %}
+      {% assign post_lang_label = 'EN' %}
+      {% assign post_lang_badge_class = 'badge badge-primary' %}
+    {% else %}
+      {% assign post_lang_label = '中文' %}
+      {% assign post_lang_badge_class = 'badge badge-secondary' %}
+    {% endif %}
 
     <li data-year="{{ year }}" data-tags="{{ post.tags | join: ',' | escape }}" data-title="{{ post.title | escape }}" data-chars="{{ char_count }}">
 
@@ -397,6 +414,7 @@ pagination:
       </h3>
       <p>{{ post.description }}</p>
       <p class="post-meta">
+        <span class="{{ post_lang_badge_class }} mr-1">{{ post_lang_label }}</span>
         {{ t.reading_time.prefix }} {% include blog_post_read_time.liquid post=post %} {{ t.reading_time.suffix }} &nbsp; &middot; &nbsp;
         {{ post.date | date: t.dates.format }}
         {% if char_count > 200 %}

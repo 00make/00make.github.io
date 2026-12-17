@@ -15,9 +15,9 @@ cv:
       url: https://zhangzhenyao.com/press/#press-kit
       fontawesome_icon_name: weixin
   sections:
-    Summary:
+    个人简介:
       - bullet: NVIDIA 生态走出来的机器人技术布道者：年度黑客松冠军 × 200 万受众开发者内容创作者 × 全栈具身智能工程师。既能亲手把大模型在单张消费级显卡上跑通真机闭环，也能把前沿技术生动讲给百万开发者听。曾获人民网、北京日报、解放日报、China Daily、腾讯科技等全网权威主流媒体深度专访与报道。
-    Experience:
+    工作经历:
       - company: 零零后（北京）科技有限公司
         position: 创始人 & CEO
         location: 中国·北京
@@ -67,7 +67,7 @@ cv:
         highlights:
           - 针对 RDK X3 / X5 嵌入式机器人计算平台进行算法适配、性能调优与开源样例开发。
           - 受邀担任全国开发者大会主讲嘉宾，推动国产边缘算力在机器人领域的普及。
-    Education:
+    教育背景:
       - institution: 北京化工大学 (BUCT)
         location: 中国·北京
         area: 机械设计制造及其自动化（巴黎居里工程师背景 / 自动化系）
@@ -78,7 +78,7 @@ cv:
           - 荣获北京化工大学最高荣誉之一“化大之星 · 校园青春榜样”
           - 获评首都大学生“青年服务国家”先进个人及社会实践优秀团队
           - 获得 ACM 大学生程序设计竞赛、中国高校计算机大赛等省级及以上科技竞赛奖项
-    Awards:
+    荣誉奖项:
       - name: 2025 NVIDIA Hackathon 年度总决赛冠军
         date: 2025-12
         summary: NVIDIA (英伟达)：全年黑客松总决赛最高荣誉，PCBTool AI (基于 NVIDIA NIM 智能体) 入选英伟达官方展台展示案例。
@@ -118,7 +118,7 @@ cv:
       - name: 中国计算机学会 (CCF) 宣传大使
         date: 2020-05
         summary: 中国计算机学会 (CCF)：积极推广计算机科学与工程开源文化。
-    Projects:
+    代表项目:
       - name: 单卡消费级 GPU 跑通 80 层 VLA 模型（WALL-OSS）全链路微调与真机闭环
         date: 2026-01
         url: https://github.com/00make
@@ -170,7 +170,7 @@ cv:
         highlights:
           - 拆分主页 / tapi(API) / ws(WebSocket 推送) / re(reCAPTCHA) / i(图片) / web / terms 七个子域，网页版基于 P 大树洞开源 web 版二次构建。
           - 2021-08-09 上线 Web 端，2021-08-13 iOS 客户端接入 App Store；以“开发人员”身份公开声明后台看不到真实身份，把匿名性做成产品契约。
-    Skills:
+    专业技能:
       - name: 具身智能与大模型
         summary: VLA 模型微调, LeRobot, 物理仿真 (Genesis / Isaac Sim), ROS/ROS2, 手眼标定, Sim-to-Real
       - name: 机器人运控与嵌入式
@@ -181,7 +181,7 @@ cv:
         summary: Python, C/C++, Go, PyTorch, LangChain, NVIDIA NIM, Git
       - name: 技术布道与生态运营
         summary: 200万+ B站科技 UP 主, 黑客松赛事主理与评审, 技术演讲与讲座, 开源社群构建
-    Certificates:
+    证书与知识产权:
       - name: NVIDIA DLI《大语言模型 — RAG 智能体入门》认证
         issuer: NVIDIA Deep Learning Institute
         date: 2025
