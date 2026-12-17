@@ -20,6 +20,7 @@ nav: false
   </div>
 
   <div id="search"></div>
+  <div id="search-live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 </div>
 
 <script src="{{ '/pagefind/pagefind-ui.js' | relative_url }}"></script>
@@ -27,12 +28,55 @@ nav: false
   (function () {
     "use strict";
 
+    function observePagefindStatus(container, liveRegion) {
+      if (!container || !liveRegion || typeof MutationObserver === "undefined") return;
+
+      let lastAnnounced = "";
+      let debounceTimer = null;
+
+      function syncStatus() {
+        const messageEl = container.querySelector(".pagefind-ui__message");
+        const nextText = messageEl ? messageEl.textContent.replace(/\s+/g, " ").trim() : "";
+
+        if (!nextText) {
+          lastAnnounced = "";
+          if (liveRegion.textContent !== "") {
+            liveRegion.textContent = "";
+          }
+          return;
+        }
+
+        if (nextText !== lastAnnounced) {
+          lastAnnounced = nextText;
+          liveRegion.textContent = nextText;
+        }
+      }
+
+      const observer = new MutationObserver(function () {
+        if (debounceTimer !== null) {
+          window.clearTimeout(debounceTimer);
+        }
+        debounceTimer = window.setTimeout(function () {
+          debounceTimer = null;
+          syncStatus();
+        }, 120);
+      });
+
+      observer.observe(container, { childList: true, subtree: true, characterData: true });
+      syncStatus();
+    }
+
     function initPagefindSearchPage() {
       const container = document.getElementById("search");
+      const liveRegion = document.getElementById("search-live-status");
       if (!container) return;
 
       if (typeof window.PagefindUI === "undefined") {
-        container.innerHTML = '<p class="text-muted">搜索索引暂未生成，请先执行 <code>npx pagefind --site _site</code>。</p>';
+        container.innerHTML =
+          '<p class="text-muted" role="status" aria-live="polite" aria-atomic="true">搜索索引暂未生成，请先执行 <code>npx pagefind --site _site</code>。</p>';
+        if (liveRegion) {
+          liveRegion.textContent = container.textContent.replace(/\s+/g, " ").trim();
+        }
         return;
       }
 
@@ -57,6 +101,8 @@ nav: false
           searching: "正在搜索 [SEARCH_TERM]...",
         },
       });
+
+      observePagefindStatus(container, liveRegion);
 
       const params = new URLSearchParams(window.location.search);
       const initialQuery = params.get("q");
