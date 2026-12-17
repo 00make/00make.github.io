@@ -4,10 +4,15 @@ on:
   repository_dispatch:
     types: [prettier-failed-on-pr]
 
+permissions:
+  contents: read
+
 jobs:
   comment:
     # available images: https://github.com/actions/runner-images#available-images
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
     steps:
       - name: PR comment with html diff 💬
         uses: thollander/actions-comment-pull-request@v3
