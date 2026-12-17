@@ -49,7 +49,7 @@ QUOTED_PATH_PAT = re.compile(r'["\'](/?(?:assets|legacy)/[^"\']+)["\']')
 MD_LINK_PAT = re.compile(r'\]\((/?(?:assets|legacy)/[^)]+)\)')
 UNQUOTED_PATH_PAT = re.compile(r'/?(?:assets|legacy)/[^\s"\'<>()\\;,]+')
 WEBP_VARIANT_PAT = re.compile(
-    r"^((?:assets/img|legacy/img/portfolio)/.+)-(?:480|800|1400)\.webp$"
+    r"^((?:assets/(?:img|proof)|legacy/img/portfolio)/.+)-(?:480|800|1400)\.webp$"
 )
 
 
@@ -75,17 +75,30 @@ def load_config_excludes(repo: str) -> set[str]:
     return excludes
 
 
-def load_allowlist(path: str) -> list[str]:
-    """Load allowlist patterns (exact paths or fnmatch globs)."""
-    patterns: list[str] = []
+def load_allowlist(path: str) -> tuple[list[str], list[str]]:
+    """Load allowlist patterns (exact paths or fnmatch globs).
+
+    Returns (unref_patterns, dup_patterns). Regular entries apply to both
+    unreferenced and duplicate checks; entries prefixed with 'dup:' apply
+    only to duplicate checks (reachability is still enforced).
+    """
+    unref_patterns: list[str] = []
+    dup_patterns: list[str] = []
     if not path or not os.path.isfile(path):
-        return patterns
+        return unref_patterns, dup_patterns
     with open(path, encoding="utf-8") as f:
         for line in f:
             entry = line.split("#", 1)[0].strip()
-            if entry:
-                patterns.append(entry)
-    return patterns
+            if not entry:
+                continue
+            if entry.startswith("dup:"):
+                pat = entry[4:].strip()
+                if pat:
+                    dup_patterns.append(pat)
+            else:
+                unref_patterns.append(entry)
+                dup_patterns.append(entry)
+    return unref_patterns, dup_patterns
 
 
 def is_allowlisted(rel_path: str, patterns: list[str]) -> bool:
@@ -239,11 +252,12 @@ def compute_reachable(repo: str, site_dir: str | None, all_files: set[str]) -> s
 
 
 def find_duplicates(
-    repo: str, all_files: set[str], allowlist: list[str] | None = None
+    repo: str, all_files: set[str], dup_allowlist: list[str] | None = None
 ) -> dict[str, list[str]]:
     by_hash: dict[str, list[str]] = defaultdict(list)
+    patterns = dup_allowlist or []
     for rel in sorted(all_files):
-        if allowlist and is_allowlisted(rel, allowlist):
+        if patterns and is_allowlisted(rel, patterns):
             continue
         p = os.path.join(repo, rel)
         h = hashlib.sha256()
@@ -291,7 +305,7 @@ def main() -> int:
     allowlist_path = args.allowlist or os.path.join(
         repo, ".github", "asset-hygiene-allowlist.txt"
     )
-    allowlist = load_allowlist(allowlist_path)
+    allowlist, dup_allowlist = load_allowlist(allowlist_path)
     all_files = collect_asset_files(repo)
     reachable = compute_reachable(repo, site_dir, all_files)
 
@@ -301,9 +315,7 @@ def main() -> int:
     allowlisted_used = sorted(
         f for f in (all_files - reachable) if is_allowlisted(f, allowlist)
     )
-    duplicates = find_duplicates(
-        repo, {f for f in all_files if not is_allowlisted(f, allowlist)}, allowlist
-    )
+    duplicates = find_duplicates(repo, all_files, dup_allowlist)
 
     unref_bytes = sum(os.path.getsize(os.path.join(repo, f)) for f in unreferenced)
     dup_extra_files = sum(len(fs) - 1 for fs in duplicates.values())

@@ -20,6 +20,7 @@ nav: false
   </div>
 
   <div id="search"></div>
+  <div id="search-live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <noscript>
     <div class="pagefind-search-noscript mt-3">
@@ -44,18 +45,60 @@ nav: false
   (function () {
     "use strict";
 
+    function observePagefindStatus(container, liveRegion) {
+      if (!container || !liveRegion || typeof MutationObserver === "undefined") return;
+
+      let lastAnnounced = "";
+      let debounceTimer = null;
+
+      function syncStatus() {
+        const messageEl = container.querySelector(".pagefind-ui__message");
+        const nextText = messageEl ? messageEl.textContent.replace(/\s+/g, " ").trim() : "";
+
+        if (!nextText) {
+          lastAnnounced = "";
+          if (liveRegion.textContent !== "") {
+            liveRegion.textContent = "";
+          }
+          return;
+        }
+
+        if (nextText !== lastAnnounced) {
+          lastAnnounced = nextText;
+          liveRegion.textContent = nextText;
+        }
+      }
+
+      const observer = new MutationObserver(function () {
+        if (debounceTimer !== null) {
+          window.clearTimeout(debounceTimer);
+        }
+        debounceTimer = window.setTimeout(function () {
+          debounceTimer = null;
+          syncStatus();
+        }, 120);
+      });
+
+      observer.observe(container, { childList: true, subtree: true, characterData: true });
+      syncStatus();
+    }
+
     function initPagefindSearchPage() {
       const container = document.getElementById("search");
+      const liveRegion = document.getElementById("search-live-status");
       if (!container) return;
 
       if (typeof window.PagefindUI === "undefined") {
         container.innerHTML =
-          '<div class="pagefind-search-fallback">' +
+          '<div class="pagefind-search-fallback" role="status" aria-live="polite" aria-atomic="true">' +
           "<p>站内搜索暂时不可用，请稍后刷新重试，或直接浏览主要栏目：" +
           '<a href="/">首页</a> · <a href="/projects/">项目</a> · <a href="/talks/">演讲</a> · <a href="/awards/">荣誉</a> · ' +
           '<a href="/press/">媒体</a> · <a href="/cv/">简历</a> · <a href="/blog/">日志</a> · <a href="/en/">English</a>。</p>' +
           '<p class="text-muted">Site search is temporarily unavailable. Please try again later, or browse the main sections via the links above or the <a href="/en/">English overview</a>.</p>' +
           "</div>";
+        if (liveRegion) {
+          liveRegion.textContent = container.textContent.replace(/\s+/g, " ").trim();
+        }
         return;
       }
 
@@ -73,6 +116,8 @@ nav: false
           : pageOverrides;
 
       const ui = new window.PagefindUI(options);
+
+      observePagefindStatus(container, liveRegion);
 
       const params = new URLSearchParams(window.location.search);
       const initialQuery = params.get("q");

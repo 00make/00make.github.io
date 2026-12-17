@@ -1,5 +1,6 @@
 _site
 .bundle
+.cache/
 .DS_Store
 .DS_store
 .idea

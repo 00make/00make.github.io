@@ -1,7 +1,12 @@
 {% assign t = site.data.i18n[site.lang] | default: site.data.i18n['zh-CN'] %}
 <header>
   <!-- Nav Bar -->
-  <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
+  <nav
+    id="navbar"
+    class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}"
+    role="navigation"
+    aria-label="{{ t.nav.primary_aria }}"
+  >
     <div class="container">
       {% if page.permalink != '/' %}
         <a class="navbar-brand title font-weight-lighter" href="{{ site.baseurl }}/">
@@ -117,13 +122,13 @@
               {% endif %}
             {% endif %}
           {% endfor %}
-          {% if site.pagefind_search or site.search_enabled %}
+          {% if site.pagefind_search %}
             <!-- Search -->
             <li class="nav-item">
-              <button id="search-toggle" type="button" title="{{ t.nav.search_title }}" aria-label="{{ t.nav.search_aria }}">
-                <span class="sr-only">{{ t.nav.search_aria }} </span>
+              <button id="search-toggle" type="button" title="{{ t.nav.search_title }}" aria-keyshortcuts="Control+K Meta+K">
+                <span class="sr-only">{{ t.nav.search_aria }}</span>
                 <span class="nav-link"
-                  ><span id="search-shortcut-hint">ctrl k</span> <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i
+                  ><span id="search-shortcut-hint" aria-hidden="true">ctrl k</span> <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i
                 ></span>
               </button>
             </li>
@@ -131,10 +136,20 @@
           {% if site.enable_darkmode %}
             <!-- Toggle theme mode -->
             <li class="toggle-container">
-              <button id="light-toggle" type="button" title="{{ t.nav.theme_title }}" aria-label="{{ t.nav.theme_aria }}">
-                <i class="fa-half-sun-moon" id="light-toggle-system"></i>
-                <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
-                <i class="fa-solid fa-sun" id="light-toggle-light"></i>
+              <button
+                id="light-toggle"
+                type="button"
+                title="{{ t.nav.theme_title }}"
+                aria-label="{{ t.nav.theme_aria }}"
+                data-theme-aria-template="{{ t.nav.theme_aria_template }}"
+                data-theme-title-template="{{ t.nav.theme_title_template }}"
+                data-theme-label-system="{{ t.nav.theme_mode_system }}"
+                data-theme-label-light="{{ t.nav.theme_mode_light }}"
+                data-theme-label-dark="{{ t.nav.theme_mode_dark }}"
+              >
+                <i class="fa-half-sun-moon" id="light-toggle-system" aria-hidden="true"></i>
+                <i class="fa-solid fa-moon" id="light-toggle-dark" aria-hidden="true"></i>
+                <i class="fa-solid fa-sun" id="light-toggle-light" aria-hidden="true"></i>
               </button>
             </li>
           {% endif %}
