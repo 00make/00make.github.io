@@ -50,8 +50,8 @@ latest_posts:
 <div class="row text-center my-4">
   <div class="col-6 mb-3">
     <div class="card h-100 shadow-sm p-3">
-      <h2 class="text-primary font-weight-bold mb-1">3 项</h2>
-      <small class="text-muted">顶级黑客松 / 机器人大赛冠军</small>
+      <h2 class="af-metric-value af-metric-value--primary mb-1">3 项</h2>
+      <small class="af-muted">顶级黑客松 / 机器人大赛冠军</small>
     </div>
   </div>
   <div class="col-6 mb-3">
@@ -63,20 +63,20 @@ latest_posts:
       style="text-decoration: none; color: inherit"
       aria-label="访问 B站 超级无敌麻辣串 个人主页（新标签页打开）"
     >
-      <h2 class="text-primary font-weight-bold mb-1">200万+</h2>
-      <small class="text-muted">B站科技内容播放量 (校园星UP)</small>
+      <h2 class="af-metric-value af-metric-value--primary mb-1">200万+</h2>
+      <small class="af-muted">B站科技内容播放量 (校园星UP)</small>
     </a>
   </div>
   <div class="col-6 mb-3">
     <div class="card h-100 shadow-sm p-3">
-      <h2 class="text-primary font-weight-bold mb-1">RTX 5090</h2>
-      <small class="text-muted">单卡跑通 80层 VLA 模型真机闭环</small>
+      <h2 class="af-metric-value af-metric-value--primary mb-1">RTX 5090</h2>
+      <small class="af-muted">单卡跑通 80层 VLA 模型真机闭环</small>
     </div>
   </div>
   <div class="col-6 mb-3">
     <div class="card h-100 shadow-sm p-3">
-      <h2 class="text-primary font-weight-bold mb-1">500+ 台</h2>
-      <small class="text-muted">端侧离线语音与硬件量产交付</small>
+      <h2 class="af-metric-value af-metric-value--primary mb-1">500+ 台</h2>
+      <small class="af-muted">端侧离线语音与硬件量产交付</small>
     </div>
   </div>
 </div>
@@ -115,26 +115,26 @@ latest_posts:
       style="text-decoration: none; color: inherit"
       aria-label="访问 HuggingFace 00make 开源主页（新标签页打开）"
     >
-      <h2 class="text-success font-weight-bold mb-1">8,199 帧</h2>
-      <small class="text-muted">HuggingFace 公开遥操作物理轨迹数据集</small>
+      <h2 class="af-metric-value af-metric-value--success mb-1">8,199 帧</h2>
+      <small class="af-muted">HuggingFace 公开遥操作物理轨迹数据集</small>
     </a>
   </div>
   <div class="col-6 col-md-3 mb-3">
     <div class="card h-100 shadow-sm p-3">
-      <h2 class="text-success font-weight-bold mb-1">18 场次</h2>
-      <small class="text-muted">2019–2026 可核证公开演讲与技术布道</small>
+      <h2 class="af-metric-value af-metric-value--success mb-1">18 场次</h2>
+      <small class="af-muted">2019–2026 可核证公开演讲与技术布道</small>
     </div>
   </div>
   <div class="col-6 col-md-3 mb-3">
     <div class="card h-100 shadow-sm p-3">
-      <h2 class="text-success font-weight-bold mb-1">48 小时</h2>
-      <small class="text-muted">软硬件一体具身机器人从零到一极限交付</small>
+      <h2 class="af-metric-value af-metric-value--success mb-1">48 小时</h2>
+      <small class="af-muted">软硬件一体具身机器人从零到一极限交付</small>
     </div>
   </div>
   <div class="col-6 col-md-3 mb-3">
     <div class="card h-100 shadow-sm p-3">
-      <h2 class="text-success font-weight-bold mb-1">200 位 / 50 支</h2>
-      <small class="text-muted">首届 Physical AI 黑客松 参赛开发者与战队规模</small>
+      <h2 class="af-metric-value af-metric-value--success mb-1">200 位 / 50 支</h2>
+      <small class="af-muted">首届 Physical AI 黑客松 参赛开发者与战队规模</small>
     </div>
   </div>
 </div>
@@ -186,4 +186,4 @@ latest_posts:
 
 ---
 
-<small class="text-muted">💡 欢迎访问 <a href="/legacy/" target="_blank">2020旧版归档</a>，查阅大学创客时期的历史作品、早期大创与竞赛足迹。</small>
+<small class="af-muted">💡 欢迎访问 <a href="/legacy/" target="_blank">2020旧版归档</a>，查阅大学创客时期的历史作品、早期大创与竞赛足迹。</small>
