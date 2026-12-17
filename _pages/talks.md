@@ -7,9 +7,22 @@ nav: true
 nav_order: 3
 ---
 
+<link rel="stylesheet" href="{{ '/assets/css/press-kit.css' | relative_url }}">
+
 ### 🎙️ 精选公开演讲、技术研讨与实战工坊
 
 > “论文里的机器人永远不会摔倒，摩擦力永远是线性的。但现实不是。算法可以在云端飘逸，但硬件必须在泥泞里打滚——请把手弄脏（Get your hands dirty），去感受物理世界的真实阻抗。”
+
+<div class="talks-cta-banner" role="region" aria-label="演讲邀请与媒体资料包">
+  <div class="talks-cta-content">
+    <p class="talks-cta-title">🎤 演讲邀请、学术报告与工作坊邀约</p>
+    <p class="talks-cta-desc">欢迎大会主办方、高校实验室与播客团队直接获取标准化演讲者简介与高清肖像照，或一键复制联络邮箱。</p>
+  </div>
+  <div class="talks-cta-actions">
+    <a href="/press/#press-kit" class="talks-cta-link"><i class="fa-solid fa-box-open" aria-hidden="true"></i> 媒体资料包与简介</a>
+    <span class="talks-cta-email-pill"><i class="fa-solid fa-envelope" aria-hidden="true"></i> {% al_email_protect_link site.data.socials.email %}</span>
+  </div>
+</div>
 
 ---
 
@@ -256,7 +269,7 @@ nav_order: 3
 <div class="row my-4">
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      <img src="/legacy/img/portfolio/191207-DevFEST.jpg" class="card-img-top img-fluid" alt="Google DevFest 现场">
+      {% include card_image.liquid path="assets/img/legacy/191207-DevFEST.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="Google DevFest 现场" %}
       <div class="card-body p-3">
         <h6 class="font-weight-bold mb-1">Google DevFest 开发者大会</h6>
         <small class="text-muted">参与 Google 开发者社区前沿技术分享与工作坊研讨</small>
@@ -266,7 +279,7 @@ nav_order: 3
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      <img src="/legacy/img/portfolio/gdg2020.jpg" class="card-img-top img-fluid" alt="2020 谷歌开发者大会">
+      {% include card_image.liquid path="assets/img/legacy/gdg2020.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="2020 谷歌开发者大会" %}
       <div class="card-body p-3">
         <h6 class="font-weight-bold mb-1">谷歌开发者大会 (GDG) PRE</h6>
         <small class="text-muted">开源开发工具、Web 前沿与端侧计算实践交流</small>
@@ -276,7 +289,7 @@ nav_order: 3
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      <img src="/legacy/img/portfolio/cxsqyj.jpg" class="card-img-top img-fluid" alt="创享商圈年会特邀演讲现场">
+      {% include card_image.liquid path="assets/img/legacy/cxsqyj.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="创享商圈年会特邀演讲现场" %}
       <div class="card-body p-3">
         <h6 class="font-weight-bold mb-1">创享商圈年会特邀演讲</h6>
         <small class="text-muted">汇报高校青年硬核科技创业、技术服务与社会价值实践</small>
@@ -288,7 +301,7 @@ nav_order: 3
 <div class="row my-2">
   <div class="col-md-6 mb-4">
     <div class="card h-100 shadow-sm">
-      <img src="/assets/img/awards/humanoid_robot_skills_champion.png" class="card-img-top img-fluid" alt="2025 国际人形机器人技能大赛（张江启动赛）人形机器人应用场景挑战赛张江记录第一名 荣誉证书">
+      {% include card_image.liquid path="assets/img/awards/humanoid_robot_skills_champion.png" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="2025 国际人形机器人技能大赛（张江启动赛）人形机器人应用场景挑战赛张江记录第一名 荣誉证书" %}
       <div class="card-body p-3">
         <h6 class="font-weight-bold mb-1">清华紫荆战队 · 张江启动赛纪录第一名证书</h6>
         <small class="text-muted">2025 国际人形机器人技能大赛（上海张江）荣誉证书，参赛成员含本人</small>
@@ -298,7 +311,7 @@ nav_order: 3
 
   <div class="col-md-6 mb-4">
     <div class="card h-100 shadow-sm">
-      <img src="/assets/img/awards/nvidia_booth_showcase.jpg" class="card-img-top img-fluid" alt="英伟达展台现场案例展示">
+      {% include card_image.liquid path="assets/img/awards/nvidia_booth_showcase.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="英伟达展台现场案例展示" %}
       <div class="card-body p-3">
         <h6 class="font-weight-bold mb-1">英伟达展台项目优秀案例展示</h6>
         <h6 class="card-subtitle text-muted mb-2 font-size-sm">NVIDIA 官方展台深度展示与官方签署授权案例</h6>
@@ -342,7 +355,7 @@ nav_order: 3
 <div class="row my-4">
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      <img src="/assets/img/journal/214-2026-robot_15014227296568480373-0.jpg" class="card-img-top img-fluid" alt="嘉立创第四届开源硬件星火会展馆现场，人群密集的蓝色展位">
+      {% include card_image.liquid path="assets/img/journal/214-2026-robot_15014227296568480373-0.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="嘉立创第四届开源硬件星火会展馆现场，人群密集的蓝色展位" %}
       <div class="card-body p-3">
         <h6 class="font-weight-bold mb-1">嘉立创开源硬件星火会 · 主会场演讲</h6>
         <small class="text-muted">2026.09 深圳会展中心，面向 2000+ 硬件工程师与创客，超宽屏主会场 15 分钟主题演讲。</small>
@@ -352,7 +365,7 @@ nav_order: 3
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      <img src="/assets/img/journal/282-2026-robot_14846461585053848190-0.jpg" class="card-img-top img-fluid" alt="智算启航 AI 融合实战活动海报">
+      {% include card_image.liquid path="assets/img/journal/282-2026-robot_14846461585053848190-0.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="智算启航 AI 融合实战活动海报" %}
       <div class="card-body p-3">
         <h6 class="font-weight-bold mb-1">火山引擎深圳社区 ADG 分享会</h6>
         <small class="text-muted">2026.01 Intel 大湾区创新中心，主讲《用 Vibe Coding 打造机器人 Agent》。</small>
@@ -362,7 +375,7 @@ nav_order: 3
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      <img src="/assets/img/journal/142-2026-talk_15006050226552247034-0.jpg" class="card-img-top img-fluid" alt="展台前众人围观机器人演示">
+      {% include card_image.liquid path="assets/img/journal/142-2026-talk_15006050226552247034-0.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="展台前众人围观机器人演示" %}
       <div class="card-body p-3">
         <h6 class="font-weight-bold mb-1">上海具身智能师资培训</h6>
         <small class="text-muted">2026.09 面向职教师资班讲授具身智能课程建设与真机实训，台下为未来的机器人专业教师。</small>
@@ -372,7 +385,7 @@ nav_order: 3
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      <img src="/assets/img/journal/018-2026-talk_14877951463515558508-0.jpg" class="card-img-top img-fluid" alt="白板前授课与听众">
+      {% include card_image.liquid path="assets/img/journal/018-2026-talk_14877951463515558508-0.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="白板前授课与听众" %}
       <div class="card-body p-3">
         <h6 class="font-weight-bold mb-1">开源硬件项目实战授课</h6>
         <small class="text-muted">2026 社群公开课，白板推导 + 真机演示，讲解开源硬件从原型到可复现交付的全过程。</small>
@@ -382,7 +395,7 @@ nav_order: 3
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      <img src="/assets/img/journal/141-2026-robot_14992955533069587062-0.jpg" class="card-img-top img-fluid" alt="WRC 北京站地瓜精酿馆活动观众席坐满听众">
+      {% include card_image.liquid path="assets/img/journal/141-2026-robot_14992955533069587062-0.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="WRC 北京站地瓜精酿馆活动观众席坐满听众" %}
       <div class="card-body p-3">
         <h6 class="font-weight-bold mb-1">世界机器人大会 · 生态专场交流</h6>
         <small class="text-muted">2026 亦庄机器人主题酒馆场，与机器人团队及产业链上下游伙伴同台交流。</small>
@@ -392,7 +405,7 @@ nav_order: 3
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      <img src="/assets/img/journal/318-2024-talk_14359734704853553670-0.jpg" class="card-img-top img-fluid" alt="AI Hacker House 活动海报">
+      {% include card_image.liquid path="assets/img/journal/318-2024-talk_14359734704853553670-0.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="AI Hacker House 活动海报" %}
       <div class="card-body p-3">
         <h6 class="font-weight-bold mb-1">黑客松方法论分享</h6>
         <small class="text-muted">2024 年起在多个 Hacker House 与开发者社区分享极限开发经验：作品 30%、演讲 30%、PPT 30%、运气 10%。</small>
@@ -402,7 +415,7 @@ nav_order: 3
 
   <div class="col-md-6 mb-4">
     <div class="card h-100 shadow-sm">
-      <img src="/assets/img/journal/171-2023-talk_14137199111566398198-0.jpg" class="card-img-top img-fluid" alt="中关村论坛众人参观圆形展项">
+      {% include card_image.liquid path="assets/img/journal/171-2023-talk_14137199111566398198-0.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="中关村论坛众人参观圆形展项" %}
       <div class="card-body p-3">
         <h6 class="font-weight-bold mb-1">中关村论坛 · 青年创新展区</h6>
         <small class="text-muted">2023 年受邀参与中关村论坛展区交流与现场讲解，是早期以在校创业者身份亮相的国家级科技平台。</small>
@@ -412,11 +425,22 @@ nav_order: 3
 
   <div class="col-md-6 mb-4">
     <div class="card h-100 shadow-sm">
-      <img src="/assets/img/journal/015-2025-talk_14613282929681175074-0.jpg" class="card-img-top img-fluid" alt="展台人形机器人立姿展示">
+      {% include card_image.liquid path="assets/img/journal/015-2025-talk_14613282929681175074-0.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="展台人形机器人立姿展示" %}
       <div class="card-body p-3">
         <h6 class="font-weight-bold mb-1">腾讯科技《具身之路》桌面机器人专场</h6>
         <small class="text-muted">2025.05 主持腾讯科技具身智能系列深度直播，围绕桌面陪伴机器人的真伪需求与商业化路径展开研讨。</small>
       </div>
     </div>
+  </div>
+</div>
+
+<div class="talks-cta-banner" role="region" aria-label="底部演讲邀请与媒体资料包">
+  <div class="talks-cta-content">
+    <p class="talks-cta-title">📩 希望邀请分享或筹备活动主页？</p>
+    <p class="talks-cta-desc">媒体资料包内含一句话/短版/完整版简介、硬事实速查表与高清肖像照，均支持一键复制。</p>
+  </div>
+  <div class="talks-cta-actions">
+    <a href="/press/#press-kit" class="talks-cta-link"><i class="fa-solid fa-box-open" aria-hidden="true"></i> 前往媒体资料包</a>
+    <span class="talks-cta-email-pill"><i class="fa-solid fa-envelope" aria-hidden="true"></i> {% al_email_protect_link site.data.socials.email %}</span>
   </div>
 </div>

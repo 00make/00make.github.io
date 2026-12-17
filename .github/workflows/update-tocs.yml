@@ -12,18 +12,24 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: auto-commit-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # OR "2" -> To retrieve the preceding commit.
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
 
       - name: Get changed files
         id: changed-files
@@ -37,16 +43,26 @@ jobs:
         env:
           ALL_CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
         run: |
-          curl https://raw.githubusercontent.com/george-gca/github-markdown-toc/main/gh-md-toc -o gh-md-toc
+          set -euo pipefail
+          GH_MD_TOC_COMMIT="e9e9197682f98d98d22ea6f1ae39afd95a054481"
+          GH_MD_TOC_SHA256="8f36b5409a9ef5d4973c77cfa47d0be99cdfa22727467a611af3d47694936f20"
+          trap 'rm -f gh-md-toc' EXIT
+          curl -fsSL "https://raw.githubusercontent.com/george-gca/github-markdown-toc/${GH_MD_TOC_COMMIT}/gh-md-toc" -o gh-md-toc
+          printf '%s  %s\n' "${GH_MD_TOC_SHA256}" "gh-md-toc" | sha256sum -c -
           chmod a+x gh-md-toc
-          for file in ${ALL_CHANGED_FILES}; do
+          read -r -d '' -a changed_files < <(printf '%s\0' "${ALL_CHANGED_FILES:-}")
+          for file in "${changed_files[@]}"; do
             # Check if the file is a markdown file
             if [[ "$file" != *.md ]]; then
               continue
             fi
-            ./gh-md-toc --indent 2 --insert --no-backup --hide-footer $file
+            # Prefix relative paths with ./ so filenames starting with '-' cannot be parsed as options
+            target="$file"
+            if [[ "$target" != /* && "$target" != ./* ]]; then
+              target="./$target"
+            fi
+            ./gh-md-toc --indent 2 --insert --no-backup --hide-footer "$target"
           done
-          rm gh-md-toc
 
       # gh-md-toc and Prettier disagree about escaping in link text: the TOC
       # generator emits `_config.yml` where Prettier requires `\_config.yml`.
@@ -56,21 +72,23 @@ jobs:
         env:
           ALL_CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
         run: |
+          set -euo pipefail
           # `npm ci` installs from the lockfile and does not touch package.json or
           # package-lock.json. `npm install --save-dev` would rewrite the caret
           # ranges to exact pins and upgrade them, and because the auto-commit step
           # below sets no file_pattern (default `.`), those dependency changes would
           # be committed to main under the message "Auto update markdown TOC".
           npm ci
-          for file in ${ALL_CHANGED_FILES}; do
+          read -r -d '' -a changed_files < <(printf '%s\0' "${ALL_CHANGED_FILES:-}")
+          for file in "${changed_files[@]}"; do
             if [[ "$file" != *.md ]]; then
               continue
             fi
-            npx prettier --write "$file"
+            npx prettier --write -- "$file"
           done
 
       - name: Commit changes
         if: steps.changed-files.outputs.any_changed == 'true'
-        uses: stefanzweifel/git-auto-commit-action@v5.0.1
+        uses: stefanzweifel/git-auto-commit-action@8621497c8c39c72f3e2a999a26b4ca1b5058a842 # v5.0.1
         with:
           commit_message: Auto update markdown TOC
