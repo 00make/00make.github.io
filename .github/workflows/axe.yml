@@ -68,9 +68,13 @@ jobs:
       - name: Run axe 🪓
         # https://github.com/dequelabs/axe-core-npm/tree/develop/packages/cli
         env:
-          TARGET_URL: ${{ github.event.inputs.url || env.URL }}
+          INPUT_URL: ${{ github.event.inputs.url || env.URL }}
         run: |
+          if [[ ! "$INPUT_URL" =~ ^[A-Za-z0-9._/-]*$ ]]; then
+            echo "::error::Invalid URL path: '$INPUT_URL'"
+            exit 1
+          fi
           npm install -g @axe-core/cli
           npm install -g http-server
           http-server _site/ &
-          axe --chromedriver-path "$(npm root -g)/chromedriver/bin/chromedriver" "http://localhost:8080/${TARGET_URL}" --load-delay=1500 --exit
+          axe --chromedriver-path "$(npm root -g)/chromedriver/bin/chromedriver" "http://localhost:8080/${INPUT_URL}" --load-delay=1500 --exit
