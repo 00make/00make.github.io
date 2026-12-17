@@ -13,3 +13,8 @@ assets/proof/MANIFEST.tsv
 assets/rendercv/design.yaml
 assets/rendercv/locale.yaml
 assets/rendercv/settings.yaml
+assets/rendercv/rendercv_output/*
+
+# Responsive WebP mirrors of archived legacy/img/portfolio/ images required by
+# _includes/card_image.liquid and jekyll-imagemagick (which only scans assets/img/)
+assets/img/legacy/*
