@@ -68,12 +68,11 @@ jobs:
       - name: Build Pagefind search index 🔍
         run: npx --yes pagefind --site _site
       - name: Link Checker 🔗
-        uses: lycheeverse/lychee-action@v2.9.0
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           fail: true
-          # only check local links; remap only a single-segment baseurl prefix
-          # so legacy/lib/owlcarousel/assets/ paths are not rewritten to _site/assets/
-          args: --offline --root-dir ${{ github.workspace }}/_site --remap '_site(/[^/]+)?/assets/(.*) _site/assets/$2' --verbose --no-progress '_site/**/*.html'
+          # only check local links; blank baseurl resolves root-relative links directly under _site
+          args: --offline --root-dir ${{ github.workspace }}/_site --no-progress '_site/**/*.html'
       - name: Check internal links 🔎
         run: bin/check_internal_links.sh _site
       - name: Upload site artifact ⬆️
