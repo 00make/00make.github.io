@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 # Offline internal-link and asset resolver for the built site.
 #
-# This is the local equivalent of what .github/workflows/broken-links-site.yml
-# does with `lychee --offline`, except that workflow only runs AFTER a deploy —
-# so it reports breakage on the live site rather than preventing it. Run this
-# before pushing.
+# `.github/workflows/deploy.yml` runs both `lychee --offline` and this script
+# after PurgeCSS to gate pull requests and deploys before publishing to
+# `gh-pages`. Run this locally before pushing for fast feedback.
 #
 # Usage:
 #   bin/check_internal_links.sh                 # copy _site out of the docker container

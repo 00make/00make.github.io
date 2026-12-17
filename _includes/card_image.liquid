@@ -1,0 +1,70 @@
+{%- assign clean_path = include.path | strip -%}
+{%- assign first_char = clean_path | slice: 0, 1 -%}
+{%- if first_char == '/' -%}
+  {%- assign clean_path = clean_path | remove_first: '/' -%}
+{%- endif -%}
+{%- assign path_parts = clean_path | split: '.' -%}
+{%- assign ext_raw = path_parts.last -%}
+{%- assign ext_dot = ext_raw | downcase | prepend: '.' -%}
+{%- assign ext_suffix = ext_raw | prepend: '.' -%}
+{%- assign ext_len = ext_suffix | size -%}
+{%- assign base_len = clean_path | size | minus: ext_len -%}
+{%- assign img_base = clean_path | slice: 0, base_len -%}
+{%- assign img_class = include.class | default: 'card-img-top img-fluid' -%}
+{%- assign img_sizes = include.sizes | default: '95vw' -%}
+{%- if include.loading -%}
+  {%- assign img_loading = include.loading -%}
+{%- else -%}
+  {%- assign img_loading = 'lazy' -%}
+{%- endif -%}
+{%- if include.width -%}
+  {%- assign img_width = include.width -%}
+{%- else -%}
+  {%- assign img_width = clean_path | image_width -%}
+{%- endif -%}
+{%- if include.height -%}
+  {%- assign img_height = include.height -%}
+{%- else -%}
+  {%- assign img_height = clean_path | image_height -%}
+{%- endif -%}
+{%- assign in_imagemagick_dir = false -%}
+{%- if site.imagemagick.enabled and site.imagemagick.input_formats contains ext_dot -%}
+  {%- for dir in site.imagemagick.input_directories -%}
+    {%- assign dir_len = dir | size -%}
+    {%- assign path_prefix = clean_path | slice: 0, dir_len -%}
+    {%- if path_prefix == dir -%}
+      {%- assign in_imagemagick_dir = true -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+<picture
+  {% if include.picture_class %}
+    class="{{ include.picture_class }}"
+  {% endif %}
+>
+  {%- if in_imagemagick_dir and include.avoid_scaling != true -%}
+    <source
+      class="responsive-img-srcset"
+      type="image/webp"
+      srcset="{% for w in site.imagemagick.widths %}{{ img_base | relative_url }}-{{ w }}.webp {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}"
+      sizes="{{ img_sizes }}"
+    >
+  {%- endif -%}
+  <img
+    src="{{ clean_path | relative_url }}"
+    class="{{ img_class }}"
+    alt="{{ include.alt | default: '' | escape }}"
+    {% if img_width %}
+      width="{{ img_width }}"
+    {% endif -%}
+    {% if img_height %}
+      height="{{ img_height }}"
+    {% endif -%}
+    {% if include.style %}
+      style="{{ include.style }}"
+    {% endif %}
+    loading="{{ img_loading }}"
+    decoding="async"
+  >
+</picture>
