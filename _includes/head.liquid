@@ -6,7 +6,7 @@
 <!-- To customize for your needs, see: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
 <meta
   http-equiv="Content-Security-Policy"
-  content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://badge.dimensions.ai https://d1bxh8uas1mnw7.cloudfront.net https://embed.altmetric.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com https://badge.dimensions.ai; img-src 'self' data: https:; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self';"
+  content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://badge.dimensions.ai https://d1bxh8uas1mnw7.cloudfront.net https://embed.altmetric.com https://giscus.app; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com https://badge.dimensions.ai https://giscus.app; img-src 'self' data: https:; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self';"
 >
 <script defer src="{{ '/assets/js/responsive-img-fallback.js' | relative_url | bust_file_cache }}"></script>
 <style>
@@ -63,16 +63,7 @@
     rel="stylesheet"
     type="text/css"
     href="{{ site.third_party_libraries.google_fonts.url.fonts }}"
-    media="print"
-    onload="this.media='all'"
   >
-  <noscript>
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="{{ site.third_party_libraries.google_fonts.url.fonts }}"
-    >
-  </noscript>
 {% endif %}
 {% assign has_code_highlight = false %}
 {% if page.code_highlight or content contains 'class="highlight"' %}
