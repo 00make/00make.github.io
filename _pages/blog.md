@@ -328,9 +328,7 @@ pagination:
 </div>
 
   <div class="col-sm-3">
-    {% assign thumb_w = post.thumbnail | image_width %}
-    {% assign thumb_h = post.thumbnail | image_height %}
-    <img class="card-img" src="{{ post.thumbnail | relative_url }}"{% if thumb_w and thumb_h %} width="{{ thumb_w }}" height="{{ thumb_h }}"{% endif %} loading="lazy" decoding="async" style="object-fit: cover; height: 90%" alt="{{ post.title | escape }}">
+    {% include card_image.liquid path=post.thumbnail class="card-img" picture_class="d-block h-100" style="object-fit: cover; height: 90%" sizes="(min-width: 930px) 225px, (min-width: 576px) 25vw, 95vw" alt=post.title %}
   </div>
 </div>
 {% endif %}
