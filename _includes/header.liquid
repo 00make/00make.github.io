@@ -120,10 +120,10 @@
           {% if site.pagefind_search or site.search_enabled %}
             <!-- Search -->
             <li class="nav-item">
-              <button id="search-toggle" type="button" title="{{ t.nav.search_title }}" aria-label="{{ t.nav.search_aria }}">
-                <span class="sr-only">{{ t.nav.search_aria }} </span>
+              <button id="search-toggle" type="button" title="{{ t.nav.search_title }}" aria-keyshortcuts="Control+K Meta+K">
+                <span class="sr-only">{{ t.nav.search_aria }}</span>
                 <span class="nav-link"
-                  ><span id="search-shortcut-hint">ctrl k</span> <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i
+                  ><span id="search-shortcut-hint" aria-hidden="true">ctrl k</span> <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i
                 ></span>
               </button>
             </li>
