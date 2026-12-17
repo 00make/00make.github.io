@@ -12,7 +12,7 @@ on:
   workflow_call:
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: auto-commit-${{ github.ref }}
@@ -22,9 +22,11 @@ jobs:
   rendercv:
     name: RenderCV
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - name: Install RenderCV
@@ -50,7 +52,7 @@ jobs:
           rendercv render $cv_file --settings $settings
           rm assets/rendercv/rendercv_output/*.typ
       - name: Upload rendercv_output as an artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: RenderCV Output
           path: assets/rendercv/rendercv_output

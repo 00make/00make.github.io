@@ -10,6 +10,7 @@
     "@shopify/prettier-plugin-liquid": "^1.11.1",
     "pixelmatch": "^7.1.0",
     "pngjs": "^7.0.0",
-    "prettier": "^3.9.9"
+    "prettier": "^3.9.9",
+    "purgecss": "9.1.0"
   }
 }
