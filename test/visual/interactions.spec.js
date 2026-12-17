@@ -43,6 +43,41 @@ test("blog pagination uses core Tailwind-native styling contract", async ({ page
   expect(styles.backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
   expect(styles.paddingTop).not.toBe("0px");
   expect(styles.paddingLeft).not.toBe("0px");
+
+  const page1PrevLink = pagination.first().locator(".af-page-item").first().locator(".af-page-link");
+  await expect(page1PrevLink).toHaveAttribute("role", "link");
+  await expect(page1PrevLink).toHaveAttribute("aria-disabled", "true");
+  expect(await page1PrevLink.getAttribute("href")).toBeNull();
+  expect(await page1PrevLink.getAttribute("tabindex")).toBeNull();
+
+  const page1Current = pagination.first().locator('.af-page-link[aria-current="page"]');
+  await expect(page1Current).toHaveCount(1);
+  await expect(page1Current).toHaveText("1");
+  await expect(pagination.first().locator(".af-page-item.active .af-page-link")).toHaveAttribute("aria-current", "page");
+
+  const page1NextLink = pagination.first().locator(".af-page-item").last().locator(".af-page-link");
+  expect(await page1NextLink.getAttribute("href")).toBeTruthy();
+  expect(await page1NextLink.getAttribute("aria-disabled")).toBeNull();
+  expect(await page1NextLink.getAttribute("tabindex")).toBeNull();
+
+  await page.goto("/al-folio/blog/page/2/", { waitUntil: "networkidle" });
+  await stabilizeVisuals(page);
+
+  const page2Pagination = page.locator(".af-pagination").first();
+  await expect(page2Pagination).toBeVisible();
+
+  const page2PrevLink = page2Pagination.locator(".af-page-item").first().locator(".af-page-link");
+  expect(await page2PrevLink.getAttribute("href")).toBeTruthy();
+  expect(await page2PrevLink.getAttribute("aria-disabled")).toBeNull();
+  expect(await page2PrevLink.getAttribute("tabindex")).toBeNull();
+  expect(await page2PrevLink.evaluate((node) => node.tabIndex)).toBe(0);
+  await page2PrevLink.focus();
+  await expect(page2PrevLink).toBeFocused();
+
+  const page2Current = page2Pagination.locator('.af-page-link[aria-current="page"]');
+  await expect(page2Current).toHaveCount(1);
+  await expect(page2Current).toHaveText("2");
+  await expect(page2Pagination.locator(".af-page-item.active .af-page-link")).toHaveAttribute("aria-current", "page");
 });
 
 test("navbar menu stays right-aligned on desktop pages", async ({ page }, testInfo) => {
@@ -215,7 +250,7 @@ test("press kit surfaces maintain readable contrast in light and dark themes", a
   await systemDarkPage.close();
 });
 
-test("localized 404 page disables auto-redirect, opens search modal, and lists quick links", async ({ page }) => {
+test("localized 404 page disables auto-redirect, renders inline search form, opens search modal, and lists quick links", async ({ page }) => {
   await preparePage(page, "light");
   await page.goto("/al-folio/404.html", { waitUntil: "networkidle" });
   await stabilizeVisuals(page);
@@ -224,33 +259,33 @@ test("localized 404 page disables auto-redirect, opens search modal, and lists q
   await expect(page.locator("h1.post-title")).toContainText("页面未找到");
   await expect(page.getByText(/Page not found\./)).toBeVisible();
 
-  await page.evaluate(() => {
-    const ninjaKeys = document.querySelector("ninja-keys");
-    if (!ninjaKeys || typeof ninjaKeys.open !== "function") {
-      return;
-    }
-    ninjaKeys.__openCalled = false;
-    const originalOpen = ninjaKeys.open.bind(ninjaKeys);
-    ninjaKeys.open = () => {
-      ninjaKeys.__openCalled = true;
-      return originalOpen();
-    };
-  });
+  const searchForm = page.locator('.not-found-actions form[method="get"]');
+  await expect(searchForm).toBeVisible();
+  await expect(searchForm).toHaveAttribute("action", "/al-folio/search/");
+  await expect(searchForm.locator('input[name="q"]')).toBeVisible();
+  await expect(searchForm.locator('button[type="submit"]')).toBeVisible();
 
   const searchButton = page.locator("#not-found-search-btn");
   await expect(searchButton).toBeVisible();
   await searchButton.click();
 
-  const modalOpened = await page.evaluate(() => Boolean(document.querySelector("ninja-keys")?.__openCalled));
-  expect(modalOpened).toBeTruthy();
+  const pagefindModal = page.locator("#pagefind-modal");
+  await expect(pagefindModal).toBeVisible();
+  await expect(pagefindModal).toHaveClass(/\bis-open\b/);
+
+  await page.keyboard.press("Escape");
+  await expect(pagefindModal).not.toHaveClass(/\bis-open\b/);
 
   const expectedLinks = [
     { label: "关于", href: "/al-folio/" },
     { label: "项目", href: "/al-folio/projects/" },
     { label: "演讲", href: "/al-folio/talks/" },
+    { label: "荣誉", href: "/al-folio/awards/" },
     { label: "媒体", href: "/al-folio/press/" },
     { label: "简历", href: "/al-folio/cv/" },
     { label: "日志", href: "/al-folio/blog/" },
+    { label: "全站搜索", href: "/al-folio/search/" },
+    { label: "English Overview", href: "/al-folio/en/" },
   ];
 
   const linkContainer = page.locator("[data-not-found-links]");
@@ -259,5 +294,150 @@ test("localized 404 page disables auto-redirect, opens search modal, and lists q
     const link = linkContainer.locator(`a[href="${item.href}"]`);
     await expect(link).toBeVisible();
     await expect(link).toContainText(item.label);
+  }
+});
+
+test("press kit copy uses Clipboard API and falls back to selectable box without document.execCommand", async ({ context }) => {
+  // 1. Clipboard API resolves -> button enters copied state without execCommand.
+  const successPage = await context.newPage();
+  await preparePage(successPage, "light");
+  await successPage.addInitScript(() => {
+    window.__copiedTexts = [];
+    window.__execCommandCalls = 0;
+    document.execCommand = () => {
+      window.__execCommandCalls += 1;
+      return true;
+    };
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: (text) => {
+          window.__copiedTexts.push(text);
+          return Promise.resolve();
+        },
+      },
+      configurable: true,
+    });
+  });
+
+  await successPage.goto("/al-folio/press/#press-kit", { waitUntil: "networkidle" });
+  await stabilizeVisuals(successPage);
+
+  const expectedText = await successPage.locator("#press-kit-oneliner").evaluate((el) => (el.innerText || el.textContent || "").trim());
+  const copyBtn = successPage.locator('.pk-copy-btn[data-copy-target="press-kit-oneliner"]');
+  await expect(copyBtn).toBeVisible();
+  await copyBtn.click();
+
+  await expect(copyBtn).toHaveClass(/is-copied/);
+  await expect(successPage.locator(".pk-copy-fallback")).toHaveCount(0);
+  expect(await successPage.evaluate(() => window.__copiedTexts)).toEqual([expectedText]);
+  expect(await successPage.evaluate(() => window.__execCommandCalls)).toBe(0);
+  await successPage.close();
+
+  // 2. Clipboard API rejects -> accessible selectable fallback opens without execCommand.
+  const rejectPage = await context.newPage();
+  await preparePage(rejectPage, "light");
+  await rejectPage.addInitScript(() => {
+    window.__execCommandCalls = 0;
+    document.execCommand = () => {
+      window.__execCommandCalls += 1;
+      return true;
+    };
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: () => Promise.reject(new Error("Clipboard permission denied")),
+      },
+      configurable: true,
+    });
+  });
+
+  await rejectPage.goto("/al-folio/press/#press-kit", { waitUntil: "networkidle" });
+  await stabilizeVisuals(rejectPage);
+
+  await rejectPage.locator('.pk-copy-btn[data-copy-target="press-kit-oneliner"]').click();
+  const rejectFallback = rejectPage.locator(".pk-copy-fallback");
+  await expect(rejectFallback).toBeVisible();
+  await expect(rejectFallback.locator(".pk-copy-fallback-field")).toHaveValue(expectedText);
+  expect(await rejectPage.evaluate(() => window.__execCommandCalls)).toBe(0);
+  await rejectPage.close();
+
+  // 3. Non-secure context -> accessible selectable fallback opens without execCommand.
+  const insecurePage = await context.newPage();
+  await preparePage(insecurePage, "light");
+  await insecurePage.addInitScript(() => {
+    window.__execCommandCalls = 0;
+    document.execCommand = () => {
+      window.__execCommandCalls += 1;
+      return true;
+    };
+    Object.defineProperty(window, "isSecureContext", {
+      value: false,
+      configurable: true,
+    });
+  });
+
+  await insecurePage.goto("/al-folio/press/#press-kit", { waitUntil: "networkidle" });
+  await stabilizeVisuals(insecurePage);
+
+  await insecurePage.locator('.pk-copy-btn[data-copy-target="press-kit-oneliner"]').click();
+  const insecureFallback = insecurePage.locator(".pk-copy-fallback");
+  await expect(insecureFallback).toBeVisible();
+  await expect(insecureFallback.locator(".pk-copy-fallback-field")).toHaveValue(expectedText);
+  expect(await insecurePage.evaluate(() => window.__execCommandCalls)).toBe(0);
+  await insecurePage.close();
+});
+
+test("search shortcut hint uses userAgentData.platform with userAgent fallback instead of navigator.platform", async ({ context }) => {
+  const cases = [
+    {
+      name: "Apple via userAgentData.platform",
+      userAgentData: { platform: "macOS" },
+      userAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36",
+      platform: "Linux x86_64",
+      expected: "⌘k",
+    },
+    {
+      name: "Apple via userAgent fallback when userAgentData is missing",
+      userAgentData: undefined,
+      userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
+      platform: "Linux x86_64",
+      expected: "⌘k",
+    },
+    {
+      name: "Non-Apple when userAgentData.platform is empty",
+      userAgentData: { platform: "" },
+      userAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36",
+      platform: "MacIntel",
+      expected: "ctrl k",
+    },
+    {
+      name: "Non-Apple via userAgentData.platform Windows",
+      userAgentData: { platform: "Windows" },
+      userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+      platform: "MacIntel",
+      expected: "ctrl k",
+    },
+  ];
+
+  for (const tc of cases) {
+    const testPage = await context.newPage();
+    await preparePage(testPage, "light");
+    await testPage.addInitScript(({ userAgentData, userAgent, platform }) => {
+      Object.defineProperty(navigator, "userAgentData", {
+        get: () => userAgentData,
+        configurable: true,
+      });
+      Object.defineProperty(navigator, "userAgent", {
+        get: () => userAgent,
+        configurable: true,
+      });
+      Object.defineProperty(navigator, "platform", {
+        get: () => platform,
+        configurable: true,
+      });
+    }, tc);
+
+    await testPage.goto("/al-folio/", { waitUntil: "networkidle" });
+    await expect(testPage.locator("#search-shortcut-hint"), tc.name).toHaveText(tc.expected);
+    await testPage.close();
   }
 });

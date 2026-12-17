@@ -10,9 +10,9 @@
     fullpage: "分类筛选页 ↗",
     closeAria: "关闭搜索",
     loading: "正在加载搜索索引...",
-    unavailablePrefix: "搜索索引暂未就绪，请前往 ",
-    unavailableLink: "搜索页",
-    unavailableSuffix: " 或运行构建后重试。",
+    unavailablePrefix: "站内搜索暂时无法加载，请稍后重试，或前往 ",
+    unavailableLink: "全站搜索页",
+    unavailableSuffix: " 浏览内容。",
   };
 
   const PAGEFIND_BASE_OPTIONS = {
@@ -80,6 +80,52 @@
   let modalEl = null;
   let pagefindInitialized = false;
   let lastFocusedEl = null;
+  let statusObserver = null;
+  let statusDebounceTimer = null;
+  let lastAnnouncedStatus = "";
+
+  function announceModalStatus(text) {
+    if (!modalEl) return;
+    const liveRegion = modalEl.querySelector("#pagefind-modal-live-status");
+    if (!liveRegion) return;
+
+    const normalized = text ? text.replace(/\s+/g, " ").trim() : "";
+    if (!normalized) {
+      lastAnnouncedStatus = "";
+      if (liveRegion.textContent !== "") {
+        liveRegion.textContent = "";
+      }
+      return;
+    }
+
+    if (normalized !== lastAnnouncedStatus) {
+      lastAnnouncedStatus = normalized;
+      liveRegion.textContent = normalized;
+    }
+  }
+
+  function observeModalSearchStatus(container) {
+    if (!container || statusObserver || typeof MutationObserver === "undefined") return;
+
+    function syncStatus() {
+      const messageEl = container.querySelector(".pagefind-ui__message");
+      const nextText = messageEl ? messageEl.textContent : "";
+      announceModalStatus(nextText);
+    }
+
+    statusObserver = new MutationObserver(function () {
+      if (statusDebounceTimer !== null) {
+        window.clearTimeout(statusDebounceTimer);
+      }
+      statusDebounceTimer = window.setTimeout(function () {
+        statusDebounceTimer = null;
+        syncStatus();
+      }, 120);
+    });
+
+    statusObserver.observe(container, { childList: true, subtree: true, characterData: true });
+    syncStatus();
+  }
 
   function loadStylesheet(href) {
     if (document.querySelector('link[rel="stylesheet"][href="' + href + '"]')) {
@@ -111,7 +157,10 @@
       script.src = src;
       script.async = true;
       script.onload = resolve;
-      script.onerror = reject;
+      script.onerror = function (err) {
+        script.remove();
+        reject(err);
+      };
       document.head.appendChild(script);
     });
   }
@@ -145,7 +194,8 @@
       "    </div>" +
       "  </div>" +
       '  <div class="pagefind-modal-body">' +
-      '    <div id="pagefind-modal-search"><p class="pagefind-modal-status"></p></div>' +
+      '    <div id="pagefind-modal-search"><p class="pagefind-modal-status" role="status" aria-live="polite" aria-atomic="true"></p></div>' +
+      '    <div id="pagefind-modal-live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>' +
       "  </div>" +
       "</div>";
 
@@ -205,6 +255,25 @@
     backdrop.classList.add("is-open");
     document.body.style.overflow = "hidden";
 
+    if (!pagefindInitialized) {
+      const container = backdrop.querySelector("#pagefind-modal-search");
+      if (container) {
+        container.innerHTML = "";
+        const loadingEl = document.createElement("p");
+        loadingEl.className = "pagefind-modal-status";
+        loadingEl.setAttribute("role", "status");
+        loadingEl.setAttribute("aria-live", "polite");
+        loadingEl.setAttribute("aria-atomic", "true");
+        loadingEl.textContent = strings.modal.loading;
+        container.appendChild(loadingEl);
+      }
+      window.setTimeout(function () {
+        if (!pagefindInitialized && isModalOpen()) {
+          announceModalStatus(strings.modal.loading);
+        }
+      }, 50);
+    }
+
     ensureAssetsLoaded()
       .then(function () {
         if (!pagefindInitialized && typeof window.PagefindUI !== "undefined") {
@@ -219,15 +288,21 @@
             })
           );
           pagefindInitialized = true;
+          announceModalStatus("");
+          observeModalSearchStatus(container);
         }
         window.setTimeout(focusSearchInput, 30);
       })
       .catch(function () {
+        assetsPromise = null;
         const container = backdrop.querySelector("#pagefind-modal-search");
         if (container) {
           container.innerHTML = "";
           const status = document.createElement("p");
           status.className = "pagefind-modal-status";
+          status.setAttribute("role", "status");
+          status.setAttribute("aria-live", "polite");
+          status.setAttribute("aria-atomic", "true");
           status.appendChild(document.createTextNode(strings.modal.unavailablePrefix));
           const link = document.createElement("a");
           link.href = "/search/";
@@ -235,9 +310,16 @@
           status.appendChild(link);
           status.appendChild(document.createTextNode(strings.modal.unavailableSuffix));
           container.appendChild(status);
+          if (statusDebounceTimer !== null) {
+            window.clearTimeout(statusDebounceTimer);
+            statusDebounceTimer = null;
+          }
+          announceModalStatus(container.textContent);
         }
       });
   }
+
+  window.openSearchModal = openModal;
 
   function closeModal() {
     if (!modalEl) return;
@@ -255,7 +337,8 @@
   function initShortcutHint() {
     const hint = document.getElementById("search-shortcut-hint");
     if (!hint) return;
-    const isApple = /Mac|iPod|iPhone|iPad/i.test(navigator.platform || navigator.userAgent || "");
+    const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.userAgent || "";
+    const isApple = /Mac|iPod|iPhone|iPad/i.test(platform);
     if (isApple) {
       hint.textContent = "⌘k";
     }
@@ -267,6 +350,17 @@
     const toggleBtn = document.getElementById("search-toggle");
     if (toggleBtn) {
       toggleBtn.addEventListener("click", function (event) {
+        event.preventDefault();
+        openModal();
+      });
+    }
+
+    const notFoundSearchBtn = document.getElementById("not-found-search-btn");
+    if (notFoundSearchBtn) {
+      notFoundSearchBtn.addEventListener("click", function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+          return;
+        }
         event.preventDefault();
         openModal();
       });

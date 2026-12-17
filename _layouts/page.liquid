@@ -44,8 +44,17 @@ layout: default
   {% endif %}
 
   {% if site.plugins contains 'al_comments' %}
-    <div data-pagefind-ignore>
-      {% include plugins/al_comments.liquid %}
-    </div>
+    {% assign giscus_category_id = site.giscus.category_id | default: '' | strip %}
+    {% assign giscus_ready = false %}
+    {% if giscus_category_id != '' %}
+      {% unless giscus_category_id contains '_TODO' %}
+        {% assign giscus_ready = true %}
+      {% endunless %}
+    {% endif %}
+    {% if page.disqus_comments or giscus_ready %}
+      <div data-pagefind-ignore>
+        {% include plugins/al_comments.liquid %}
+      </div>
+    {% endif %}
   {% endif %}
 </div>

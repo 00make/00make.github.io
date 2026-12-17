@@ -7,12 +7,18 @@ zh-CN:
     prefix: "约"
     suffix: "分钟阅读"
   nav:
+    primary_aria: "主导航"
     toggle: "切换导航菜单"
     current: "（当前页）"
     search_title: "搜索"
     search_aria: "打开站内搜索"
     theme_title: "切换主题"
     theme_aria: "切换明暗主题"
+    theme_mode_system: "跟随系统"
+    theme_mode_light: "浅色"
+    theme_mode_dark: "深色"
+    theme_aria_template: "切换明暗主题（当前：{mode}）"
+    theme_title_template: "切换主题（当前：{mode}）"
   about:
     news: "最新动态"
     latest_posts: "最新日志"
@@ -80,24 +86,6 @@ zh-CN:
       Projects: "代表项目"
       Open Source Projects: "代表项目"
       References: "推荐人"
-  search:
-    placeholder: "输入关键词开始搜索..."
-    sections:
-      navigation: "页面导航"
-      dropdown: "更多页面"
-      posts: "开发者日志"
-      news: "最新动态"
-      projects: "项目作品"
-      socials: "社交链接"
-      theme: "外观主题"
-    theme:
-      light_title: "切换为浅色主题"
-      light_description: "将网站外观切换为浅色模式"
-      dark_title: "切换为深色主题"
-      dark_description: "将网站外观切换为深色模式"
-      system_title: "跟随系统主题"
-      system_description: "自动跟随操作系统的明暗外观设置"
-
 en:
   site:
     brand: "Zhenyao Zhang"
@@ -106,12 +94,18 @@ en:
     format: "%B %-d, %Y"
     short_format: "%b %-d, %Y"
   nav:
+    primary_aria: "Primary navigation"
     toggle: "Toggle navigation"
     current: "(current)"
     search_title: "Search"
     search_aria: "Open site search"
     theme_title: "Change theme"
     theme_aria: "Toggle light and dark theme"
+    theme_mode_system: "System"
+    theme_mode_light: "Light"
+    theme_mode_dark: "Dark"
+    theme_aria_template: "Toggle light and dark theme (current: {mode})"
+    theme_title_template: "Change theme (current: {mode})"
     lang_switch_label: "EN / 中文"
     lang_switch_aria: "Switch to Chinese homepage"
     links:
@@ -136,9 +130,9 @@ en:
       fullpage_label: "Filter by category ↗"
       close_aria: "Close search"
       loading: "Loading search index..."
-      unavailable_prefix: "Search index is not ready yet. Visit the "
-      unavailable_link: "search page"
-      unavailable_suffix: " or rebuild the site and try again."
+      unavailable_prefix: "Site search is temporarily unavailable. Please try again later, or visit the "
+      unavailable_link: "full search page"
+      unavailable_suffix: "."
     pagefind:
       placeholder: "Search talks, awards, press, projects, blog, CV, English overview..."
       clear_search: "Clear"
