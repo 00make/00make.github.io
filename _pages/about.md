@@ -61,10 +61,10 @@ latest_posts:
       rel="noopener noreferrer"
       class="card h-100 shadow-sm p-3 d-block hoverable"
       style="text-decoration: none; color: inherit"
-      aria-label="访问 B站 超级无敌麻辣串 个人主页（新标签页打开）"
     >
       <h2 class="af-metric-value af-metric-value--primary mb-1">200万+</h2>
       <small class="af-muted">B站科技内容播放量 (校园星UP)</small>
+      <span class="sr-only">，访问 B站 超级无敌麻辣串 个人主页（新标签页打开）</span>
     </a>
   </div>
   <div class="col-6 mb-3">
@@ -113,10 +113,10 @@ latest_posts:
       rel="noopener noreferrer"
       class="card h-100 shadow-sm p-3 d-block hoverable"
       style="text-decoration: none; color: inherit"
-      aria-label="访问 HuggingFace 00make 开源主页（新标签页打开）"
     >
       <h2 class="af-metric-value af-metric-value--success mb-1">8,199 帧</h2>
       <small class="af-muted">HuggingFace 公开遥操作物理轨迹数据集</small>
+      <span class="sr-only">，访问 HuggingFace 00make 开源主页（新标签页打开）</span>
     </a>
   </div>
   <div class="col-6 col-md-3 mb-3">

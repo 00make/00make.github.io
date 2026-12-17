@@ -215,12 +215,9 @@ function auditBuiltHtml() {
     const inlineHandlers = findInlineEventHandlers(html);
     assert.deepEqual(inlineHandlers, [], `Inline event handler attribute(s) still present in ${rel}: ${inlineHandlers.join(", ")}`);
 
-    const googleFontsLinkMatch = html.match(/<link\b[^>]*fonts\.googleapis\.com[^>]*>/i);
-    assert.ok(googleFontsLinkMatch, `Missing Google Fonts stylesheet link in ${rel}`);
-    const googleFontsTag = googleFontsLinkMatch[0];
-    assert.ok(/\brel=(?:"stylesheet"|'stylesheet'|stylesheet\b)/i.test(googleFontsTag), `Google Fonts link must have rel="stylesheet" in ${rel}`);
-    assert.ok(!/\bmedia=(?:"print"|'print'|print\b)/i.test(googleFontsTag), `Google Fonts link must not use media="print" in ${rel}`);
-    assert.ok(!/\bonload\s*=/i.test(googleFontsTag), `Google Fonts link must not use inline onload in ${rel}`);
+    assert.ok(!/<img\b[^>]*\bonerror=/i.test(html), `Inline <img onerror=...> attribute still present in ${rel}`);
+    assert.ok(!/<link\b[^>]*\bonload=/i.test(html), `Inline <link onload=...> attribute still present in ${rel}`);
+    assert.ok(!/<link\b[^>]*\bhref=["']?[^"'\s>]*fonts\.googleapis\.com/i.test(html), `Unintended Google Fonts <link> tag still present in ${rel}`);
 
     if (/^blog\/\d{4}\/[^/]+\/index\.html$/.test(rel)) {
       blogPostRoutes.push(`/${rel}`);
@@ -261,22 +258,17 @@ function startStaticServer() {
   });
 }
 
-async function createMonitoredPage(context, baseUrl, giscusRequests) {
+async function createMonitoredPage(context, baseUrl, giscusRequests, googleFontsRequests) {
   const page = await context.newPage();
 
   // Stub third-party network requests so the test is deterministic and works offline.
-  // Fulfill Google Fonts with stub CSS so any regressions back to link[onload] still fire.
   await page.route("**/*", (route) => {
     const reqUrl = route.request().url();
     if (reqUrl.startsWith(baseUrl) || reqUrl.startsWith("data:")) {
       return route.continue();
     }
-    if (reqUrl.startsWith("https://fonts.googleapis.com/")) {
-      return route.fulfill({
-        status: 200,
-        contentType: "text/css; charset=utf-8",
-        body: "/* stubbed google fonts for offline CSP test */",
-      });
+    if (reqUrl.includes("fonts.googleapis.com") || reqUrl.includes("fonts.gstatic.com")) {
+      googleFontsRequests.push(reqUrl);
     }
     if (reqUrl.includes("giscus.app")) {
       giscusRequests.push(reqUrl);
@@ -298,21 +290,15 @@ async function createMonitoredPage(context, baseUrl, giscusRequests) {
   return page;
 }
 
-async function assertGoogleFontsActive(page, routeLabel) {
-  const fontLinkState = await page.evaluate(() => {
-    const link = document.querySelector('link[rel="stylesheet"][href*="fonts.googleapis.com"]');
-    if (!link) return null;
-    return {
-      href: link.getAttribute("href"),
-      mediaAttr: link.getAttribute("media"),
-      mediaProp: link.media,
-      hasOnload: link.hasAttribute("onload"),
-    };
+async function assertNoGoogleFontsLink(page, routeLabel) {
+  const fontLinkCount = await page.evaluate(() => {
+    return document.querySelectorAll('link[href*="fonts.googleapis.com"]').length;
   });
-  assert.ok(fontLinkState, `Expected Google Fonts stylesheet link on ${routeLabel}`);
-  assert.equal(fontLinkState.hasOnload, false, `Google Fonts link must not have inline onload on ${routeLabel}`);
-  assert.notEqual(fontLinkState.mediaAttr, "print", `Google Fonts link remained stuck at media="print" on ${routeLabel}`);
-  assert.notEqual(fontLinkState.mediaProp, "print", `Google Fonts link.media remained "print" on ${routeLabel}`);
+  assert.equal(fontLinkCount, 0, `Unexpected Google Fonts stylesheet link on ${routeLabel}`);
+  const onloadCount = await page.evaluate(() => {
+    return document.querySelectorAll("link[onload]").length;
+  });
+  assert.equal(onloadCount, 0, `Unexpected link[onload] on ${routeLabel}`);
 }
 
 async function verifyLiveBrowserEnforcement(blogPostRoutes) {
@@ -326,17 +312,18 @@ async function verifyLiveBrowserEnforcement(blogPostRoutes) {
   try {
     const context = await browser.newContext();
     const giscusRequests = [];
+    const googleFontsRequests = [];
 
     // --- Home page (/index.html) ---
-    const homePage = await createMonitoredPage(context, baseUrl, giscusRequests);
+    const homePage = await createMonitoredPage(context, baseUrl, giscusRequests, googleFontsRequests);
     await homePage.goto(`${baseUrl}/index.html`, { waitUntil: "networkidle" });
 
     // 1. No CSP violations on normal page load.
     const initialViolations = await homePage.evaluate(() => window.__cspViolations);
     assert.deepEqual(initialViolations, [], `Unexpected CSP violations on /index.html load: ${JSON.stringify(initialViolations)}`);
 
-    // 2. Google Fonts stylesheet is active for screen media (not stuck at media="print").
-    await assertGoogleFontsActive(homePage, "/index.html");
+    // 2. Disabled Google Fonts emits no stylesheet link or inline onload handler.
+    await assertNoGoogleFontsLink(homePage, "/index.html");
 
     // 3. Inline hashed scripts executed properly: theme initialized.
     const themeAttr = await homePage.evaluate(() => document.documentElement.getAttribute("data-theme"));
@@ -405,13 +392,14 @@ async function verifyLiveBrowserEnforcement(blogPostRoutes) {
 
     // --- Blog post route ---
     const blogPostRoute = blogPostRoutes[0];
-    const postPage = await createMonitoredPage(context, baseUrl, giscusRequests);
+    const postPage = await createMonitoredPage(context, baseUrl, giscusRequests, googleFontsRequests);
     await postPage.goto(`${baseUrl}${blogPostRoute}`, { waitUntil: "networkidle" });
 
     const postViolations = await postPage.evaluate(() => window.__cspViolations);
     assert.deepEqual(postViolations, [], `Unexpected CSP violations on ${blogPostRoute}: ${JSON.stringify(postViolations)}`);
 
-    await assertGoogleFontsActive(postPage, blogPostRoute);
+    await assertNoGoogleFontsLink(postPage, blogPostRoute);
+    assert.deepEqual(googleFontsRequests, [], `Unexpected network request(s) to Google Fonts: ${JSON.stringify(googleFontsRequests)}`);
 
     const postThemeAttr = await postPage.evaluate(() => document.documentElement.getAttribute("data-theme"));
     assert.ok(postThemeAttr === "light" || postThemeAttr === "dark", `Expected data-theme on ${blogPostRoute}, got: ${postThemeAttr}`);
