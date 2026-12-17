@@ -14,5 +14,5 @@ rules:
     disable: true
   template-injection:
     ignore:
-      - render-cv.yml:62
       - render-cv.yml:63
+      - render-cv.yml:64
