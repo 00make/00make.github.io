@@ -1,7 +1,6 @@
 **/*.map
 **/*.min.css
 **/*.min.js
-lighthouse_results/**
 
 # legacy/ is the pre-al-folio hand-written site, kept only because _pages/*.md
 # still hotlink its `/legacy/img/portfolio/*.jpg` award scans. It is third-party
