@@ -97,8 +97,24 @@ jobs:
           bundle exec jekyll build --destination _screenshot_site/al-folio
 
       - name: Serve and capture 📸
+        env:
+          INPUT_SHOTS: ${{ inputs.shots }}
         run: |
           set -euo pipefail
+          SHOTS=()
+          if [ -n "$INPUT_SHOTS" ]; then
+            if [[ "$INPUT_SHOTS" == *$'\n'* ]]; then
+              echo "::error::Invalid shot names: newlines are not allowed."
+              exit 1
+            fi
+            read -ra SHOTS <<< "$INPUT_SHOTS"
+            for shot in "${SHOTS[@]}"; do
+              if [[ ! "$shot" =~ ^[a-z0-9-]+$ ]]; then
+                echo "::error::Invalid shot name: '$shot' (expected lowercase alphanumeric and hyphens only)."
+                exit 1
+              fi
+            done
+          fi
           # Silence the access log: it emits a line per asset per page, which
           # buries the capture script's own OK/WARN output and makes a failed
           # run undiagnosable.
@@ -109,7 +125,7 @@ jobs:
             if curl -fsS -o /dev/null http://127.0.0.1:4000/al-folio/; then break; fi
             sleep 1
           done
-          node bin/capture_screenshots.js http://127.0.0.1:4000/al-folio readme_preview ${{ inputs.shots }}
+          node bin/capture_screenshots.js http://127.0.0.1:4000/al-folio readme_preview "${SHOTS[@]}"
 
       - name: Commit if changed 💾
         env:

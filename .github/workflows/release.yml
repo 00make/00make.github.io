@@ -48,9 +48,10 @@ jobs:
         id: check
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          INPUT_TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
-          tag="${{ inputs.tag }}"
+          tag="$INPUT_TAG"
 
           # The dispatch UI lets you pick any branch, and GITHUB_SHA then points at
           # that branch's tip — which is what gets tagged below. Without this check a
@@ -88,27 +89,34 @@ jobs:
       - name: Create release 🚀
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TAG: ${{ inputs.tag }}
+          INPUT_DRAFT: ${{ inputs.draft }}
+          INPUT_PRERELEASE: ${{ inputs.prerelease }}
+          RELEASE_NOTES: ${{ steps.check.outputs.notes }}
         run: |
           set -euo pipefail
-          gh release create "${{ inputs.tag }}" \
+          gh release create "$INPUT_TAG" \
             --target "${GITHUB_SHA}" \
-            --title "al-folio ${{ inputs.tag }}" \
-            --notes-file "${{ steps.check.outputs.notes }}" \
-            --draft=${{ inputs.draft }} \
-            --prerelease=${{ inputs.prerelease }}
+            --title "al-folio $INPUT_TAG" \
+            --notes-file "$RELEASE_NOTES" \
+            --draft="$INPUT_DRAFT" \
+            --prerelease="$INPUT_PRERELEASE"
 
       - name: Summary 📝
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TAG: ${{ inputs.tag }}
+          INPUT_DRAFT: ${{ inputs.draft }}
+          INPUT_PRERELEASE: ${{ inputs.prerelease }}
         run: |
           {
-            echo "### al-folio ${{ inputs.tag }}"
+            echo "### al-folio $INPUT_TAG"
             echo
             echo "- commit: \`${GITHUB_SHA}\`"
-            echo "- draft: ${{ inputs.draft }}"
-            echo "- prerelease: ${{ inputs.prerelease }}"
+            echo "- draft: $INPUT_DRAFT"
+            echo "- prerelease: $INPUT_PRERELEASE"
             echo
-            gh release view "${{ inputs.tag }}" --json url --jq '"[View release](" + .url + ")"'
+            gh release view "$INPUT_TAG" --json url --jq '"[View release](" + .url + ")"'
           } >> "$GITHUB_STEP_SUMMARY"
 
   # Refresh the README screenshots against the release, since the theme has most
