@@ -15,6 +15,8 @@ on:
       - "**.yml"
       - "Gemfile"
       - "Gemfile.lock"
+      - ".ruby-version"
+      - ".node-version"
       - "!.github/workflows/axe.yml"
       - "!.github/workflows/prettier.yml"
       - "!lighthouse_results/**"
@@ -37,6 +39,8 @@ on:
       - "**.yml"
       - "Gemfile"
       - "Gemfile.lock"
+      - ".ruby-version"
+      - ".node-version"
       - "!.github/workflows/axe.yml"
       - "!.github/workflows/prettier.yml"
       - "!lighthouse_results/**"
@@ -61,23 +65,15 @@ jobs:
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
-      - name: Setup Ruby 💎
-        uses: ruby/setup-ruby@v1
+      - name: Setup site toolchain 🧰
+        uses: ./.github/actions/setup-site-toolchain
         with:
-          ruby-version: "3.3"
-          bundler-cache: true
+          setup-node: true
       - name: Setup Python 🐍
         uses: actions/setup-python@v7
         with:
           python-version: "3.13"
           cache: "pip" # caching pip dependencies
-      - name: Setup Node 🧰
-        uses: actions/setup-node@v7
-        with:
-          node-version: "22"
-          cache: "npm"
-      - name: Install JS deps 📦
-        run: npm ci
       - name: Update _config.yml ⚙️
         uses: fjogeleit/yaml-update-action@dffe9a5223d84653c13374032382f6bb5de8e5ef # v0.17.0
         with:
