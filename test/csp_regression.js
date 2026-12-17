@@ -328,9 +328,12 @@ async function verifyLiveBrowserEnforcement(blogPostRoutes) {
     // 2. Disabled Google Fonts emits no stylesheet link or inline onload handler.
     await assertNoGoogleFontsLink(homePage, "/index.html");
 
-    // 3. Inline hashed scripts executed properly: theme initialized.
+    // 3. Inline hashed scripts executed properly: theme and alFolio runtime config initialized.
     const themeAttr = await homePage.evaluate(() => document.documentElement.getAttribute("data-theme"));
     assert.ok(themeAttr === "light" || themeAttr === "dark", `Expected data-theme to be initialized, got: ${themeAttr}`);
+
+    const hasAlFolioConfig = await homePage.evaluate(() => Boolean(window.alFolio && typeof window.alFolio.compatBootstrap === "boolean"));
+    assert.ok(hasAlFolioConfig, "Expected inline hashed script to initialize window.alFolio");
 
     // 4. Pagefind search modal integration works via assets/js/pagefind-modal.js with zero CSP violations.
     const hasPagefindScript = await homePage.evaluate(() => Boolean(document.querySelector('script[src*="pagefind-modal.js"]')));

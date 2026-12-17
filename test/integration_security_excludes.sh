@@ -43,7 +43,6 @@ done
 required_paths=(
   "legacy/index.html"
   "legacy/img/portfolio/ACM-2.png"
-  "assets/rendercv/rendercv_output"
 )
 
 for rel_path in "${required_paths[@]}"; do

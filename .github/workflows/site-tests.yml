@@ -1,0 +1,74 @@
+name: Site regression tests
+
+on:
+  push:
+    branches:
+      - master
+      - main
+  pull_request:
+    branches:
+      - master
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  python-unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Python 🐍
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Run Python unit tests 🧪
+        run: python3 -m unittest discover -s test -p 'test_*.py' -v
+
+  site-security:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup site toolchain 🧰
+        uses: ./.github/actions/setup-site-toolchain
+        with:
+          setup-node: "true"
+
+      - name: Setup Python 🐍
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Run security excludes integration test 🛡️
+        run: bash test/integration_security_excludes.sh
+
+      - name: Build site for CSP regression test 🏗️
+        run: |
+          tmp_override="$(mktemp)"
+          trap 'rm -f "${tmp_override}"' EXIT
+          cat >"${tmp_override}" <<'YAML'
+          imagemagick:
+            enabled: false
+          YAML
+          bundle exec jekyll build --config "_config.yml,${tmp_override}"
+
+      - name: Install Playwright Chromium if needed 🌐
+        run: |
+          if [ ! -x /usr/bin/google-chrome ]; then
+            npx playwright install --with-deps chromium
+          fi
+
+      - name: Run CSP regression test 🔒
+        run: npm run test:csp
