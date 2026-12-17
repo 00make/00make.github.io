@@ -4,7 +4,9 @@
 from __future__ import annotations
 
 import ast
+import contextlib
 import importlib.util
+import io
 import json
 import os
 import shutil
@@ -15,7 +17,9 @@ import unittest
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIN_DIR = os.path.join(REPO, "bin")
+RULES_PARSER_PY = os.path.join(BIN_DIR, "rules_parser.py")
 ASSET_PIPELINE_PY = os.path.join(BIN_DIR, "build_asset_pipeline.py")
+JOURNAL_POSTS_PY = os.path.join(BIN_DIR, "build_journal_posts.py")
 PUBLIC_RULES_PATH = os.path.join(BIN_DIR, "check_claims.public.rules")
 
 
@@ -48,6 +52,7 @@ class TestAssetPipelinePrivateDenylists(unittest.TestCase):
             "build_hero_alt.py",
             "ingest_screened_images.py",
             "resolve_screening.py",
+            "rules_parser.py",
         ):
             path = os.path.join(BIN_DIR, fname)
             with open(path, encoding="utf-8") as fh:
@@ -138,6 +143,7 @@ class TestAssetPipelinePrivateDenylists(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             bin_dir = os.path.join(tmp, "bin")
             os.makedirs(bin_dir)
+            shutil.copy2(RULES_PARSER_PY, os.path.join(bin_dir, "rules_parser.py"))
             shutil.copy2(ASSET_PIPELINE_PY, os.path.join(bin_dir, "build_asset_pipeline.py"))
             shutil.copy2(PUBLIC_RULES_PATH, os.path.join(bin_dir, "check_claims.public.rules"))
 
@@ -163,6 +169,7 @@ class TestAssetPipelinePrivateDenylists(unittest.TestCase):
             os.makedirs(bin_dir)
             os.makedirs(media_dir)
 
+            shutil.copy2(RULES_PARSER_PY, os.path.join(bin_dir, "rules_parser.py"))
             shutil.copy2(ASSET_PIPELINE_PY, os.path.join(bin_dir, "build_asset_pipeline.py"))
             shutil.copy2(PUBLIC_RULES_PATH, os.path.join(bin_dir, "check_claims.public.rules"))
 
@@ -224,6 +231,179 @@ class TestAssetPipelinePrivateDenylists(unittest.TestCase):
             self.assertNotIn("SecretName", row)
             self.assertNotIn("99887766", row)
             self.assertIn("［已隐去］", row)
+
+    def test_rules_parser_module(self) -> None:
+        parser = load_module("rules_parser_unit_test", RULES_PARSER_PY)
+
+        self.assertEqual(parser.translate_ere("ID[[:space:]]*123"), r"ID\s*123")
+        self.assertIsNotNone(parser.compile_pattern("ID[[:space:]]*123").search("ID\t 123"))
+        with self.assertRaises(ValueError):
+            parser.compile_pattern("[unclosed")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            missing = os.path.join(tmp, "missing.rules")
+            with self.assertRaises(FileNotFoundError):
+                parser.parse_rules_file(missing)
+            with self.assertRaises(FileNotFoundError):
+                parser.parse_denylist_file(missing)
+
+            rules_path = os.path.join(tmp, "sample.rules")
+            with open(rules_path, "w", encoding="utf-8") as fh:
+                fh.write("# comment\n\n  FORBIDDEN_NAME @@@ Alice @@@ reason  \n")
+            self.assertEqual(
+                parser.parse_rules_file(rules_path, exact_fields=True),
+                [("FORBIDDEN_NAME", "Alice", "reason")],
+            )
+
+            extra_fields = os.path.join(tmp, "extra.rules")
+            with open(extra_fields, "w", encoding="utf-8") as fh:
+                fh.write("KIND@@@PAT@@@why@@@extra\n")
+            self.assertEqual(
+                parser.parse_rules_file(extra_fields),
+                [("KIND", "PAT", "why@@@extra")],
+            )
+            with self.assertRaises(ValueError):
+                parser.parse_rules_file(extra_fields, exact_fields=True)
+
+            malformed = os.path.join(tmp, "bad.rules")
+            with open(malformed, "w", encoding="utf-8") as fh:
+                fh.write("ONLY_TWO@@@FIELDS\n")
+            with self.assertRaises(ValueError):
+                parser.parse_rules_file(malformed)
+
+            deny_path = os.path.join(tmp, "deny.txt")
+            with open(deny_path, "w", encoding="utf-8") as fh:
+                fh.write("# header\n\n 11111 # inline comment \n22222_1\n")
+            self.assertEqual(parser.parse_denylist_file(deny_path), ["11111", "22222_1"])
+
+    def test_build_asset_pipeline_public_rules_malformed_and_invalid_regex(self) -> None:
+        mod = load_module("build_asset_pipeline_public_err_test", ASSET_PIPELINE_PY)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = os.path.join(tmp, "bad.rules")
+            with open(bad, "w", encoding="utf-8") as fh:
+                fh.write("PRIVACY_POST_NO_DELIM\n")
+            stderr = io.StringIO()
+            with contextlib.redirect_stderr(stderr), self.assertRaises(SystemExit) as cm:
+                mod.load_privacy_blocklists(bad)
+            self.assertEqual(cm.exception.code, 2)
+            self.assertIn("FATAL:", stderr.getvalue())
+
+            bad_re = os.path.join(tmp, "bad_re.rules")
+            with open(bad_re, "w", encoding="utf-8") as fh:
+                fh.write(
+                    "PRIVACY_POST@@@111@@@post\n"
+                    "PRIVACY_FILE@@@111_0@@@file\n"
+                    "FORBIDDEN_CLAIM@@@[unclosed@@@bad regex\n"
+                )
+            stderr = io.StringIO()
+            with contextlib.redirect_stderr(stderr), self.assertRaises(SystemExit) as cm:
+                mod.load_privacy_blocklists(bad_re)
+            self.assertEqual(cm.exception.code, 2)
+            self.assertIn("FATAL:", stderr.getvalue())
+
+    def test_build_journal_posts_load_private_fail_closed(self) -> None:
+        mod = load_module("build_journal_posts_private_test", JOURNAL_POSTS_PY)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            deny = os.path.join(tmp, "journal_denylist.private.txt")
+            rules = os.path.join(tmp, "check_claims.private.rules")
+
+            def assert_exits_2(fn, *args) -> None:
+                stderr = io.StringIO()
+                with contextlib.redirect_stderr(stderr), self.assertRaises(SystemExit) as cm:
+                    fn(*args)
+                self.assertEqual(cm.exception.code, 2)
+                self.assertIn("FATAL:", stderr.getvalue())
+
+            # Missing both files
+            assert_exits_2(mod.load_private, deny, rules)
+
+            # Denylist present, rules missing
+            with open(deny, "w", encoding="utf-8") as fh:
+                fh.write("99999999999999999999 # private post\n")
+            assert_exits_2(mod.load_private, deny, rules)
+
+            # Comments-only rules file
+            with open(rules, "w", encoding="utf-8") as fh:
+                fh.write("# comment only\n\n")
+            assert_exits_2(mod.load_private, deny, rules)
+
+            # Comments-only denylist file
+            with open(deny, "w", encoding="utf-8") as fh:
+                fh.write("# comment only\n\n")
+            with open(rules, "w", encoding="utf-8") as fh:
+                fh.write("FORBIDDEN_NAME@@@SyntheticPerson@@@test\n")
+            assert_exits_2(mod.load_private, deny, rules)
+
+            # Malformed rule line (< 3 fields) must fail closed, not be skipped
+            with open(deny, "w", encoding="utf-8") as fh:
+                fh.write("99999999999999999999\n")
+            with open(rules, "w", encoding="utf-8") as fh:
+                fh.write("FORBIDDEN_NAME@@@SyntheticPerson@@@test\nMALFORMED_RULE_LINE\n")
+            assert_exits_2(mod.load_private, deny, rules)
+
+            # Invalid regex in PRIVACY_STRING
+            with open(rules, "w", encoding="utf-8") as fh:
+                fh.write(
+                    "FORBIDDEN_NAME@@@SyntheticPerson@@@test\n"
+                    "PRIVACY_STRING@@@[unclosed@@@bad regex\n"
+                )
+            assert_exits_2(mod.load_private, deny, rules)
+
+            # Public claims: malformed rule and invalid regex
+            bad_pub = os.path.join(tmp, "bad_public.rules")
+            with open(bad_pub, "w", encoding="utf-8") as fh:
+                fh.write("MALFORMED_PUBLIC_RULE\n")
+            assert_exits_2(mod.load_public_claims, bad_pub)
+
+            bad_pub_re = os.path.join(tmp, "bad_public_re.rules")
+            with open(bad_pub_re, "w", encoding="utf-8") as fh:
+                fh.write("FORBIDDEN_CLAIM@@@[unclosed@@@bad regex\n")
+            assert_exits_2(mod.load_public_claims, bad_pub_re)
+
+    def test_build_journal_posts_privacy_string_space_translation(self) -> None:
+        mod = load_module("build_journal_posts_space_test", JOURNAL_POSTS_PY)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            deny = os.path.join(tmp, "journal_denylist.private.txt")
+            rules = os.path.join(tmp, "check_claims.private.rules")
+            with open(deny, "w", encoding="utf-8") as fh:
+                fh.write("# Private posts\n11111111111111111111 # inline comment\n")
+            with open(rules, "w", encoding="utf-8") as fh:
+                fh.write(
+                    "# Private rules\n\n"
+                    "FORBIDDEN_NAME@@@SyntheticPerson@@@third party\n"
+                    "PRIVACY_STRING@@@ID[[:space:]]*12345@@@personal id\n"
+                )
+
+            ids, names, secrets = mod.load_private(deny, rules)
+            self.assertEqual(ids, {"11111111111111111111"})
+            self.assertEqual(names, ["SyntheticPerson"])
+            self.assertEqual(secrets, [r"ID\s*12345"])
+
+            item_space = {
+                "id": "9999992",
+                "date": "2025-06-01",
+                "text": "今天完成了机械臂抓取测试，顺便记录了一下编号 ID 12345 的结果。",
+            }
+            ok, reason = mod.eligible(item_space, ids, names, secrets, min_len=16)
+            self.assertFalse(ok)
+            self.assertEqual(reason, "privacy-string")
+
+            # Direct raw [[:space:]] pattern passed to eligible() should also match.
+            ok_raw, reason_raw = mod.eligible(item_space, set(), [], ["ID[[:space:]]*12345"], min_len=16)
+            self.assertFalse(ok_raw)
+            self.assertEqual(reason_raw, "privacy-string")
+
+            item_clean = {
+                "id": "9999993",
+                "date": "2025-06-01",
+                "text": "今天在实验室完成了双臂机械臂的力控标定和视觉抓取闭环测试，抓取成功率稳定提升。",
+            }
+            ok_clean, reason_clean = mod.eligible(item_clean, ids, names, secrets, min_len=16)
+            self.assertTrue(ok_clean)
+            self.assertEqual(reason_clean, "ok")
 
 
 if __name__ == "__main__":
