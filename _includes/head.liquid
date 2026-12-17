@@ -2,12 +2,13 @@
 {% include metadata.liquid %}
 
 <!-- Security: Content Security Policy -->
-<!-- Permissive CSP suitable for academic websites. Allows external images, videos, and common embed services. -->
+<!-- Explicit trusted origins with strict script-src (inline scripts authorized by build-time SHA-256 hashes in _plugins/harden_csp.rb). -->
 <!-- To customize for your needs, see: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
 <meta
   http-equiv="Content-Security-Policy"
-  content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"
+  content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://badge.dimensions.ai https://d1bxh8uas1mnw7.cloudfront.net https://embed.altmetric.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com https://badge.dimensions.ai; img-src 'self' data: https:; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self';"
 >
+<script defer src="{{ '/assets/js/responsive-img-fallback.js' | relative_url | bust_file_cache }}"></script>
 <style>
   :root {
     --max-content-width: {{ site.max_width | default: '930px' }};
@@ -134,6 +135,7 @@
 {% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url | bust_css_cache }}">
 <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url | bust_file_cache }}">
+<link rel="stylesheet" href="{{ '/assets/css/a11y-contrast.css' | relative_url | bust_file_cache }}">
 {% if page.layout == 'cv' and site.plugins contains 'al_folio_cv' and site.al_folio.features.cv.enabled != false %}
   <link rel="stylesheet" href="{{ '/assets/css/al-folio-cv.css' | relative_url | bust_file_cache }}">
 {% endif %}
@@ -141,10 +143,7 @@
 <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
 
 {% if site.enable_darkmode %}
-  <!-- Dark Mode: theme.js inlined so no render-blocking request sits in head (must stay pre-paint to avoid flicker) -->
-  <script>
-    {% include theme.js %}
-  </script>
+  <!-- Dark Mode: minimal pre-paint bootstrap inline to prevent flicker; interactive toggle deferred -->
   {% if has_code_highlight %}
     <link
       rel="stylesheet"
@@ -154,8 +153,9 @@
     >
   {% endif %}
   <script>
-    initTheme();
+    {% include theme.js %}
   </script>
+  <script defer src="{{ '/assets/js/theme-toggle.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
 
 {% if page.map %}
