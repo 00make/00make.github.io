@@ -5,6 +5,13 @@
   const PAGEFIND_UI_CSS = "/pagefind/pagefind-ui.css";
   const PAGEFIND_THEME_CSS = "/assets/css/search/pagefind-theme.css";
 
+  const PAGEFIND_BASE_OPTIONS = {
+    showSubResults: true,
+    showImages: false,
+    showEmptyFilters: false,
+    resetStyles: false,
+  };
+
   const PAGEFIND_TRANSLATIONS = {
     placeholder: "搜索演讲、荣誉、媒体、项目、博客、简历...",
     clear_search: "清空",
@@ -17,6 +24,18 @@
     alt_search: "未找到 [SEARCH_TERM]，以下展示 [DIFFERENT_TERM] 的结果",
     search_suggestion: "未找到 [SEARCH_TERM]，试试搜索以下关键词：",
     searching: "正在搜索 [SEARCH_TERM]...",
+  };
+
+  function createOptions(overrides) {
+    const extra = overrides || {};
+    const translations = Object.assign({}, PAGEFIND_TRANSLATIONS, extra.translations || {});
+    return Object.assign({}, PAGEFIND_BASE_OPTIONS, extra, {
+      translations: translations,
+    });
+  }
+
+  window.SitePagefindConfig = {
+    createOptions: createOptions,
   };
 
   let assetsPromise = null;
@@ -138,14 +157,7 @@
           if (container) {
             container.innerHTML = "";
           }
-          new window.PagefindUI({
-            element: "#pagefind-modal-search",
-            showSubResults: true,
-            showImages: false,
-            showEmptyFilters: false,
-            resetStyles: false,
-            translations: PAGEFIND_TRANSLATIONS,
-          });
+          new window.PagefindUI(createOptions({ element: "#pagefind-modal-search" }));
           pagefindInitialized = true;
         }
         window.setTimeout(focusSearchInput, 30);
