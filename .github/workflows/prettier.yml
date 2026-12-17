@@ -23,11 +23,14 @@ jobs:
         uses: actions/checkout@v7
       - name: Setup Node.js ⚙️
         uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+          cache: "npm"
       - name: Install Prettier 💾
-        run: npm install --save-dev --save-exact prettier @shopify/prettier-plugin-liquid
+        run: npm ci
       - name: Prettier Check 🔎
         id: prettier
-        run: npx prettier . --check
+        run: npm run lint:prettier
       - name: Create diff 📝
         # https://docs.github.com/en/actions/learn-github-actions/expressions#failure
         if: ${{ failure() }}

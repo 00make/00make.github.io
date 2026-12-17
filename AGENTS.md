@@ -51,6 +51,8 @@ Run from the repo root, in this order (local `bundle install` and Jekyll checks 
 bundle install
 npm ci
 npm run lint:prettier
+pip install pre-commit
+pre-commit run --all-files
 npm run lint:style-contract
 bundle exec jekyll build --baseurl /al-folio
 bash test/integration_comments.sh
@@ -77,6 +79,7 @@ All seven `test/integration_*.sh` scripts are gated by `unit-tests.yml`; run the
 
 - Keep starter work here; route runtime behavior to the owning plugin repo.
 - Run `npm run lint:prettier` (Prettier with `@shopify/prettier-plugin-liquid`, `printWidth: 150`). `npx prettier . --write` fixes formatting.
+- Run `pre-commit run --all-files` (install with `pip install pre-commit`; run `pre-commit install` to enable local git hooks). CI enforces all hooks in `.pre-commit-config.yaml` on pull requests and pushes to `main`/`master`.
 - Keep docs aligned with v1 ownership, and keep each fact in one place — link rather than restate.
 - If you create or keep local overrides of plugin-owned files, run `bundle exec al-folio upgrade overrides audit` and commit `.al-folio-overrides.yml` after review.
 
