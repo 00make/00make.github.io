@@ -143,11 +143,17 @@ test("navbar search button opens modal and toggle buttons use pointer cursor", a
     };
   });
 
-  await page.click("#search-toggle");
+  const searchButton = page.locator("#search-toggle");
+  const visibleSearchText = (await searchButton.locator(".nav-link").innerText()).trim();
+  expect(visibleSearchText.length).toBeGreaterThan(0);
+  const escapedVisibleText = visibleSearchText.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  await expect(searchButton).toHaveAccessibleName(new RegExp(`Open search.*${escapedVisibleText}`, "i"));
+
+  await searchButton.click();
   const modalOpened = await page.evaluate(() => Boolean(document.querySelector("ninja-keys")?.__openCalled));
   expect(modalOpened).toBeTruthy();
 
-  const searchCursor = await page.locator("#search-toggle").evaluate((el) => window.getComputedStyle(el).cursor);
+  const searchCursor = await searchButton.evaluate((el) => window.getComputedStyle(el).cursor);
   const themeCursor = await page.locator("#light-toggle").evaluate((el) => window.getComputedStyle(el).cursor);
   expect(searchCursor).toBe("pointer");
   expect(themeCursor).toBe("pointer");
@@ -338,4 +344,129 @@ test("core pages no longer emit jQuery-style runtime errors", async ({ page }) =
 
   const jqueryFailures = failures.filter((message) => /\$\s*is not defined|lightbox/i.test(message));
   expect(jqueryFailures).toEqual([]);
+});
+
+test("press kit surfaces maintain readable contrast in light and dark themes", async ({ context }, testInfo) => {
+  const measurePressKitContrast = async (targetPage) =>
+    targetPage.evaluate(() => {
+      const parseRgba = (color) => {
+        const match = color.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+        if (!match) {
+          return null;
+        }
+        return {
+          r: Number(match[1]),
+          g: Number(match[2]),
+          b: Number(match[3]),
+          a: match[4] === undefined ? 1 : Number(match[4]),
+        };
+      };
+
+      const getEffectiveBg = (el) => {
+        let current = el;
+        while (current) {
+          const parsed = parseRgba(window.getComputedStyle(current).backgroundColor);
+          if (parsed && parsed.a > 0) {
+            return parsed;
+          }
+          current = current.parentElement;
+        }
+        return { r: 255, g: 255, b: 255, a: 1 };
+      };
+
+      const relativeLuminance = ({ r, g, b }) => {
+        const toLinear = (channel) => {
+          const s = channel / 255;
+          return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        };
+        return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+      };
+
+      const contrastRatio = (fg, bg) => {
+        const l1 = relativeLuminance(fg);
+        const l2 = relativeLuminance(bg);
+        return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      };
+
+      const pressKit = document.querySelector("#press-kit");
+      if (!pressKit) {
+        return null;
+      }
+
+      const targets = [
+        { name: "one-liner blockquote", el: pressKit.querySelector("blockquote") },
+        ...Array.from(pressKit.querySelectorAll(":scope > .card")).map((el, idx) => ({
+          name: `bio card ${idx + 1}`,
+          el,
+        })),
+        { name: "fact sheet table", el: pressKit.querySelector("table tbody td") },
+      ];
+
+      return {
+        theme: document.documentElement.getAttribute("data-theme"),
+        results: targets.map(({ name, el }) => {
+          if (!el) {
+            return { name, missing: true, ratio: 0 };
+          }
+          const fg = parseRgba(window.getComputedStyle(el).color);
+          const bg = getEffectiveBg(el);
+          return {
+            name,
+            missing: false,
+            fg,
+            bg,
+            ratio: fg && bg ? contrastRatio(fg, bg) : 0,
+          };
+        }),
+      };
+    });
+
+  for (const theme of ["light", "dark"]) {
+    const themePage = await context.newPage();
+    await preparePage(themePage, theme);
+    await themePage.goto("/al-folio/press/#press-kit", { waitUntil: "networkidle" });
+    await stabilizeVisuals(themePage);
+
+    const audit = await measurePressKitContrast(themePage);
+    expect(audit).not.toBeNull();
+    expect(audit.theme).toBe(theme);
+    expect(audit.results).toHaveLength(4);
+    for (const item of audit.results) {
+      expect(item.missing, `${item.name} should exist in #press-kit`).toBeFalsy();
+      expect(item.ratio, `${item.name} contrast in ${theme} mode`).toBeGreaterThanOrEqual(4.5);
+    }
+    await themePage.close();
+  }
+
+  // Verify live theme toggle updates Press Kit surfaces without reload on desktop.
+  if (testInfo.project.name !== "mobile") {
+    const togglePage = await context.newPage();
+    await preparePage(togglePage, "light");
+    await togglePage.goto("/al-folio/press/#press-kit", { waitUntil: "networkidle" });
+    await stabilizeVisuals(togglePage);
+
+    await togglePage.click("#light-toggle");
+    await expect(togglePage.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(togglePage.locator("html")).not.toHaveClass(/transition/);
+    const toggledAudit = await measurePressKitContrast(togglePage);
+    expect(toggledAudit.theme).toBe("dark");
+    for (const item of toggledAudit.results) {
+      expect(item.ratio, `${item.name} contrast after live theme toggle`).toBeGreaterThanOrEqual(4.5);
+    }
+    await togglePage.close();
+  }
+
+  // Verify system dark mode renders dark surfaces on first load.
+  const systemDarkPage = await context.newPage();
+  await systemDarkPage.emulateMedia({ colorScheme: "dark" });
+  await preparePage(systemDarkPage, "system");
+  await systemDarkPage.goto("/al-folio/press/#press-kit", { waitUntil: "networkidle" });
+  await stabilizeVisuals(systemDarkPage);
+
+  const systemDarkAudit = await measurePressKitContrast(systemDarkPage);
+  expect(systemDarkAudit.theme).toBe("dark");
+  for (const item of systemDarkAudit.results) {
+    expect(item.ratio, `${item.name} contrast in system dark mode`).toBeGreaterThanOrEqual(4.5);
+  }
+  await systemDarkPage.close();
 });
