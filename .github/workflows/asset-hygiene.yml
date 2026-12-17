@@ -21,6 +21,9 @@ on:
       - ".github/workflows/asset-hygiene.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   asset-hygiene:
     runs-on: ubuntu-latest
