@@ -1,4 +1,3 @@
 nbconvert
 pyyaml
-rendercv[full]
-scholarly
+rendercv[full]==2.8
