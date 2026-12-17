@@ -43,5 +43,7 @@ jobs:
           bundle exec jekyll build
       - name: Check static asset hygiene
         run: python3 bin/check_asset_hygiene.py --site _site
+      - name: Build Pagefind search index
+        run: npx --yes pagefind --site _site
       - name: Check internal links
         run: bash bin/check_internal_links.sh _site
