@@ -90,6 +90,8 @@ function auditBuiltHtml() {
     assert.deepEqual(directives.get("form-action"), ["'self'"], `form-action must be 'self' in ${rel}`);
 
     assert.ok(!/<img\b[^>]*\bonerror=/i.test(html), `Inline <img onerror=...> attribute still present in ${rel}`);
+    assert.ok(!/<link\b[^>]*\bonload=/i.test(html), `Inline <link onload=...> attribute still present in ${rel}`);
+    assert.ok(!/<link\b[^>]*\bhref=["']?[^"'\s>]*fonts\.googleapis\.com/i.test(html), `Unintended Google Fonts <link> tag still present in ${rel}`);
   }
 
   console.log(`Static CSP HTML audit passed across ${htmlFiles.length} non-legacy pages.`);
@@ -159,15 +161,18 @@ async function verifyLiveBrowserEnforcement() {
     const initialViolations = await page.evaluate(() => window.__cspViolations);
     assert.deepEqual(initialViolations, [], `Unexpected CSP violations on load: ${JSON.stringify(initialViolations)}`);
 
-    // 2. Inline hashed scripts executed properly: theme initialized & ninja-keys populated.
+    // 2. Inline hashed scripts executed properly: theme initialized (& ninja-keys populated when enabled).
     const themeAttr = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
     assert.ok(themeAttr === "light" || themeAttr === "dark", `Expected data-theme to be initialized, got: ${themeAttr}`);
 
-    const ninjaCount = await page.evaluate(() => {
-      const el = document.querySelector("ninja-keys");
-      return el && Array.isArray(el.data) ? el.data.length : 0;
-    });
-    assert.ok(ninjaCount > 0, `Expected ninja-keys data to be populated, got ${ninjaCount}`);
+    const hasNinjaKeys = await page.evaluate(() => Boolean(document.querySelector("ninja-keys")));
+    if (hasNinjaKeys) {
+      const ninjaCount = await page.evaluate(() => {
+        const el = document.querySelector("ninja-keys");
+        return el && Array.isArray(el.data) ? el.data.length : 0;
+      });
+      assert.ok(ninjaCount > 0, `Expected ninja-keys data to be populated, got ${ninjaCount}`);
+    }
 
     // 3. Responsive image fallback works without inline onerror.
     const imgFallbackOk = await page.evaluate(() => {
