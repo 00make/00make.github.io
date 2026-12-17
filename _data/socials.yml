@@ -1,6 +1,7 @@
 # Social links for Zhang Zhenyao
 github_username: 00make
 cv_pdf: /assets/pdf/resume/resume.pdf
+rss_icon: true
 wechat:
   logo: fa-brands fa-weixin
   title: 微信 (towardsdawn)
