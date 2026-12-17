@@ -126,10 +126,7 @@
 <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
 
 {% if site.enable_darkmode %}
-  <!-- Dark Mode: theme.js inlined so no render-blocking request sits in head (must stay pre-paint to avoid flicker) -->
-  <script>
-    {% include theme.js %}
-  </script>
+  <!-- Dark Mode: minimal pre-paint bootstrap inline to prevent flicker; interactive toggle deferred -->
   <link
     defer
     rel="stylesheet"
@@ -138,8 +135,9 @@
     id="highlight_theme_dark"
   >
   <script>
-    initTheme();
+    {% include theme.js %}
   </script>
+  <script defer src="{{ '/assets/js/theme-toggle.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
 
 {% if page.map %}
