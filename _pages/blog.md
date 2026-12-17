@@ -24,99 +24,17 @@ pagination:
 
 {% if blog_name_size > 0 or blog_description_size > 0 %}
 
-  <div class="header-bar">
-    <h1>{{ site.blog_name }}</h1>
-    <h2>{{ site.blog_description }}</h2>
-    <p class="mt-3 mb-0">
-      <a href="/feed.xml" aria-label="RSS 订阅"><i class="fa-solid fa-rss fa-sm" aria-hidden="true"></i> RSS 订阅</a>
-    </p>
+  <div class="header-bar blog-header-bar">
+    <div class="blog-header-bar__main">
+      <h1>{{ site.blog_name }}</h1>
+      <h2>{{ site.blog_description }}</h2>
+    </div>
+    <a class="blog-header-bar__rss" href="/feed.xml" aria-label="RSS 订阅">
+      <i class="fa-solid fa-rss fa-sm" aria-hidden="true"></i>
+      <span>RSS 订阅</span>
+    </a>
   </div>
   {% endif %}
-
-  <style>
-    .blog-year-nav {
-      border-bottom: 1px solid var(--global-divider-color);
-      padding: 0.75rem 0;
-    }
-
-    .blog-year-nav__track {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      overflow-x: auto;
-      flex-wrap: nowrap;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-
-    @media (max-width: 640px) {
-      .blog-year-nav__track {
-        justify-content: flex-start;
-      }
-    }
-
-    .blog-year-nav__track::-webkit-scrollbar {
-      display: none;
-    }
-
-    .blog-year-nav__label {
-      flex-shrink: 0;
-      white-space: nowrap;
-      font-size: 0.8125rem;
-      color: var(--global-text-color-light);
-      margin-right: 0.125rem;
-    }
-
-    .blog-year-nav__pill {
-      flex-shrink: 0;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-      padding: 0.28rem 0.75rem;
-      border-radius: 9999px;
-      font-size: 0.8125rem;
-      line-height: 1.4;
-      text-decoration: none !important;
-      color: var(--global-text-color);
-      border: 1px solid var(--global-divider-color);
-      background-color: transparent;
-      transition:
-        color 0.15s ease,
-        border-color 0.15s ease,
-        background-color 0.15s ease;
-    }
-
-    .blog-year-nav__pill:hover,
-    .blog-year-nav__pill:focus-visible {
-      color: var(--global-theme-color);
-      border-color: color-mix(in srgb, var(--global-theme-color) 48%, transparent);
-      background-color: color-mix(in srgb, var(--global-theme-color) 8%, transparent);
-    }
-
-    .blog-pagination-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 0.75rem 1rem;
-      margin-top: 1.25rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .blog-pagination-bar .af-pagination {
-      margin-top: 0;
-      margin-bottom: 0;
-    }
-
-    .blog-pagination-status {
-      margin: 0;
-      font-size: 0.875rem;
-      color: var(--global-text-color-light);
-      white-space: nowrap;
-    }
-  </style>
 
 {% assign seen_years = "" %}
 {% assign post_years_str = "" %}
@@ -142,26 +60,26 @@ pagination:
     </div>
   </nav>
 
-{% if site.display_tags and site.display_tags.size > 0 or site.display_categories and site.display_categories.size > 0 or post_years.size > 0 %}
+{% assign display_tags_count = site.display_tags | size %}
+{% assign display_categories_count = site.display_categories | size %}
+{% assign total_topics_count = display_tags_count | plus: display_categories_count %}
 
-  <div class="tag-category-list">
-    <ul class="p-0 m-0">
-      {% include blog_taxonomy_links.liquid items=site.display_tags base_path='/blog/tag/' icon_class='fa-solid fa-hashtag fa-sm' variant='list' %}
-      {% if site.display_categories.size > 0 and site.display_tags.size > 0 %}
-        <li aria-hidden="true">&bull;</li>
-      {% endif %}
-      {% include blog_taxonomy_links.liquid items=site.display_categories base_path='/blog/category/' icon_class='fa-solid fa-tag fa-sm' variant='list' %}
-    </ul>
-    {% if post_years.size > 0 %}
-    <ul class="p-0 m-0 blog-year-list">
-      {% for y in post_years %}
-        <li>
-          <i class="fa-solid fa-calendar fa-sm"></i> <a href="{{ y | prepend: '/blog/' | append: '/' | relative_url }}">{{ y }}</a>
-        </li>
-      {% endfor %}
-    </ul>
-    {% endif %}
-  </div>
+{% if total_topics_count > 0 %}
+  <details class="blog-topic-drawer">
+    <summary class="blog-topic-drawer__summary">
+      <span class="blog-topic-drawer__title">展开全部主题与分类 ({{ total_topics_count }})</span>
+      <i class="fa-solid fa-chevron-down fa-xs blog-topic-drawer__chevron" aria-hidden="true"></i>
+    </summary>
+    <div class="tag-category-list blog-topic-drawer__content">
+      <ul class="p-0 m-0">
+        {% include blog_taxonomy_links.liquid items=site.display_tags base_path='/blog/tag/' icon_class='fa-solid fa-hashtag fa-sm' variant='list' %}
+        {% if display_categories_count > 0 and display_tags_count > 0 %}
+          <li aria-hidden="true">&bull;</li>
+        {% endif %}
+        {% include blog_taxonomy_links.liquid items=site.display_categories base_path='/blog/category/' icon_class='fa-solid fa-tag fa-sm' variant='list' %}
+      </ul>
+    </div>
+  </details>
   {% endif %}
 
 {% assign featured_posts = site.posts | where: "featured", "true" %}
@@ -204,16 +122,8 @@ pagination:
 {% assign postlist = site.posts %}
 {% endif %}
 
-{% assign page_years_str = "" %}
 {% assign page_tags_str = "" %}
 {% for post in postlist %}
-{% assign py = post.date | date: "%Y" %}
-{% unless page_years_str contains py %}
-    {% if page_years_str != "" %}
-      {% assign page_years_str = page_years_str | append: "," %}
-    {% endif %}
-    {% assign page_years_str = page_years_str | append: py %}
-{% endunless %}
 {% for t in post.tags %}
     {% assign t_marker = "|" | append: t | append: "|" %}
     {% unless page_tags_str contains t_marker %}
@@ -221,89 +131,7 @@ pagination:
     {% endunless %}
 {% endfor %}
 {% endfor %}
-{% assign page_years = page_years_str | split: "," %}
 {% assign page_tags = page_tags_str | split: "|" | uniq %}
-
-<style>
-  .blog-year-list {
-    border-top: 1px dashed var(--global-divider-color);
-  }
-  .blog-year-list li,
-  .blog-year-list p {
-    padding: 0.55rem 0.4rem !important;
-  }
-  .blog-longform-badge {
-    display: inline-block;
-    padding: 0.1rem 0.45rem;
-    font-size: 0.75rem;
-    line-height: 1.3;
-    font-weight: 500;
-    border-radius: 999px;
-    background-color: var(--global-theme-color);
-    color: var(--global-hover-text-color, #fff);
-    vertical-align: baseline;
-  }
-  .blog-filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.6rem;
-    margin: 1.25rem 0 0.5rem;
-    padding: 0.75rem 0.9rem;
-    border: 1px solid var(--global-divider-color);
-    border-radius: 0.5rem;
-    background-color: var(--global-card-bg-color);
-  }
-  .blog-filter-input,
-  .blog-filter-select {
-    font-size: 0.875rem;
-    padding: 0.4rem 0.65rem;
-    border: 1px solid var(--global-divider-color);
-    border-radius: 0.375rem;
-    background-color: var(--global-bg-color);
-    color: var(--global-text-color);
-  }
-  .blog-filter-input {
-    flex: 1 1 220px;
-    min-width: 180px;
-  }
-  .blog-filter-select {
-    flex: 0 1 auto;
-  }
-  .blog-filter-check {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    margin: 0;
-    font-size: 0.875rem;
-    color: var(--global-text-color);
-    cursor: pointer;
-    user-select: none;
-  }
-  .blog-filter-reset {
-    font-size: 0.8125rem;
-    padding: 0.35rem 0.65rem;
-    border: 1px solid var(--global-divider-color);
-    border-radius: 0.375rem;
-    background-color: transparent;
-    color: var(--global-theme-color);
-    cursor: pointer;
-  }
-  .blog-filter-reset:hover {
-    background-color: var(--global-theme-color);
-    color: var(--global-hover-text-color, #fff);
-  }
-  .blog-filter-status {
-    margin-left: auto;
-    font-size: 0.8125rem;
-    color: var(--global-text-color-light);
-  }
-  .blog-filter-empty {
-    text-align: center;
-    padding: 2rem 1rem;
-    color: var(--global-text-color-light);
-  }
-</style>
 
 <div class="blog-filter-bar" id="blog-filter-bar" role="region" aria-label="日志快速筛选">
   <input
@@ -321,14 +149,6 @@ pagination:
       {% endif %}
     {% endfor %}
   </select>
-  <select id="blog-filter-year" class="blog-filter-select" aria-label="按年份筛选">
-    <option value="">全部年份</option>
-    {% for y in page_years %}
-      {% if y != "" %}
-        <option value="{{ y }}">{{ y }}年</option>
-      {% endif %}
-    {% endfor %}
-  </select>
   <label class="blog-filter-check">
     <input type="checkbox" id="blog-filter-longform">
     <span>仅看长文</span>
@@ -337,7 +157,7 @@ pagination:
   <span id="blog-filter-status" class="blog-filter-status" aria-live="polite"></span>
 </div>
 
-  <ul class="post-list">
+  <ul class="post-list blog-post-list">
 
     {% for post in postlist %}
 
@@ -411,7 +231,6 @@ pagination:
   (function () {
     var searchInput = document.getElementById("blog-filter-search");
     var tagSelect = document.getElementById("blog-filter-tag");
-    var yearSelect = document.getElementById("blog-filter-year");
     var longformCheck = document.getElementById("blog-filter-longform");
     var resetBtn = document.getElementById("blog-filter-reset");
     var statusEl = document.getElementById("blog-filter-status");
@@ -423,25 +242,22 @@ pagination:
     function applyFilter() {
       var query = (searchInput.value || "").trim().toLowerCase();
       var selectedTag = tagSelect ? tagSelect.value : "";
-      var selectedYear = yearSelect ? yearSelect.value : "";
       var onlyLongform = longformCheck ? longformCheck.checked : false;
-      var active = Boolean(query || selectedTag || selectedYear || onlyLongform);
+      var active = Boolean(query || selectedTag || onlyLongform);
       var visible = 0;
 
       items.forEach(function (item) {
         var title = (item.getAttribute("data-title") || "").toLowerCase();
         var tagsRaw = item.getAttribute("data-tags") || "";
         var tags = tagsRaw ? tagsRaw.split(",") : [];
-        var year = item.getAttribute("data-year") || "";
         var chars = parseInt(item.getAttribute("data-chars") || "0", 10);
         var text = (item.textContent || "").toLowerCase();
 
         var matchQuery = !query || title.indexOf(query) !== -1 || tagsRaw.toLowerCase().indexOf(query) !== -1 || text.indexOf(query) !== -1;
         var matchTag = !selectedTag || tags.indexOf(selectedTag) !== -1;
-        var matchYear = !selectedYear || year === selectedYear;
         var matchLong = !onlyLongform || chars > 200;
 
-        var show = matchQuery && matchTag && matchYear && matchLong;
+        var show = matchQuery && matchTag && matchLong;
         item.hidden = !show;
         item.style.display = show ? "" : "none";
         if (show) visible += 1;
@@ -460,13 +276,11 @@ pagination:
 
     searchInput.addEventListener("input", applyFilter);
     if (tagSelect) tagSelect.addEventListener("change", applyFilter);
-    if (yearSelect) yearSelect.addEventListener("change", applyFilter);
     if (longformCheck) longformCheck.addEventListener("change", applyFilter);
     if (resetBtn) {
       resetBtn.addEventListener("click", function () {
         searchInput.value = "";
         if (tagSelect) tagSelect.value = "";
-        if (yearSelect) yearSelect.value = "";
         if (longformCheck) longformCheck.checked = false;
         applyFilter();
         searchInput.focus();
