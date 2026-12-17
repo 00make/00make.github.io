@@ -1,19 +1,23 @@
-{% assign page_lang = page.lang | default: site.lang %}
-{% assign t = site.data.i18n[page_lang] | default: site.data.i18n['zh-CN'] %}
-{% capture footer_author %}
-  {%- if t.footer.author -%}
-    {{ t.footer.author }}
-  {%- else -%}
+{% assign current_lang = page.lang | default: site.lang %}
+{% assign current_lang_downcase = current_lang | downcase %}
+{% if site.data.i18n[current_lang] %}
+  {% assign t = site.data.i18n[current_lang] %}
+{% elsif current_lang_downcase contains 'en' and site.data.i18n.en %}
+  {% assign t = site.data.i18n.en %}
+{% else %}
+  {% assign t = site.data.i18n['zh-CN'] %}
+{% endif %}
+{% capture footer_contents %}
+  &copy; {{ site.time | date: '%Y' }}
+  {% if t.site.author_name %}
+    {{ t.site.author_name -}}
+  {% else %}
     {{ site.first_name -}}
     {%- if site.middle_name %} {{ site.middle_name }}{% endif -%}
     {%- if site.last_name %} {{ site.last_name }}{% endif -%}
-  {%- endif -%}
-{% endcapture %}
-{% assign footer_text = t.footer.text | default: site.footer_text %}
-{% capture footer_contents %}
-  &copy; {{ site.time | date: '%Y' }}
-  {{ footer_author | strip -}}
-  {%- if footer_text %} · {{ footer_text }}{% endif %}
+  {% endif %}
+  {% assign localized_footer_text = t.footer.text | default: site.footer_text %}
+  {%- if localized_footer_text %} · {{ localized_footer_text }}{% endif %}
   {% if site.impressum_path %}
     <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">{{ t.footer.impressum }}</a>
   {% endif %}

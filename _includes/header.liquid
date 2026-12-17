@@ -1,13 +1,29 @@
-{% assign page_lang = page.lang | default: site.lang %}
-{% assign t = site.data.i18n[page_lang] | default: site.data.i18n['zh-CN'] %}
+{% assign current_lang = page.lang | default: site.lang %}
+{% assign current_lang_downcase = current_lang | downcase %}
+{% if site.data.i18n[current_lang] %}
+  {% assign t = site.data.i18n[current_lang] %}
+{% elsif current_lang_downcase contains 'en' and site.data.i18n.en %}
+  {% assign t = site.data.i18n.en %}
+{% else %}
+  {% assign t = site.data.i18n['zh-CN'] %}
+{% endif %}
+{% assign is_en_locale = false %}
+{% if current_lang_downcase contains 'en' %}
+  {% assign is_en_locale = true %}
+{% endif %}
 <header>
   <!-- Nav Bar -->
-  <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
+  <nav
+    id="navbar"
+    class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}"
+    role="navigation"
+    aria-label="{{ t.nav.primary_aria }}"
+  >
     <div class="container">
       {% if page.permalink != '/' %}
         <a class="navbar-brand title font-weight-lighter" href="{{ site.baseurl }}/">
-          {% if t.nav.brand %}
-            {{- t.nav.brand -}}
+          {% if t.site.brand %}
+            {{- t.site.brand -}}
           {% elsif site.title == 'blank' %}
             {% if site.first_name %}
               <span class="font-weight-bold">
@@ -45,15 +61,15 @@
 
       <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav">
         <ul class="navbar-nav navbar-menu-list flex-nowrap">
-          {% for page in site.pages %}
-            {% if page.permalink == '/' %} {% assign about_title = page.title %} {% endif %}
+          {% for p_about in site.pages %}
+            {% if p_about.permalink == '/' %} {% assign about_title = p_about.title %} {% endif %}
           {% endfor %}
-          {% assign about_label = t.nav.items['/'] | default: about_title %}
+          {% assign about_nav_title = t.nav.links['/'] | default: about_title %}
 
           <!-- About -->
           <li class="nav-item {% if page.permalink == '/' %}active{% endif %}">
             <a class="nav-link" href="{{ '/' | relative_url }}">
-              {{- about_label }}
+              {{- about_nav_title }}
               {% if page.permalink == '/' %}
                 <span class="sr-only">{{ t.nav.current }}</span>
               {% endif %}
@@ -82,7 +98,7 @@
                     aria-expanded="false"
                   >
                     {% assign dropdown_default_label = p.nav_title | default: p.title %}
-                    {{- t.nav.items[p.permalink] | default: dropdown_default_label }}
+                    {{- t.nav.links[p.permalink] | default: dropdown_default_label }}
                     {% if page.title == p.title or has_active_child %}
                       <span class="sr-only">{{ t.nav.current }}</span>
                     {% endif %}
@@ -102,8 +118,21 @@
                     {% endfor %}
                   </div>
                 </li>
+              {% elsif is_en_locale and p.permalink == '/en/' %}
+                <li class="nav-item">
+                  <a
+                    class="nav-link"
+                    href="{{ '/' | relative_url }}"
+                    aria-label="{{ t.nav.lang_switch_aria }}"
+                    title="{{ t.nav.lang_switch_aria }}"
+                  >
+                    {{- t.nav.lang_switch_label -}}
+                  </a>
+                </li>
               {% else %}
                 {% assign parent_link = p.permalink | remove: 'index.html' %}
+                {% assign default_nav_label = p.nav_title | default: p.title %}
+                {% assign p_nav_title = t.nav.links[parent_link] | default: t.nav.links[p.permalink] | default: default_nav_label %}
                 <li class="nav-item {% if page.url contains parent_link %}active{% endif %}">
                   {%- if p.permalink contains '://' -%}
                     {%- assign url = p.permalink -%}
@@ -112,10 +141,8 @@
                   {%- else -%}
                     {%- assign url = p.url -%}
                   {%- endif %}
-                  {% assign default_nav_label = p.nav_title | default: p.title %}
-                  {% assign nav_label = t.nav.items[url] | default: t.nav.items[p.permalink] | default: default_nav_label %}
                   <a class="nav-link" href="{{ url | relative_url }}">
-                    {{- nav_label }}
+                    {{- p_nav_title }}
                     {% if page.url contains p.url %}
                       <span class="sr-only">{{ t.nav.current }}</span>
                     {% endif %}
@@ -124,13 +151,40 @@
               {% endif %}
             {% endif %}
           {% endfor %}
-          {% if site.pagefind_search or site.search_enabled %}
+          {% if site.pagefind_search %}
             <!-- Search -->
             <li class="nav-item">
-              <button id="search-toggle" type="button" title="{{ t.nav.search_title }}" aria-label="{{ t.nav.search_aria }}">
-                <span class="sr-only">{{ t.nav.search_aria }} </span>
+              <button
+                id="search-toggle"
+                type="button"
+                title="{{ t.nav.search_title }}"
+                aria-keyshortcuts="Control+K Meta+K"
+                {% if t.search.modal %}
+                  data-modal-title="{{ t.search.modal.title | escape }}"
+                  data-modal-fullpage="{{ t.search.modal.fullpage_label | escape }}"
+                  data-modal-close-aria="{{ t.search.modal.close_aria | escape }}"
+                  data-modal-loading="{{ t.search.modal.loading | escape }}"
+                  data-modal-unavailable-prefix="{{ t.search.modal.unavailable_prefix | escape }}"
+                  data-modal-unavailable-link="{{ t.search.modal.unavailable_link | escape }}"
+                  data-modal-unavailable-suffix="{{ t.search.modal.unavailable_suffix | escape }}"
+                {% endif %}
+                {% if t.search.pagefind %}
+                  data-pf-placeholder="{{ t.search.pagefind.placeholder | escape }}"
+                  data-pf-clear-search="{{ t.search.pagefind.clear_search | escape }}"
+                  data-pf-load-more="{{ t.search.pagefind.load_more | escape }}"
+                  data-pf-search-label="{{ t.search.pagefind.search_label | escape }}"
+                  data-pf-filters-label="{{ t.search.pagefind.filters_label | escape }}"
+                  data-pf-zero-results="{{ t.search.pagefind.zero_results | escape }}"
+                  data-pf-many-results="{{ t.search.pagefind.many_results | escape }}"
+                  data-pf-one-result="{{ t.search.pagefind.one_result | escape }}"
+                  data-pf-alt-search="{{ t.search.pagefind.alt_search | escape }}"
+                  data-pf-search-suggestion="{{ t.search.pagefind.search_suggestion | escape }}"
+                  data-pf-searching="{{ t.search.pagefind.searching | escape }}"
+                {% endif %}
+              >
+                <span class="sr-only">{{ t.nav.search_aria }}</span>
                 <span class="nav-link"
-                  ><span id="search-shortcut-hint">ctrl k</span> <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i
+                  ><span id="search-shortcut-hint" aria-hidden="true">ctrl k</span> <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i
                 ></span>
               </button>
             </li>
@@ -138,10 +192,20 @@
           {% if site.enable_darkmode %}
             <!-- Toggle theme mode -->
             <li class="toggle-container">
-              <button id="light-toggle" type="button" title="{{ t.nav.theme_title }}" aria-label="{{ t.nav.theme_aria }}">
-                <i class="fa-half-sun-moon" id="light-toggle-system"></i>
-                <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
-                <i class="fa-solid fa-sun" id="light-toggle-light"></i>
+              <button
+                id="light-toggle"
+                type="button"
+                title="{{ t.nav.theme_title }}"
+                aria-label="{{ t.nav.theme_aria }}"
+                data-theme-aria-template="{{ t.nav.theme_aria_template }}"
+                data-theme-title-template="{{ t.nav.theme_title_template }}"
+                data-theme-label-system="{{ t.nav.theme_mode_system }}"
+                data-theme-label-light="{{ t.nav.theme_mode_light }}"
+                data-theme-label-dark="{{ t.nav.theme_mode_dark }}"
+              >
+                <i class="fa-half-sun-moon" id="light-toggle-system" aria-hidden="true"></i>
+                <i class="fa-solid fa-moon" id="light-toggle-dark" aria-hidden="true"></i>
+                <i class="fa-solid fa-sun" id="light-toggle-light" aria-hidden="true"></i>
               </button>
             </li>
           {% endif %}
