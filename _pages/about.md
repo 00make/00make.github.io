@@ -17,6 +17,20 @@ profile:
 selected_papers: false
 social: true
 
+hero_ctas:
+  - label: 项目作品
+    url: /projects/
+    icon: fa-solid fa-code
+  - label: 技术演讲
+    url: /talks/
+    icon: fa-solid fa-microphone
+  - label: 媒体资料包
+    url: /press/#press-kit
+    icon: fa-solid fa-newspaper
+  - label: 个人简历
+    url: /cv/
+    icon: fa-solid fa-file-lines
+
 announcements:
   enabled: true
   scrollable: true
@@ -41,10 +55,17 @@ latest_posts:
     </div>
   </div>
   <div class="col-6 mb-3">
-    <div class="card h-100 shadow-sm p-3">
+    <a
+      href="https://space.bilibili.com/450924546"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="card h-100 shadow-sm p-3 d-block hoverable"
+      style="text-decoration: none; color: inherit"
+      aria-label="访问 B站 超级无敌麻辣串 个人主页（新标签页打开）"
+    >
       <h2 class="af-metric-value af-metric-value--primary mb-1">200万+</h2>
       <small class="af-muted">B站科技内容播放量 (校园星UP)</small>
-    </div>
+    </a>
   </div>
   <div class="col-6 mb-3">
     <div class="card h-100 shadow-sm p-3">
@@ -86,10 +107,17 @@ latest_posts:
 
 <div class="row text-center my-4">
   <div class="col-6 col-md-3 mb-3">
-    <div class="card h-100 shadow-sm p-3">
+    <a
+      href="https://huggingface.co/00make"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="card h-100 shadow-sm p-3 d-block hoverable"
+      style="text-decoration: none; color: inherit"
+      aria-label="访问 HuggingFace 00make 开源主页（新标签页打开）"
+    >
       <h2 class="af-metric-value af-metric-value--success mb-1">8,199 帧</h2>
       <small class="af-muted">HuggingFace 公开遥操作物理轨迹数据集</small>
-    </div>
+    </a>
   </div>
   <div class="col-6 col-md-3 mb-3">
     <div class="card h-100 shadow-sm p-3">

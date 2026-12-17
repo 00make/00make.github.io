@@ -470,3 +470,50 @@ test("press kit surfaces maintain readable contrast in light and dark themes", a
   }
   await systemDarkPage.close();
 });
+
+test("localized 404 page disables auto-redirect, opens search modal, and lists quick links", async ({ page }) => {
+  await preparePage(page, "light");
+  await page.goto("/al-folio/404.html", { waitUntil: "networkidle" });
+  await stabilizeVisuals(page);
+
+  await expect(page.locator('meta[http-equiv="refresh"]')).toHaveCount(0);
+  await expect(page.locator("h1.post-title")).toContainText("页面未找到");
+  await expect(page.getByText(/Page not found\./)).toBeVisible();
+
+  await page.evaluate(() => {
+    const ninjaKeys = document.querySelector("ninja-keys");
+    if (!ninjaKeys || typeof ninjaKeys.open !== "function") {
+      return;
+    }
+    ninjaKeys.__openCalled = false;
+    const originalOpen = ninjaKeys.open.bind(ninjaKeys);
+    ninjaKeys.open = () => {
+      ninjaKeys.__openCalled = true;
+      return originalOpen();
+    };
+  });
+
+  const searchButton = page.locator("#not-found-search-btn");
+  await expect(searchButton).toBeVisible();
+  await searchButton.click();
+
+  const modalOpened = await page.evaluate(() => Boolean(document.querySelector("ninja-keys")?.__openCalled));
+  expect(modalOpened).toBeTruthy();
+
+  const expectedLinks = [
+    { label: "关于", href: "/al-folio/" },
+    { label: "项目", href: "/al-folio/projects/" },
+    { label: "演讲", href: "/al-folio/talks/" },
+    { label: "媒体", href: "/al-folio/press/" },
+    { label: "简历", href: "/al-folio/cv/" },
+    { label: "日志", href: "/al-folio/blog/" },
+  ];
+
+  const linkContainer = page.locator("[data-not-found-links]");
+  await expect(linkContainer.locator("a")).toHaveCount(expectedLinks.length);
+  for (const item of expectedLinks) {
+    const link = linkContainer.locator(`a[href="${item.href}"]`);
+    await expect(link).toBeVisible();
+    await expect(link).toContainText(item.label);
+  }
+});

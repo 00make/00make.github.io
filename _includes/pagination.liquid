@@ -1,0 +1,33 @@
+{% assign t = site.data.i18n[site.lang] | default: site.data.i18n['zh-CN'] %}
+{% if paginator.total_pages > 1 %}
+  <nav aria-label="{{ t.pagination.aria_label }}">
+    <ul class="af-pagination">
+      <li class="af-page-item {% unless paginator.previous_page %}disabled{% endunless %}">
+        <a
+          class="af-page-link"
+          href="{{ paginator.previous_page_path | relative_url }}"
+          tabindex="-1"
+          aria-disabled="{{ paginator.previous_page }}"
+          aria-label="{{ t.pagination.previous }}"
+          >&lt;</a
+        >
+      </li>
+      {% if paginator.page_trail %}
+        {% for trail in paginator.page_trail %}
+          <li class="af-page-item {% if page.url == trail.path %}active{% endif %}">
+            <a
+              class="af-page-link"
+              href="{{ trail.path | relative_url | remove: 'index.html' }}"
+              title="{{ t.pagination.page_prefix }}{{ trail.num }}{{ t.pagination.page_suffix }}"
+            >
+              {{- trail.num -}}
+            </a>
+          </li>
+        {% endfor %}
+      {% endif %}
+      <li class="af-page-item {% unless paginator.next_page %}disabled{% endunless %}">
+        <a class="af-page-link" href="{{ paginator.next_page_path | relative_url }}" aria-label="{{ t.pagination.next }}">&gt;</a>
+      </li>
+    </ul>
+  </nav>
+{% endif %}
