@@ -16,11 +16,11 @@ on:
         description: "URL to be checked (e.g.: blog/)"
         required: false
 
-env:
-  URL: ""
-
 permissions:
   contents: read
+
+env:
+  URL: ""
 
 jobs:
   check:
@@ -29,28 +29,10 @@ jobs:
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Setup site toolchain 🧰
-        uses: ./.github/actions/setup-site-toolchain
+      - name: Build site 🏗️
+        uses: ./.github/actions/build-site
         with:
-          setup-node: true
-      - name: Update _config.yml ⚙️
-        uses: fjogeleit/yaml-update-action@dffe9a5223d84653c13374032382f6bb5de8e5ef # v0.17.0
-        with:
-          commitChange: false
-          valueFile: "_config.yml"
-          changes: |
-            {
-              "giscus.repo": "${{ github.repository }}",
-              "baseurl": ""
-            }
-      - name: Install and Build 🔧
-        run: |
-          sudo apt-get update && sudo apt-get install -y imagemagick
-          pip3 install jupyter==1.1.1
-          export JEKYLL_ENV=production
-          bundle exec jekyll build
-      - name: Purge unused CSS 🧹
-        run: npx purgecss -c purgecss.config.js
+          clear-baseurl: "true"
       - name: Get Chromium version 🌐
         # https://github.com/GoogleChromeLabs/chrome-for-testing?tab=readme-ov-file#other-api-endpoints
         run: |
@@ -68,8 +50,12 @@ jobs:
       - name: Run axe 🪓
         # https://github.com/dequelabs/axe-core-npm/tree/develop/packages/cli
         env:
-          TARGET_URL: ${{ github.event.inputs.url || env.URL }}
+          INPUT_URL: ${{ github.event.inputs.url || env.URL }}
         run: |
+          if [[ ! "$INPUT_URL" =~ ^[A-Za-z0-9._/-]*$ ]]; then
+            echo "::error::Invalid URL path: '$INPUT_URL'"
+            exit 1
+          fi
           npm install -g @axe-core/cli@4.14.1 http-server@14.1.1
           http-server _site/ &
-          axe --chromedriver-path "$(npm root -g)/chromedriver/bin/chromedriver" "http://localhost:8080/${TARGET_URL}" --load-delay=1500 --exit
+          axe --chromedriver-path "$(npm root -g)/chromedriver/bin/chromedriver" "http://localhost:8080/${INPUT_URL}" --load-delay=1500 --exit
