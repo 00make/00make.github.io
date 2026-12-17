@@ -14,6 +14,9 @@ on:
       - "package.json"
       - "package-lock.json"
 
+permissions:
+  contents: read
+
 jobs:
   build:
     # Publishes the upstream image with upstream Docker Hub secrets; matches the

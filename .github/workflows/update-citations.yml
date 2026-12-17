@@ -7,6 +7,9 @@ on:
     - cron: "0 0 * * 5" # Friday
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   update-citations:
     # Upstream-only: this scrapes Google Scholar for the demo author configured in
@@ -15,6 +18,8 @@ jobs:
     # Einstein's and race content commits with non-fast-forward rejections.
     if: github.repository == 'alshedivat/al-folio'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
