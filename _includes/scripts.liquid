@@ -10,7 +10,7 @@
   <script src="{{ '/assets/js/bootstrap-compat.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
 
-{% if site.enable_masonry %}
+{% if site.enable_masonry or page.masonry %}
   <!-- Masonry & imagesLoaded -->
   <script
     defer
@@ -37,9 +37,11 @@
   <script defer src="{{ '/assets/js/calendar-setup.js' | relative_url | bust_file_cache }}" type="text/javascript"></script>
 {% endif %}
 
-{% if site.plugins contains 'al_math' %}
-  <!-- Math and Tikzjax -->
-  {% include plugins/al_math_scripts.liquid %}
+{% if site.enable_math or page.math or page.tikzjax %}
+  {% if site.plugins contains 'al_math' %}
+    <!-- Math and Tikzjax -->
+    {% include plugins/al_math_scripts.liquid %}
+  {% endif %}
 {% endif %}
 
 {% if page.typograms %}
@@ -99,9 +101,11 @@
   {% include plugins/al_analytics_scripts.liquid %}
 {% endif %}
 
-{% if site.plugins contains 'al_img_tools' %}
-  <!-- Image Features -->
-  {% include plugins/al_img_tools_scripts.liquid %}
+{% if site.enable_medium_zoom or page.images %}
+  {% if site.plugins contains 'al_img_tools' %}
+    <!-- Image Features -->
+    {% include plugins/al_img_tools_scripts.liquid %}
+  {% endif %}
 {% endif %}
 
 {% if site.enable_progressbar %}

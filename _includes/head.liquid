@@ -64,28 +64,7 @@
     rel="stylesheet"
     type="text/css"
     href="{{ site.third_party_libraries.google_fonts.url.fonts }}"
-    media="print"
   >
-  <script>
-    (function () {
-      var link = document.getElementById('google-fonts-stylesheet');
-      if (!link) return;
-      if (link.sheet) {
-        link.media = 'all';
-      } else {
-        link.addEventListener('load', function () {
-          link.media = 'all';
-        });
-      }
-    })();
-  </script>
-  <noscript>
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="{{ site.third_party_libraries.google_fonts.url.fonts }}"
-    >
-  </noscript>
 {% endif %}
 {% assign has_code_highlight = false %}
 {% if page.code_highlight or content contains 'class="highlight"' %}

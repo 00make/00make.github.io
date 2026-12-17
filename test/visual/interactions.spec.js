@@ -236,7 +236,7 @@ test("press kit surfaces maintain readable contrast in light and dark themes", a
   await systemDarkPage.close();
 });
 
-test("localized 404 page disables auto-redirect and lists quick links", async ({ page }) => {
+test("localized 404 page disables auto-redirect, renders inline search form, opens search modal, and lists quick links", async ({ page }) => {
   await preparePage(page, "light");
   await page.goto("/al-folio/404.html", { waitUntil: "networkidle" });
   await stabilizeVisuals(page);
@@ -245,13 +245,32 @@ test("localized 404 page disables auto-redirect and lists quick links", async ({
   await expect(page.locator("h1.post-title")).toContainText("页面未找到");
   await expect(page.getByText(/Page not found\./)).toBeVisible();
 
+  const searchForm = page.locator('.not-found-actions form[method="get"]');
+  await expect(searchForm).toBeVisible();
+  await expect(searchForm).toHaveAttribute("action", "/al-folio/search/");
+  await expect(searchForm.locator('input[name="q"]')).toBeVisible();
+  await expect(searchForm.locator('button[type="submit"]')).toBeVisible();
+
+  const searchButton = page.locator("#not-found-search-btn");
+  await expect(searchButton).toBeVisible();
+  await searchButton.click();
+
+  const pagefindModal = page.locator("#pagefind-modal");
+  await expect(pagefindModal).toBeVisible();
+  await expect(pagefindModal).toHaveClass(/\bis-open\b/);
+
+  await page.keyboard.press("Escape");
+  await expect(pagefindModal).not.toHaveClass(/\bis-open\b/);
   const expectedLinks = [
     { label: "关于", href: "/al-folio/" },
     { label: "项目", href: "/al-folio/projects/" },
     { label: "演讲", href: "/al-folio/talks/" },
+    { label: "荣誉", href: "/al-folio/awards/" },
     { label: "媒体", href: "/al-folio/press/" },
     { label: "简历", href: "/al-folio/cv/" },
     { label: "日志", href: "/al-folio/blog/" },
+    { label: "全站搜索", href: "/al-folio/search/" },
+    { label: "English Overview", href: "/al-folio/en/" },
   ];
 
   const linkContainer = page.locator("[data-not-found-links]");
