@@ -26,6 +26,9 @@ pagination:
   <div class="header-bar">
     <h1>{{ site.blog_name }}</h1>
     <h2>{{ site.blog_description }}</h2>
+    <p class="mt-3 mb-0">
+      <a href="/feed.xml" aria-label="RSS 订阅"><i class="fa-solid fa-rss fa-sm" aria-hidden="true"></i> RSS 订阅</a>
+    </p>
   </div>
   {% endif %}
 
@@ -45,25 +48,11 @@ pagination:
 
   <div class="tag-category-list">
     <ul class="p-0 m-0">
-      {% for tag in site.display_tags %}
-        <li>
-          <i class="fa-solid fa-hashtag fa-sm"></i> <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}">{{ tag }}</a>
-        </li>
-        {% unless forloop.last %}
-          <p>&bull;</p>
-        {% endunless %}
-      {% endfor %}
+      {% include blog_taxonomy_links.liquid items=site.display_tags base_path='/blog/tag/' icon_class='fa-solid fa-hashtag fa-sm' variant='list' %}
       {% if site.display_categories.size > 0 and site.display_tags.size > 0 %}
         <p>&bull;</p>
       {% endif %}
-      {% for category in site.display_categories %}
-        <li>
-          <i class="fa-solid fa-tag fa-sm"></i> <a href="{{ category | slugify | prepend: '/blog/category/' | relative_url }}">{{ category }}</a>
-        </li>
-        {% unless forloop.last %}
-          <p>&bull;</p>
-        {% endunless %}
-      {% endfor %}
+      {% include blog_taxonomy_links.liquid items=site.display_categories base_path='/blog/category/' icon_class='fa-solid fa-tag fa-sm' variant='list' %}
     </ul>
     {% if post_years.size > 0 %}
     <ul class="p-0 m-0 blog-year-list">
@@ -325,24 +314,12 @@ pagination:
 
           {% if tags != "" %}
           &nbsp; &middot; &nbsp;
-            {% for tag in post.tags %}
-            <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}">
-              <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}</a>
-              {% unless forloop.last %}
-                &nbsp;
-              {% endunless %}
-              {% endfor %}
+            {% include blog_taxonomy_links.liquid items=post.tags base_path='/blog/tag/' icon_class='fa-solid fa-hashtag fa-sm' variant='inline' %}
           {% endif %}
 
           {% if categories != "" %}
           &nbsp; &middot; &nbsp;
-            {% for category in post.categories %}
-            <a href="{{ category | slugify | prepend: '/blog/category/' | relative_url }}">
-              <i class="fa-solid fa-tag fa-sm"></i> {{ category }}</a>
-              {% unless forloop.last %}
-                &nbsp;
-              {% endunless %}
-              {% endfor %}
+            {% include blog_taxonomy_links.liquid items=post.categories base_path='/blog/category/' icon_class='fa-solid fa-tag fa-sm' variant='inline' %}
           {% endif %}
     </p>
 
@@ -351,7 +328,9 @@ pagination:
 </div>
 
   <div class="col-sm-3">
-    <img class="card-img" src="{{ post.thumbnail | relative_url }}" style="object-fit: cover; height: 90%" alt="image">
+    {% assign thumb_w = post.thumbnail | image_width %}
+    {% assign thumb_h = post.thumbnail | image_height %}
+    <img class="card-img" src="{{ post.thumbnail | relative_url }}"{% if thumb_w and thumb_h %} width="{{ thumb_w }}" height="{{ thumb_h }}"{% endif %} loading="lazy" decoding="async" style="object-fit: cover; height: 90%" alt="{{ post.title | escape }}">
   </div>
 </div>
 {% endif %}
