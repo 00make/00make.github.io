@@ -92,10 +92,7 @@ al_folio:
 
 navbar_fixed: true
 footer_fixed: true
-search_enabled: false
 pagefind_search: true
-socials_in_search: false
-posts_in_search: false
 bib_search: false
 
 # Dimensions
@@ -294,7 +291,6 @@ plugins:
   - al_citations
   - al_ext_posts
   - al_img_tools
-  - al_search
   - al_charts
   - al_math
   - al_comments

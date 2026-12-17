@@ -80,20 +80,3 @@ zh-CN:
       Projects: "代表项目"
       Open Source Projects: "代表项目"
       References: "推荐人"
-  search:
-    placeholder: "输入关键词开始搜索..."
-    sections:
-      navigation: "页面导航"
-      dropdown: "更多页面"
-      posts: "开发者日志"
-      news: "最新动态"
-      projects: "项目作品"
-      socials: "社交链接"
-      theme: "外观主题"
-    theme:
-      light_title: "切换为浅色主题"
-      light_description: "将网站外观切换为浅色模式"
-      dark_title: "切换为深色主题"
-      dark_description: "将网站外观切换为深色模式"
-      system_title: "跟随系统主题"
-      system_description: "自动跟随操作系统的明暗外观设置"
