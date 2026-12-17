@@ -136,7 +136,8 @@ _styles: |
       </ul>
     </div>
     <div class="af-actions">
-      <a href="/assets/pdf/talks/从原型到真实应用-张振尧-星火会.pptx" class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener noreferrer">📊 下载星火会超宽屏演示 PPTX</a>
+      <a href="/assets/pdf/talks/从原型到真实应用-张振尧-星火会_compressed.pdf" class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener noreferrer">📄 预览 / 下载星火会超宽屏课件 PDF (1.3 MB)</a>
+      <a href="/assets/pdf/talks/从原型到真实应用-张振尧-星火会.pptx" class="btn btn-sm btn-outline-secondary" target="_blank" rel="noopener noreferrer">📊 下载原始 PPTX (14.1 MB)</a>
     </div>
   </div>
 </div>

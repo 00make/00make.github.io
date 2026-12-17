@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Check static asset hygiene across assets/ and legacy/.
 
-Fails (exit 1) when either:
+Fails (exit 1) when any of the following hold:
   1. Any non-allowlisted file in assets/ or legacy/ is unreferenced by the
      built site (_site/) and active source files (including transitive refs
      from legacy/index.html, CSS url(...), JS, and percent-encoded CJK paths).
   2. Any two files across assets/ and legacy/ are byte-identical (same SHA-256).
+  3. Any .pptx or .ppt file in assets/pdf/talks/ lacks a matching .pdf file.
+  4. Any talk card in _pages/talks.md links to a .pptx/.ppt file without also
+     including a .pdf link in the same card.
 
 Usage:
   python3 bin/check_asset_hygiene.py --site _site
@@ -39,6 +42,9 @@ SOURCE_DIRS = (
 )
 TEXT_EXTS = (".html", ".css", ".js", ".json")
 IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".gif", ".tiff", ".JPG", ".JPEG", ".PNG")
+TALKS_DIR_PREFIX = "assets/pdf/talks/"
+PPT_EXTS = (".pptx", ".ppt")
+TALKS_PAGE_REL = "_pages/talks.md"
 
 ATTR_PAT = re.compile(
     r'(?:href|src|data-src|content|poster)\s*=\s*["\']([^"\']+)["\']', re.I
@@ -49,6 +55,15 @@ QUOTED_PATH_PAT = re.compile(r'["\'](/?(?:assets|legacy)/[^"\']+)["\']')
 MD_LINK_PAT = re.compile(r'\]\((/?(?:assets|legacy)/[^)]+)\)')
 UNQUOTED_PATH_PAT = re.compile(r'/?(?:assets|legacy)/[^\s"\'<>()\\;,]+')
 WEBP_VARIANT_PAT = re.compile(r"^(assets/img/.+)-(?:480|800|1400)\.webp$")
+CARD_OPEN_PAT = re.compile(
+    r'<div\b[^>]*\bclass\s*=\s*["\'][^"\']*\bcard\b[^"\']*["\'][^>]*>', re.I
+)
+DIV_TAG_PAT = re.compile(r'<div\b[^>]*>|</div\s*>', re.I)
+HEADING_ID_PAT = re.compile(
+    r'<h[1-6][^>]*\bid\s*=\s*["\']([^"\']+)["\'][^>]*>', re.I
+)
+HREF_PAT = re.compile(r'href\s*=\s*["\']([^"\']+)["\']', re.I)
+MD_ANY_LINK_PAT = re.compile(r'\]\(([^)]+)\)')
 
 
 def load_config_excludes(repo: str) -> set[str]:
@@ -248,6 +263,86 @@ def find_duplicates(repo: str, all_files: set[str]) -> dict[str, list[str]]:
     return {h: fs for h, fs in by_hash.items() if len(fs) > 1}
 
 
+def find_pptx_without_pdf(all_files: set[str]) -> list[str]:
+    """Return sorted .pptx/.ppt files in assets/pdf/talks/ lacking a matching .pdf."""
+    talk_files = [f for f in all_files if f.startswith(TALKS_DIR_PREFIX)]
+    pdf_stems: set[str] = set()
+    for rel in talk_files:
+        name = rel[len(TALKS_DIR_PREFIX) :]
+        if "/" in name:
+            continue
+        stem, ext = os.path.splitext(name)
+        if ext.lower() == ".pdf":
+            lower_stem = stem.lower()
+            pdf_stems.add(lower_stem)
+            if lower_stem.endswith("_compressed"):
+                pdf_stems.add(lower_stem[: -len("_compressed")])
+
+    missing: list[str] = []
+    for rel in sorted(talk_files):
+        name = rel[len(TALKS_DIR_PREFIX) :]
+        if "/" in name:
+            continue
+        stem, ext = os.path.splitext(name)
+        if ext.lower() in PPT_EXTS and stem.lower() not in pdf_stems:
+            missing.append(rel)
+    return missing
+
+
+def extract_talk_cards(text: str) -> list[str]:
+    """Extract top-level <div class='... card ...'> blocks from HTML/Markdown."""
+    cards: list[str] = []
+    pos = 0
+    while True:
+        m = CARD_OPEN_PAT.search(text, pos)
+        if not m:
+            break
+        start = m.start()
+        depth = 0
+        end = len(text)
+        for tag_m in DIV_TAG_PAT.finditer(text, start):
+            tag = tag_m.group(0).lower()
+            if tag.startswith("</div"):
+                depth -= 1
+                if depth == 0:
+                    end = tag_m.end()
+                    break
+            else:
+                depth += 1
+        cards.append(text[start:end])
+        pos = end
+    return cards
+
+
+def find_pptx_only_talk_cards(repo: str) -> list[dict[str, object]]:
+    """Return talk cards in _pages/talks.md linking to .pptx/.ppt without a .pdf link."""
+    talks_path = os.path.join(repo, TALKS_PAGE_REL)
+    if not os.path.isfile(talks_path):
+        return []
+    with open(talks_path, encoding="utf-8", errors="ignore") as f:
+        text = f.read()
+
+    violations: list[dict[str, object]] = []
+    for card in extract_talk_cards(text):
+        raw_links = HREF_PAT.findall(card) + MD_ANY_LINK_PAT.findall(card)
+        pptx_links: list[str] = []
+        has_pdf = False
+        for raw in raw_links:
+            u = urllib.parse.unquote(html.unescape(raw.strip()))
+            path_part = u.split("#", 1)[0].split("?", 1)[0].lower()
+            if path_part.endswith(".pdf"):
+                has_pdf = True
+            elif path_part.endswith(PPT_EXTS):
+                pptx_links.append(u)
+        if pptx_links and not has_pdf:
+            id_m = HEADING_ID_PAT.search(card)
+            card_id = id_m.group(1) if id_m else "(unknown)"
+            violations.append(
+                {"card_id": card_id, "pptx_links": sorted(set(pptx_links))}
+            )
+    return violations
+
+
 def main() -> int:
     default_repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     parser = argparse.ArgumentParser(
@@ -296,6 +391,8 @@ def main() -> int:
         f for f in (all_files - reachable) if is_allowlisted(f, allowlist)
     )
     duplicates = find_duplicates(repo, all_files)
+    pptx_without_pdf = find_pptx_without_pdf(all_files)
+    pptx_only_talk_cards = find_pptx_only_talk_cards(repo)
 
     unref_bytes = sum(os.path.getsize(os.path.join(repo, f)) for f in unreferenced)
     dup_extra_files = sum(len(fs) - 1 for fs in duplicates.values())
@@ -318,6 +415,10 @@ def main() -> int:
                     "duplicate_extra_files": dup_extra_files,
                     "duplicate_extra_bytes": dup_extra_bytes,
                     "duplicates": list(duplicates.values()),
+                    "pptx_without_pdf_count": len(pptx_without_pdf),
+                    "pptx_without_pdf": pptx_without_pdf,
+                    "pptx_only_talk_cards_count": len(pptx_only_talk_cards),
+                    "pptx_only_talk_cards": pptx_only_talk_cards,
                 },
                 ensure_ascii=False,
                 indent=2,
@@ -335,6 +436,8 @@ def main() -> int:
         print(
             f"  duplicate grps:  {len(duplicates)} ({dup_extra_files} redundant files, {dup_extra_bytes / 1048576:.2f} MB)"
         )
+        print(f"  pptx w/o pdf:    {len(pptx_without_pdf)}")
+        print(f"  pptx-only cards: {len(pptx_only_talk_cards)}")
 
         if unreferenced:
             print("\nUnreferenced static files (delete or add to allowlist):")
@@ -350,10 +453,37 @@ def main() -> int:
                 for f in fs:
                     print(f"           - {f}")
 
-        if not unreferenced and not duplicates:
-            print("\nAsset hygiene check passed: 0 unreferenced files, 0 duplicate groups.")
+        if pptx_without_pdf:
+            print(
+                "\nPresentation files in assets/pdf/talks/ without a matching .pdf preview:"
+            )
+            for f in pptx_without_pdf:
+                print(f"  PPTX   {f}")
 
-    return 1 if (unreferenced or duplicates) else 0
+        if pptx_only_talk_cards:
+            print(
+                "\nTalk cards in _pages/talks.md linking to .pptx/.ppt without a .pdf link:"
+            )
+            for item in pptx_only_talk_cards:
+                print(
+                    f"  CARD   #{item['card_id']}: {', '.join(item['pptx_links'])}"
+                )
+
+        if (
+            not unreferenced
+            and not duplicates
+            and not pptx_without_pdf
+            and not pptx_only_talk_cards
+        ):
+            print(
+                "\nAsset hygiene check passed: 0 unreferenced files, 0 duplicate groups, 0 PPTX-only talks."
+            )
+
+    return (
+        1
+        if (unreferenced or duplicates or pptx_without_pdf or pptx_only_talk_cards)
+        else 0
+    )
 
 
 if __name__ == "__main__":
