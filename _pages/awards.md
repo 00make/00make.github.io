@@ -5,6 +5,7 @@ permalink: /awards/
 description: 记录从大学极客创客时期到具身智能前沿探索的全量大赛荣誉、科技竞赛奖项、高新企业资质、知识产权与官方认证。
 nav: true
 nav_order: 4
+pagefind_filter: 荣誉
 ---
 
 ### 🏆 国际与国家级顶级大赛 (2025–2026)
@@ -18,7 +19,7 @@ nav_order: 4
           <span class="badge badge-primary">年度总决赛冠军</span>
           <small class="text-muted">2025</small>
         </div>
-        <h5 class="card-title font-weight-bold">2025 NVIDIA Hackathon 年度总决赛 冠军</h5>
+        <h5 id="award-nvidia-hackathon-champion" class="card-title font-weight-bold">2025 NVIDIA Hackathon 年度总决赛 冠军</h5>
         <p class="card-text text-muted">英伟达（NVIDIA）年度最高规格黑客松总决赛总冠军。聚焦前沿 AI 算法、GPU 算力极致优化与大模型部署落地。</p>
       </div>
     </div>
@@ -32,7 +33,7 @@ nav_order: 4
           <span class="badge badge-primary">第一名</span>
           <small class="text-muted">2025</small>
         </div>
-        <h5 class="card-title font-weight-bold">NVIDIA 11th Sky Hackathon 第一名</h5>
+        <h5 id="award-nvidia-11th-sky-hackathon" class="card-title font-weight-bold">NVIDIA 11th Sky Hackathon 第一名</h5>
         <p class="card-text text-muted">英伟达第十一届 Sky Hackathon 冠军，突破算力瓶颈解决复杂技术场景挑战。</p>
       </div>
     </div>
@@ -46,7 +47,7 @@ nav_order: 4
           <span class="badge badge-success">清华紫荆战队 · 1 纪录 3 冠 4 亚</span>
           <small class="text-muted">2025.05</small>
         </div>
-        <h5 class="card-title font-weight-bold">2025 国际人形机器人技能大赛 1 项世界纪录 · 3 项冠军 · 4 项亚军</h5>
+        <h5 id="award-humanoid-robot-skills" class="card-title font-weight-bold">2025 国际人形机器人技能大赛 1 项世界纪录 · 3 项冠军 · 4 项亚军</h5>
         <p class="card-text text-muted">代表清华大学紫荆战队出战上海张江科学会堂，夺得人形机器人应用场景挑战赛「张江纪录」第一名，实现高动态双足运控与视觉协同规划。 <a href="/assets/img/awards/2025国际人形机器人技能大赛-获奖证书集.pdf" target="_blank">[查看完整获奖证书集 PDF]</a></p>
       </div>
     </div>
@@ -60,7 +61,7 @@ nav_order: 4
           <span class="badge badge-info">官方授权展示案例</span>
           <small class="text-muted">2025</small>
         </div>
-        <h5 class="card-title font-weight-bold">英伟达展台优秀案例展示 & 官方授权</h5>
+        <h5 id="award-nvidia-booth-showcase" class="card-title font-weight-bold">英伟达展台优秀案例展示 & 官方授权</h5>
         <p class="card-text text-muted">基于 NVIDIA NIM 微服务架构的电路设计智能体 PCBTool AI 入选英伟达官方展台优秀案例，并正式签署官方第三方资产展示授权书。</p>
       </div>
     </div>
@@ -73,7 +74,7 @@ nav_order: 4
           <span class="badge badge-danger">硬件赛道三等奖</span>
           <small class="text-muted">2026.04</small>
         </div>
-        <h5 class="card-title font-weight-bold">小红书首届“黑客松巅峰赛” 硬件赛道三等奖</h5>
+        <h5 id="award-xiaohongshu-hackathon" class="card-title font-weight-bold">小红书首届“黑客松巅峰赛” 硬件赛道三等奖</h5>
         <p class="card-text text-muted">在上海张江 200 人同场竞技中，48 小时极限开发完成<strong>“吹了么” (TRI.ME)</strong> 模块化具身理容机械臂（七轴机械臂 + 视觉大模型），获人民网、China Daily、雷科技专题报道。</p>
       </div>
     </div>
@@ -86,7 +87,7 @@ nav_order: 4
           <span class="badge badge-info">WAIC 官方展出</span>
           <small class="text-muted">2026.07</small>
         </div>
-        <h5 class="card-title font-weight-bold">2026 世界人工智能大会 (WAIC) 青年创新展出</h5>
+        <h5 id="award-waic-2026" class="card-title font-weight-bold">2026 世界人工智能大会 (WAIC) 青年创新展出</h5>
         <p class="card-text text-muted">作为青年 AI 原生开发者与“一人公司 / 超级个体（OPC）”代表，项目受邀亮相 2026 WAIC 小红书展台公开展出，获解放日报·上观新闻深度报道。</p>
       </div>
     </div>
@@ -99,7 +100,7 @@ nav_order: 4
           <span class="badge badge-primary">赛事主理人 · 决赛评委</span>
           <small class="text-muted">2026.07</small>
         </div>
-        <h5 class="card-title font-weight-bold">中国首届“探月计划 · Physical AI 黑客松” 赛事主理人</h5>
+        <h5 id="award-physical-ai-hackathon-organizer" class="card-title font-weight-bold">中国首届“探月计划 · Physical AI 黑客松” 赛事主理人</h5>
         <p class="card-text text-muted">中国首届聚焦 Physical AI 的硬核极限赛事（北京中关村东升科技园），汇聚全球 200+ 青年极客，小米前总裁王翔任创始合伙人，清华大学工训中心学术指导，接受北京日报与海淀融媒专访。本人任探月具身智能社区 CTO、赛事主理人与决赛评委。</p>
       </div>
     </div>
@@ -112,7 +113,7 @@ nav_order: 4
           <span class="badge badge-dark">永久封存 1000 年</span>
           <small class="text-muted">2020.07</small>
         </div>
-        <h5 class="card-title font-weight-bold">GitHub Arctic Code Vault (北极代码宝藏计划) 入选</h5>
+        <h5 id="award-arctic-code-vault" class="card-title font-weight-bold">GitHub Arctic Code Vault (北极代码宝藏计划) 入选</h5>
         <p class="card-text text-muted">主持建设的开源项目（含 BUCTBASE 校园开源知识库等）代码被 GitHub 官方转录为特制胶卷，永久封存至挪威斯瓦尔巴群岛（Svalbard）地下千米冻土的北极世界档案馆（AWA）。</p>
       </div>
     </div>
@@ -125,7 +126,7 @@ nav_order: 4
       <img src="/assets/img/awards/nvidia_dli_rag.png" class="card-img-top img-fluid" alt="NVIDIA DLI 认证：大语言模型 — RAG 智能体入门">
       <div class="card-body">
         <span class="badge badge-secondary mb-2">NVIDIA DLI 认证</span>
-        <h6 class="card-title font-weight-bold">大语言模型 — RAG 智能体入门</h6>
+        <h6 id="award-nvidia-dli-rag" class="card-title font-weight-bold">大语言模型 — RAG 智能体入门</h6>
         <p class="card-text text-muted small">系统掌握 LangChain、向量数据库与基于检索增强生成（RAG）的智能体架构构建。</p>
       </div>
     </div>
@@ -136,7 +137,7 @@ nav_order: 4
       <img src="/assets/img/awards/nvidia_dli_prompt_engineering.png" class="card-img-top img-fluid" alt="NVIDIA DLI 认证：开发基于提示工程的 LLM 应用">
       <div class="card-body">
         <span class="badge badge-secondary mb-2">NVIDIA DLI 认证</span>
-        <h6 class="card-title font-weight-bold">开发基于提示工程的大语言模型应用</h6>
+        <h6 id="award-nvidia-dli-prompt" class="card-title font-weight-bold">开发基于提示工程的大语言模型应用</h6>
         <p class="card-text text-muted small">精通少样本提示、思维链推理（CoT）与大模型复杂任务指令编排。</p>
       </div>
     </div>
@@ -153,7 +154,7 @@ nav_order: 4
       <img src="/legacy/img/portfolio/2020ncwfywjc.jpg" class="card-img-top img-fluid" alt="农村危房，有我监测 挑战杯市级二等奖">
       <div class="card-body">
         <span class="badge badge-warning mb-1">“挑战杯”市级二等奖</span>
-        <h6 class="card-title font-weight-bold">农村危房，有我监测</h6>
+        <h6 id="award-challenge-cup-housing" class="card-title font-weight-bold">农村危房，有我监测</h6>
         <small class="text-muted d-block">2020 首都大学生“挑战杯”创业计划竞赛市级二等奖。</small>
       </div>
     </div>
@@ -164,7 +165,7 @@ nav_order: 4
       <img src="/legacy/img/portfolio/2020mkhjqr.jpg" class="card-img-top img-fluid" alt="模块化软体攀爬机器人 挑战杯三等奖">
       <div class="card-body">
         <span class="badge badge-secondary mb-1">“挑战杯”校级三等奖</span>
-        <h6 class="card-title font-weight-bold">模块化软体攀爬机器人</h6>
+        <h6 id="award-challenge-cup-soft-robot" class="card-title font-weight-bold">模块化软体攀爬机器人</h6>
         <small class="text-muted d-block">软体仿生攀爬机构与气动伺服驱动系统。</small>
       </div>
     </div>
@@ -175,7 +176,7 @@ nav_order: 4
       <img src="/legacy/img/portfolio/2020djxjfl.jpg" class="card-img-top img-fluid" alt="多级血浆分离微流控芯片 挑战杯三等奖">
       <div class="card-body">
         <span class="badge badge-secondary mb-1">“挑战杯”校级三等奖</span>
-        <h6 class="card-title font-weight-bold">多级血浆分离微流控芯片</h6>
+        <h6 id="award-challenge-cup-microfluidic" class="card-title font-weight-bold">多级血浆分离微流控芯片</h6>
         <small class="text-muted d-block">基于微流体动力学与微尺度芯片分离技术。</small>
       </div>
     </div>
@@ -186,7 +187,7 @@ nav_order: 4
       <img src="/legacy/img/portfolio/ckmls.jpg" class="card-img-top img-fluid" alt="中国移动创客马拉松 全国十强">
       <div class="card-body">
         <span class="badge badge-danger mb-1">全国十强</span>
-        <h6 class="card-title font-weight-bold">中国移动创客马拉松</h6>
+        <h6 id="award-chinamobile-maker" class="card-title font-weight-bold">中国移动创客马拉松</h6>
         <small class="text-muted d-block">从全国数百支顶尖高校与极客团队中突围晋级全国前十。</small>
       </div>
     </div>
@@ -197,7 +198,7 @@ nav_order: 4
       <img src="/legacy/img/portfolio/igems.jpg" class="card-img-top img-fluid" alt="国际生物基因工程竞赛 iGEM 银奖">
       <div class="card-body">
         <span class="badge badge-info mb-1">国际银奖 (Silver)</span>
-        <h6 class="card-title font-weight-bold">国际基因工程机器设计大赛 (iGEM)</h6>
+        <h6 id="award-igem-silver" class="card-title font-weight-bold">国际基因工程机器设计大赛 (iGEM)</h6>
         <small class="text-muted d-block">全球顶级合成生物学与生物计算竞赛，主导计算仿真与建模。</small>
       </div>
     </div>
@@ -208,7 +209,7 @@ nav_order: 4
       <img src="/legacy/img/portfolio/vslam1.jpg" class="card-img-top img-fluid" alt="VSLAM 大创一等奖">
       <div class="card-body">
         <span class="badge badge-success mb-1">大创一等奖</span>
-        <h6 class="card-title font-weight-bold">视觉 SLAM 定位导航系统</h6>
+        <h6 id="award-vslam" class="card-title font-weight-bold">视觉 SLAM 定位导航系统</h6>
         <small class="text-muted d-block">国家级大学生创新创业训练计划一等奖结题。</small>
       </div>
     </div>
@@ -219,7 +220,7 @@ nav_order: 4
       <img src="/legacy/img/portfolio/hms1.jpg" class="card-img-top img-fluid" alt="房屋管理系统大创一等奖">
       <div class="card-body">
         <span class="badge badge-success mb-1">大创一等奖</span>
-        <h6 class="card-title font-weight-bold">房屋安全网格化监测系统</h6>
+        <h6 id="award-hms" class="card-title font-weight-bold">房屋安全网格化监测系统</h6>
         <small class="text-muted d-block">获国家级大创优秀项目与一等奖评审。</small>
       </div>
     </div>
@@ -230,7 +231,7 @@ nav_order: 4
       <img src="/legacy/img/portfolio/2021jxjqr.jpg" class="card-img-top img-fluid" alt="机械创新设计大赛 一等奖">
       <div class="card-body">
         <span class="badge badge-primary mb-1">校级一等奖</span>
-        <h6 class="card-title font-weight-bold">全国大学生机械创新设计大赛</h6>
+        <h6 id="award-mechanical-innovation" class="card-title font-weight-bold">全国大学生机械创新设计大赛</h6>
         <small class="text-muted d-block">机器人机构设计与运动机构仿真制作。</small>
       </div>
     </div>
@@ -241,7 +242,7 @@ nav_order: 4
       <img src="/legacy/img/portfolio/2021jxjn.jpg" class="card-img-top img-fluid" alt="工程训练综合能力竞赛 市级一等奖">
       <div class="card-body">
         <span class="badge badge-primary mb-1">市级一等奖</span>
-        <h6 class="card-title font-weight-bold">北京市大学生工程训练综合能力竞赛</h6>
+        <h6 id="award-engineering-training" class="card-title font-weight-bold">北京市大学生工程训练综合能力竞赛</h6>
         <small class="text-muted d-block">第九届北京市大学生工程训练竞赛校级 & 市级一等奖。</small>
       </div>
     </div>
@@ -252,7 +253,7 @@ nav_order: 4
       <img src="/legacy/img/portfolio/sxjmbj1.jpg" class="card-img-top img-fluid" alt="数学建模北京联赛 一等奖">
       <div class="card-body">
         <span class="badge badge-success mb-1">北京市一等奖</span>
-        <h6 class="card-title font-weight-bold">数学建模北京联赛一等奖</h6>
+        <h6 id="award-math-modeling-beijing" class="card-title font-weight-bold">数学建模北京联赛一等奖</h6>
         <small class="text-muted d-block">复杂非线性系统数值求解与微分方程建模。</small>
       </div>
     </div>
@@ -263,7 +264,7 @@ nav_order: 4
       <img src="/legacy/img/portfolio/sxjmgs.jpg" class="card-img-top img-fluid" alt="全国大学生数学建模竞赛 北京二等奖">
       <div class="card-body">
         <span class="badge badge-info mb-1">北京赛区二等奖</span>
-        <h6 class="card-title font-weight-bold">全国大学生数学建模竞赛 (CUMCM)</h6>
+        <h6 id="award-cumcm" class="card-title font-weight-bold">全国大学生数学建模竞赛 (CUMCM)</h6>
         <small class="text-muted d-block">2020 年全国大学生数学建模竞赛北京赛区二等奖。</small>
       </div>
     </div>
@@ -274,7 +275,7 @@ nav_order: 4
       <img src="/legacy/img/portfolio/ACM-2.png" class="card-img-top img-fluid" alt="ACM 大学生程序设计竞赛 二等奖">
       <div class="card-body">
         <span class="badge badge-primary mb-1">二等奖</span>
-        <h6 class="card-title font-weight-bold">ACM 大学生程序设计竞赛</h6>
+        <h6 id="award-acm" class="card-title font-weight-bold">ACM 大学生程序设计竞赛</h6>
         <small class="text-muted d-block">算法设计、数据结构与高效率编程竞技。</small>
       </div>
     </div>
@@ -313,7 +314,7 @@ nav_order: 4
       <img src="/legacy/img/portfolio/00-high.jpg" class="card-img-top img-fluid" alt="中关村高新技术企业证书">
       <div class="card-body">
         <span class="badge badge-warning mb-2">高新企业认证</span>
-        <h5 class="card-title font-weight-bold">中关村高新技术企业认证证书</h5>
+        <h5 id="award-zgc-high-tech" class="card-title font-weight-bold">中关村高新技术企业认证证书</h5>
         <p class="card-text text-muted">带领大学创立的零零后（北京）科技有限公司，获评北京市中关村高新技术企业认定，成为当时极少数由在校本科生创办的高新企业。</p>
       </div>
     </div>
@@ -323,7 +324,7 @@ nav_order: 4
     <div class="card h-100 shadow-sm">
       <div class="card-body">
         <span class="badge badge-secondary mb-2">企业实体与人才认定</span>
-        <h5 class="card-title font-weight-bold">零零后（北京）科技有限公司</h5>
+        <h5 id="award-00make-company" class="card-title font-weight-bold">零零后（北京）科技有限公司</h5>
         <p class="card-text text-muted">创立于 2019 年 4 月，2020 年获中关村高新技术企业认定（编号 20202010386401），同年入选中关村雏鹰人才企业并获 10 万元扶持；本人于 2020 年获评中关村 U30 雏鹰人才。主营软硬件技术研发、物联网系统设计与互联网技术服务。</p>
       </div>
     </div>
@@ -411,7 +412,7 @@ nav_order: 4
 
 ---
 
-### 📜 国家版权局计算机软件著作权 (软著全家桶)
+### 📜 国家版权局计算机软件著作权 (软著全家桶) {#award-software-copyrights}
 
 <div class="row my-4">
   <div class="col-md-3 col-sm-6 mb-4">
@@ -505,7 +506,7 @@ nav_order: 4
 
 ---
 
-### 🎖️ 青年榜样、社会实践与行业专业认证
+### 🎖️ 青年榜样、社会实践与行业专业认证 {#award-youth-certifications}
 
 <div class="row my-4">
   <div class="col-md-4 mb-4">
@@ -621,7 +622,7 @@ nav_order: 4
           <span class="badge badge-primary">二等奖 · 具身智能与机器人赛道</span>
           <small class="text-muted">2026</small>
         </div>
-        <h5 class="card-title font-weight-bold">首届「申智杯」人工智能创新大赛</h5>
+        <h5 id="award-shenzhi-cup" class="card-title font-weight-bold">首届「申智杯」人工智能创新大赛</h5>
         <p class="card-text text-muted">代表清华大学紫荆战队出战具身智能与机器人赛道，获二等奖。颁奖现场手举环形奖杯合影。</p>
       </div>
     </div>
@@ -634,7 +635,7 @@ nav_order: 4
           <span class="badge badge-primary">一等奖</span>
           <small class="text-muted">2026</small>
         </div>
-        <h5 class="card-title font-weight-bold">开源鸿蒙 / RISC-V 芯片大赛</h5>
+        <h5 id="award-openharmony-riscv" class="card-title font-weight-bold">开源鸿蒙 / RISC-V 芯片大赛</h5>
         <p class="card-text text-muted">以 NewRadiotech 空间全场景交互终端（开源鸿蒙 + RISC-V）获一等奖，颁奖于 2026 中国（深圳）集成电路峰会。技术栈横跨国产操作系统、RISC-V 指令集与终端硬件整机设计。</p>
       </div>
     </div>
@@ -648,7 +649,7 @@ nav_order: 4
           <span class="badge badge-info">二等奖 · 全程 AI 编程</span>
           <small class="text-muted">2025</small>
         </div>
-        <h5 class="card-title font-weight-bold">腾讯云 CodeBuddy 全栈 AI 智能体编码大赛</h5>
+        <h5 id="award-tencent-codebuddy" class="card-title font-weight-bold">腾讯云 CodeBuddy 全栈 AI 智能体编码大赛</h5>
         <p class="card-text text-muted">全程使用 AI 编程完成全栈智能体应用开发，验证「自然语言编排 + 智能体协作」在真实工程交付中的效率上限。</p>
       </div>
     </div>
@@ -662,7 +663,7 @@ nav_order: 4
           <span class="badge badge-info">二等奖</span>
           <small class="text-muted">2025</small>
         </div>
-        <h5 class="card-title font-weight-bold">字节跳动 / 火山引擎 企业 AI 挑战赛</h5>
+        <h5 id="award-bytedance-enterprise-ai" class="card-title font-weight-bold">字节跳动 / 火山引擎 企业 AI 挑战赛</h5>
         <p class="card-text text-muted">以扣子 (Coze) 工作流构建企业级智能体方案参赛获二等奖，赛题聚焦多智能体任务拆解与业务流自动化落地。</p>
       </div>
     </div>
@@ -676,7 +677,7 @@ nav_order: 4
           <span class="badge badge-warning">二等奖</span>
           <small class="text-muted">2026</small>
         </div>
-        <h5 class="card-title font-weight-bold">影石 Insta360 BOLD MAKER 智能影像挑战赛</h5>
+        <h5 id="award-insta360-bold-maker" class="card-title font-weight-bold">影石 Insta360 BOLD MAKER 智能影像挑战赛</h5>
         <p class="card-text text-muted">以智能影像与机器人结合的硬件方案参赛获二等奖，赛后与影石创始人形成产品合作意向。</p>
       </div>
     </div>
@@ -689,7 +690,7 @@ nav_order: 4
           <span class="badge badge-success">三等奖 · 队长</span>
           <small class="text-muted">2026</small>
         </div>
-        <h5 class="card-title font-weight-bold">自变量「全球首届具身智能开发者大会」具亮计划巅峰赛</h5>
+        <h5 id="award-juliang-embodied-ai" class="card-title font-weight-bold">自变量「全球首届具身智能开发者大会」具亮计划巅峰赛</h5>
         <p class="card-text text-muted">以 MVP 队队长身份出战，基于 wall-x / Pi0.5 VLA 大模型完成真机任务闭环，获三等奖。同场完成《打通具身智能落地的最后一公里》答辩汇报。</p>
       </div>
     </div>
@@ -716,7 +717,7 @@ nav_order: 4
           <span class="badge badge-danger">产业实践</span>
           <small class="text-muted">2026</small>
         </div>
-        <h5 class="card-title font-weight-bold">京东 Aidol 制造营 · 机器人现场执行</h5>
+        <h5 id="award-jd-aidol" class="card-title font-weight-bold">京东 Aidol 制造营 · 机器人现场执行</h5>
         <p class="card-text text-muted">参与京东 Aidol 制造营的机器人编排与现场执行环节，负责多机型舞台调度与导播联动，把实验室演示转化为可结算的商业演出资产。</p>
       </div>
     </div>
@@ -736,7 +737,7 @@ nav_order: 4
           <span class="badge badge-primary">赛事主理人 · 决赛评委</span>
           <small class="text-muted">2026.07</small>
         </div>
-        <h5 class="card-title font-weight-bold">探月计划 · 中国首届 Physical AI 黑客松</h5>
+        <h5 id="award-moonshot-physical-ai" class="card-title font-weight-bold">探月计划 · 中国首届 Physical AI 黑客松</h5>
         <p class="card-text text-muted">以探月具身智能社区 CTO 身份任赛事主理人与决赛评委：48 小时内组织 50 支战队、200 位开发者，硬件与现金奖池破百万元。同场任 SheNicest 千人黑客松、Rebuild-Z × GEIA 具身智能黑客松赞助商与决赛评委。</p>
       </div>
     </div>
@@ -750,7 +751,7 @@ nav_order: 4
           <span class="badge badge-info">赞助商 · 决赛评委</span>
           <small class="text-muted">2026</small>
         </div>
-        <h5 class="card-title font-weight-bold">Rebuild-Z × GEIA 具身智能黑客松</h5>
+        <h5 id="award-rebuild-z-geia" class="card-title font-weight-bold">Rebuild-Z × GEIA 具身智能黑客松</h5>
         <p class="card-text text-muted">同时占据赛事主理方、出资方与评审方席位：为大赛提供硬件物料与现金奖，并参与决赛评分与项目孵化对接。</p>
       </div>
     </div>
@@ -764,7 +765,7 @@ nav_order: 4
           <span class="badge badge-warning">官方讲师 · 评委</span>
           <small class="text-muted">2026</small>
         </div>
-        <h5 class="card-title font-weight-bold">AdventureX 2026 · 松灵机器人讲师 / 地瓜机器人评委</h5>
+        <h5 id="award-adventurex-2026" class="card-title font-weight-bold">AdventureX 2026 · 松灵机器人讲师 / 地瓜机器人评委</h5>
         <p class="card-text text-muted">在国内规模最大的青年黑客松之一担任厂商讲师与评审，负责七轴机械臂开发课程与边缘算力赛道项目评审。</p>
       </div>
     </div>

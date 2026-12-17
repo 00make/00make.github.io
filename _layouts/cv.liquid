@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{% assign cv_feature_enabled = site.al_folio.features.cv.enabled | default: true %}
+
+{% if site.plugins contains 'al_folio_cv' and cv_feature_enabled %}
+  <div data-pagefind-body data-pagefind-filter="类型:{{ page.pagefind_filter | default: '简历' }}">
+    {% al_folio_cv_render %}
+  </div>
+{% else %}
+  <div class="post" data-pagefind-body data-pagefind-filter="类型:{{ page.pagefind_filter | default: '简历' }}">
+    <header class="post-header">
+      <h1 class="post-title">{{ page.title }}</h1>
+      <p class="post-description">CV rendering is unavailable.</p>
+    </header>
+    <article>
+      <p>Enable the <code>al_folio_cv</code> plugin and set <code>al_folio.features.cv.enabled: true</code> to render this page.</p>
+    </article>
+  </div>
+{% endif %}
