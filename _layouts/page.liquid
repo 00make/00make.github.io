@@ -1,0 +1,37 @@
+---
+layout: default
+---
+{% if page._styles %}
+  <!-- Page/Post style -->
+  <style type="text/css">
+    {{ page._styles }}
+  </style>
+{% endif %}
+
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="post-description">{{ page.description }}</p>
+  </header>
+
+  {% if page.jump_links %}
+    {% include section_jump_bar.liquid aria_label=page.jump_bar_label %}
+  {% elsif page.jump_bar_categories and site.enable_project_categories and page.display_categories %}
+    {% include section_jump_bar.liquid categories=page.display_categories aria_label=page.jump_bar_label %}
+  {% endif %}
+
+  <article>
+    {{ content }}
+  </article>
+
+  {% if page.related_publications %}
+    <h2>References</h2>
+    <div class="publications">
+      {% bibliography --cited_in_order %}
+    </div>
+  {% endif %}
+
+  {% if site.plugins contains 'al_comments' %}
+    {% include plugins/al_comments.liquid %}
+  {% endif %}
+</div>

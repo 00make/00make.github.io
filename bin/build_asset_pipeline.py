@@ -3,38 +3,98 @@
 apply the privacy blocklist, bucket into hero/proof, emit the transform plan."""
 import json, os, re, sys, glob, collections
 
-LIB = os.environ.get("RESUME_LIB", "/Users/max/Downloads/个人履历资产库")
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LIB = os.environ.get("RESUME_LIB", os.path.expanduser("~/Downloads/个人履历资产库"))
 MEDIA = os.path.join(LIB, "evidence/sns_self_export/media")
 FRAMES = os.path.join(LIB, "evidence/frames")
-OUT = os.environ.get("STAGE2_OUT", "/Users/max/.stage2")
+OUT = os.environ.get("STAGE2_OUT", os.path.expanduser("~/.stage2"))
 
-# Whole-post ban: these Moments posts must never be published in any form.
-BANNED_POSTS = {
-    "13115959418939445327",  # 实习证明, exposes 学号
-    "13199729329019031637",  # 微信转账记录
-    "13765953714521837768",  # 私聊截图 (third-party name)
-    "13222288603235618872",  # 群聊截图 (third-party names)
-    "13375982735844380758",  # 私聊截图
-    "14883698989262770803",  # 群聊截图
-    "14676224291064648272",  # 股票/加密持仓录屏 + 已装应用列表
-    "14640901784026485323",  # 礼堂满座未成年人学生
-    "13053660164394389584",  # 营业执照
-    "13582607130138120434",  # 营业执照
-    "13870459481523097800",  # 发明专利证书, 发明人非本人
-    "14942396303284441709",  # 短信签到提醒 (time + address)
-    "13181905918145663063",  # 工行营业厅内
-    "14966168407575302770",  # 新华社权威快报 (political)
-}
-# Per-file ban: the post stays usable, these indexes do not ship.
-BANNED_FILES = {
-    "14660503463249908311_0",  # 离职证明
-    "14660503463249908311_5",  # 记账截图 单月收入
-    "14660503463249908311_8",  # 社保增员表
-    "14660503463249908311_7",  # 与他人合影的自拍, 未复核 -> 保守排除
-}
-# Redaction for alt text: never name these on the site.
-ALT_DENY = ["王明玥", "王玥玥", "熊矿箭", "幺巧宇", "金成宇", "石予童", "颜昊清",
-            "2017110005", "112,238", "112238", "91110108MA01JBX3"]
+PUBLIC_RULES = os.path.join(REPO, "bin", "check_claims.public.rules")
+PRIVATE_RULES = os.path.join(REPO, "bin", "check_claims.private.rules")
+PRIVATE_DENY = os.path.join(REPO, "bin", "journal_denylist.private.txt")
+
+
+def load_privacy_blocklists(path=PUBLIC_RULES):
+    if not os.path.isfile(path):
+        print(f"FATAL: missing public rules file {path}", file=sys.stderr)
+        sys.exit(2)
+    banned_posts, banned_files = set(), set()
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#"):
+                continue
+            parts = stripped.split("@@@")
+            if len(parts) < 3:
+                print(f"FATAL: malformed rule in {path}: {stripped}", file=sys.stderr)
+                sys.exit(2)
+            kind, value = parts[0], parts[1]
+            if kind == "PRIVACY_POST":
+                banned_posts.add(value)
+            elif kind == "PRIVACY_FILE":
+                banned_files.add(value)
+    if not banned_posts or not banned_files:
+        print(f"FATAL: empty privacy blocklists in {path}", file=sys.stderr)
+        sys.exit(2)
+    return banned_posts, banned_files
+
+
+def load_private(rules_path=PRIVATE_RULES, deny_path=PRIVATE_DENY):
+    for label, path in (("private rules", rules_path), ("private denylist", deny_path)):
+        if not os.path.isfile(path):
+            print(f"FATAL: missing {label} file {path} — refusing to run.", file=sys.stderr)
+            sys.exit(2)
+
+    private_posts, private_files = set(), set()
+    alt_deny = []
+    with open(rules_path, encoding="utf-8") as fh:
+        for line in fh:
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#"):
+                continue
+            parts = stripped.split("@@@")
+            if len(parts) < 3:
+                print(f"FATAL: malformed rule in {rules_path}: {stripped}", file=sys.stderr)
+                sys.exit(2)
+            kind, value = parts[0].strip(), parts[1].strip()
+            if kind in ("FORBIDDEN_NAME", "PRIVACY_STRING") and value:
+                py_pattern = value.replace("[[:space:]]", r"\s")
+                try:
+                    alt_deny.append(re.compile(py_pattern))
+                except re.error as exc:
+                    print(f"FATAL: invalid regex in {rules_path}: {value!r} ({exc})", file=sys.stderr)
+                    sys.exit(2)
+            elif kind == "PRIVACY_POST" and value:
+                private_posts.add(value)
+            elif kind == "PRIVACY_FILE" and value:
+                private_files.add(value)
+
+    with open(deny_path, encoding="utf-8") as fh:
+        for line in fh:
+            entry = line.split("#", 1)[0].strip()
+            if not entry:
+                continue
+            if "_" in entry:
+                private_files.add(entry)
+            else:
+                private_posts.add(entry)
+
+    if not alt_deny:
+        print(
+            f"FATAL: private rules file {rules_path} has no FORBIDDEN_NAME/PRIVACY_STRING entries — refusing to run.",
+            file=sys.stderr,
+        )
+        sys.exit(2)
+    if not private_posts and not private_files:
+        print(f"FATAL: private denylist file {deny_path} is empty — refusing to run.", file=sys.stderr)
+        sys.exit(2)
+    return private_posts, private_files, alt_deny
+
+
+# Whole-post and per-file bans loaded from bin/check_claims.public.rules.
+BANNED_POSTS, BANNED_FILES = load_privacy_blocklists()
+# Populated at runtime from gitignored bin/check_claims.private.rules via load_private().
+ALT_DENY = []
 
 CAT_SLUG = {
     "机器人硬件": "robot", "媒体IP": "media", "竞赛荣誉": "award",
@@ -45,17 +105,26 @@ CAT_SLUG = {
 Q90 = {"证书", "海报", "PPT", "截图", "奖杯"}
 
 
-def redact(s):
+def redact(s, alt_deny=None):
     s = re.sub(r"\s+", " ", s or "").strip()
-    for d in ALT_DENY:
-        s = s.replace(d, "［已隐去］")
+    patterns = ALT_DENY if alt_deny is None else alt_deny
+    for d in patterns:
+        if isinstance(d, re.Pattern):
+            s = d.sub("［已隐去］", s)
+        else:
+            s = re.sub(d.replace("[[:space:]]", r"\s"), "［已隐去］", s)
     s = re.sub(r"[|｜]", " · ", s)
     s = s.replace('"', "'").replace("\t", " ")
     return s[:150]
 
 
 def main():
-    assets = json.load(open(os.path.join(LIB, "resume_assets.json")))["assets"]
+    private_posts, private_files, alt_deny = load_private()
+    banned_posts = BANNED_POSTS | private_posts
+    banned_files = BANNED_FILES | private_files
+
+    with open(os.path.join(LIB, "resume_assets.json"), encoding="utf-8") as fh:
+        assets = json.load(fh)["assets"]
     disk = collections.defaultdict(list)
     for p in glob.glob(os.path.join(MEDIA, "*.jpg")):
         b = os.path.basename(p)
@@ -75,12 +144,12 @@ def main():
             if p in seen:
                 continue
             seen.add(p)
-            if p in BANNED_POSTS:
+            if p in banned_posts:
                 dropped["banned_post"] += len(disk.get(p, []))
                 continue
             for idx, path in disk.get(p, []):
                 key = "%s_%d" % (p, idx)
-                if key in BANNED_FILES:
+                if key in banned_files:
                     dropped["banned_file"] += 1
                     continue
                 files.append((p, idx, path))
@@ -100,9 +169,9 @@ def main():
             # Positional fact->image matching is only credible inside a single-post
             # asset; merged multi-post assets misalign and get a generic caption.
             trust = n_posts == 1 and vf
-            alt = redact(vf[n]) if trust and n < len(vf) else ""
+            alt = redact(vf[n], alt_deny) if trust and n < len(vf) else ""
             rows.append({
-                "asset": i, "year": year, "cat": cat, "title": redact(x["title"]),
+                "asset": i, "year": year, "cat": cat, "title": redact(x["title"], alt_deny),
                 "post": pid, "idx": idx, "src": os.path.relpath(path, LIB),
                 "atype": atype, "q": 90 if atype in Q90 else 82,
                 "score": round(score, 2), "alt": alt, "n_img": len(files),
@@ -152,4 +221,5 @@ def main():
     print("source bytes : %.1f MB" % (tb / 1048576))
 
 
-main()
+if __name__ == "__main__":
+    main()

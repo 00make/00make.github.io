@@ -1,0 +1,241 @@
+// Vanilla clipboard copy controls (with selectable fallback) and native <dialog>
+// controller for the Press Kit and Talks CTA pages. Zero third-party dependencies.
+(function () {
+  "use strict";
+
+  var RESET_MS = 2000;
+  var resetTimers = new WeakMap();
+
+  function announce(message) {
+    var live = document.getElementById("pk-copy-live-region");
+    if (!live) {
+      live = document.createElement("div");
+      live.id = "pk-copy-live-region";
+      live.className = "pk-sr-only";
+      live.setAttribute("role", "status");
+      live.setAttribute("aria-live", "polite");
+      document.body.appendChild(live);
+    }
+    live.textContent = "";
+    setTimeout(function () {
+      live.textContent = message;
+    }, 20);
+  }
+
+  function extractTargetText(target) {
+    if (!target) {
+      return "";
+    }
+    if (target.tagName === "TABLE") {
+      var rows = target.querySelectorAll("tr");
+      var lines = [];
+      for (var i = 0; i < rows.length; i += 1) {
+        var th = rows[i].querySelector("th");
+        var td = rows[i].querySelector("td");
+        if (th && td) {
+          lines.push(th.textContent.trim() + "：" + td.textContent.trim());
+        } else {
+          var rowText = rows[i].textContent.trim();
+          if (rowText) {
+            lines.push(rowText);
+          }
+        }
+      }
+      return lines.join("\n");
+    }
+    return (target.innerText || target.textContent || "").trim();
+  }
+
+  function resolveCopyText(button) {
+    var literal = button.getAttribute("data-copy-text");
+    if (literal !== null) {
+      return literal;
+    }
+    var targetId = button.getAttribute("data-copy-target");
+    if (targetId) {
+      return extractTargetText(document.getElementById(targetId));
+    }
+    return "";
+  }
+
+  function legacyExecCopy(text) {
+    var field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;";
+    document.body.appendChild(field);
+    field.focus();
+    field.select();
+    var ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (err) {
+      ok = false;
+    }
+    document.body.removeChild(field);
+    return ok;
+  }
+
+  function showSelectableFallback(button, text) {
+    var container = button.closest(".pk-wechat-dialog-body, .pk-contact-item, .pk-block-header") || button.parentElement;
+    if (!container) {
+      return;
+    }
+    var existing = container.parentElement && container.parentElement.querySelector(".pk-copy-fallback[data-for-btn]");
+    if (existing) {
+      existing.remove();
+    }
+
+    var box = document.createElement("div");
+    box.className = "pk-copy-fallback";
+    box.setAttribute("data-for-btn", "true");
+
+    var label = document.createElement("span");
+    label.className = "pk-copy-fallback-label";
+    label.textContent = "浏览器限制自动复制，请按 Ctrl/Cmd+C 手动复制以下内容：";
+
+    var isMultiline = text.indexOf("\n") !== -1 || text.length > 80;
+    var field = document.createElement(isMultiline ? "textarea" : "input");
+    field.className = "pk-copy-fallback-field";
+    field.readOnly = true;
+    if (isMultiline) {
+      field.rows = Math.min(6, Math.max(2, text.split("\n").length));
+    } else {
+      field.type = "text";
+    }
+    field.value = text;
+
+    box.appendChild(label);
+    box.appendChild(field);
+
+    if (container.classList.contains("pk-block-header")) {
+      container.insertAdjacentElement("afterend", box);
+    } else {
+      container.appendChild(box);
+    }
+
+    field.focus();
+    field.select();
+    announce("已展开手动复制框，请按快捷键复制");
+  }
+
+  function showCopiedState(button) {
+    if (!button.dataset.originalHtml) {
+      button.dataset.originalHtml = button.innerHTML;
+    }
+    var copiedLabel = button.getAttribute("data-copied-label") || "已复制";
+    button.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> ' + copiedLabel;
+    button.classList.add("is-copied");
+    announce(copiedLabel);
+
+    var prevTimer = resetTimers.get(button);
+    if (prevTimer) {
+      clearTimeout(prevTimer);
+    }
+    var timer = setTimeout(function () {
+      if (button.dataset.originalHtml) {
+        button.innerHTML = button.dataset.originalHtml;
+      }
+      button.classList.remove("is-copied");
+      resetTimers.delete(button);
+    }, RESET_MS);
+    resetTimers.set(button, timer);
+  }
+
+  function handleCopyClick(button) {
+    var text = resolveCopyText(button);
+    if (!text) {
+      return;
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(
+        function () {
+          showCopiedState(button);
+        },
+        function () {
+          if (legacyExecCopy(text)) {
+            showCopiedState(button);
+          } else {
+            showSelectableFallback(button, text);
+          }
+        }
+      );
+      return;
+    }
+
+    if (legacyExecCopy(text)) {
+      showCopiedState(button);
+    } else {
+      showSelectableFallback(button, text);
+    }
+  }
+
+  function initWechatDialog() {
+    var dialog = document.getElementById("wechat-contact-dialog");
+    if (!dialog) {
+      return;
+    }
+    var lastTrigger = null;
+
+    document.addEventListener("click", function (event) {
+      var openBtn = event.target.closest ? event.target.closest("[data-open-wechat-dialog]") : null;
+      if (openBtn) {
+        event.preventDefault();
+        lastTrigger = openBtn;
+        if (typeof dialog.showModal === "function") {
+          if (!dialog.open) {
+            dialog.showModal();
+          }
+        } else {
+          dialog.setAttribute("open", "");
+        }
+        return;
+      }
+
+      var closeBtn = event.target.closest ? event.target.closest("[data-close-wechat-dialog]") : null;
+      if (closeBtn) {
+        event.preventDefault();
+        if (typeof dialog.close === "function" && dialog.open) {
+          dialog.close();
+        } else {
+          dialog.removeAttribute("open");
+        }
+        return;
+      }
+
+      if (event.target === dialog && dialog.open) {
+        if (typeof dialog.close === "function") {
+          dialog.close();
+        } else {
+          dialog.removeAttribute("open");
+        }
+      }
+    });
+
+    dialog.addEventListener("close", function () {
+      if (lastTrigger && typeof lastTrigger.focus === "function") {
+        lastTrigger.focus();
+      }
+    });
+  }
+
+  function ready() {
+    document.addEventListener("click", function (event) {
+      var copyBtn = event.target.closest ? event.target.closest("[data-copy-target], [data-copy-text]") : null;
+      if (!copyBtn) {
+        return;
+      }
+      event.preventDefault();
+      handleCopyClick(copyBtn);
+    });
+
+    initWechatDialog();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ready);
+  } else {
+    ready();
+  }
+})();
