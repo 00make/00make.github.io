@@ -10,8 +10,8 @@ Rules:
 """
 import csv, os, shutil, collections
 
-STAGE = os.environ.get("STAGE2_HOME", "/Users/max/.stage2")
-REPO = "/Users/max/Documents/GitHub/00make.github.io"
+STAGE = os.environ.get("STAGE2_HOME", os.path.expanduser("~/.stage2"))
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERO_DIR = os.path.join(REPO, "assets/img/journal")
 PROOF_DIR = os.path.join(REPO, "assets/proof")
 
@@ -97,4 +97,6 @@ def main():
           "| generic:", sum(1 for k in kept if k["alt_source"] == "generic"))
     print("by year:", sorted(collections.Counter(k["new_path"].split("-")[1] for k in kept).items()))
 
-main()
+
+if __name__ == "__main__":
+    main()
