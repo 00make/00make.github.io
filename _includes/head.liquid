@@ -60,12 +60,25 @@
 {% endif %}
 {% if site.third_party_libraries.google_fonts.url.fonts and site.third_party_libraries.google_fonts.url.fonts != '' %}
   <link
+    id="google-fonts-stylesheet"
     rel="stylesheet"
     type="text/css"
     href="{{ site.third_party_libraries.google_fonts.url.fonts }}"
     media="print"
-    onload="this.media='all'"
   >
+  <script>
+    (function () {
+      var link = document.getElementById('google-fonts-stylesheet');
+      if (!link) return;
+      if (link.sheet) {
+        link.media = 'all';
+      } else {
+        link.addEventListener('load', function () {
+          link.media = 'all';
+        });
+      }
+    })();
+  </script>
   <noscript>
     <link
       rel="stylesheet"

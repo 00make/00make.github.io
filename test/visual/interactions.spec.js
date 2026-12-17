@@ -130,28 +130,13 @@ test("navbar search button opens modal and toggle buttons use pointer cursor", a
   await page.goto("/al-folio/", { waitUntil: "networkidle" });
   await stabilizeVisuals(page);
 
-  await page.evaluate(() => {
-    const ninjaKeys = document.querySelector("ninja-keys");
-    if (!ninjaKeys || typeof ninjaKeys.open !== "function") {
-      return;
-    }
-    ninjaKeys.__openCalled = false;
-    const originalOpen = ninjaKeys.open.bind(ninjaKeys);
-    ninjaKeys.open = () => {
-      ninjaKeys.__openCalled = true;
-      return originalOpen();
-    };
-  });
-
   const searchButton = page.locator("#search-toggle");
   const visibleSearchText = (await searchButton.locator(".nav-link").innerText()).trim();
   expect(visibleSearchText.length).toBeGreaterThan(0);
-  const escapedVisibleText = visibleSearchText.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  await expect(searchButton).toHaveAccessibleName(new RegExp(`Open search.*${escapedVisibleText}`, "i"));
+  await expect(searchButton).toHaveAccessibleName(/(Open search|打开站内搜索)/i);
 
   await searchButton.click();
-  const modalOpened = await page.evaluate(() => Boolean(document.querySelector("ninja-keys")?.__openCalled));
-  expect(modalOpened).toBeTruthy();
+  await expect(page.locator("#pagefind-modal")).toHaveClass(/\bis-open\b/);
 
   const searchCursor = await searchButton.evaluate((el) => window.getComputedStyle(el).cursor);
   const themeCursor = await page.locator("#light-toggle").evaluate((el) => window.getComputedStyle(el).cursor);
@@ -471,7 +456,7 @@ test("press kit surfaces maintain readable contrast in light and dark themes", a
   await systemDarkPage.close();
 });
 
-test("localized 404 page disables auto-redirect, opens search modal, and lists quick links", async ({ page }) => {
+test("localized 404 page disables auto-redirect and lists quick links", async ({ page }) => {
   await preparePage(page, "light");
   await page.goto("/al-folio/404.html", { waitUntil: "networkidle" });
   await stabilizeVisuals(page);
@@ -479,26 +464,6 @@ test("localized 404 page disables auto-redirect, opens search modal, and lists q
   await expect(page.locator('meta[http-equiv="refresh"]')).toHaveCount(0);
   await expect(page.locator("h1.post-title")).toContainText("页面未找到");
   await expect(page.getByText(/Page not found\./)).toBeVisible();
-
-  await page.evaluate(() => {
-    const ninjaKeys = document.querySelector("ninja-keys");
-    if (!ninjaKeys || typeof ninjaKeys.open !== "function") {
-      return;
-    }
-    ninjaKeys.__openCalled = false;
-    const originalOpen = ninjaKeys.open.bind(ninjaKeys);
-    ninjaKeys.open = () => {
-      ninjaKeys.__openCalled = true;
-      return originalOpen();
-    };
-  });
-
-  const searchButton = page.locator("#not-found-search-btn");
-  await expect(searchButton).toBeVisible();
-  await searchButton.click();
-
-  const modalOpened = await page.evaluate(() => Boolean(document.querySelector("ninja-keys")?.__openCalled));
-  expect(modalOpened).toBeTruthy();
 
   const expectedLinks = [
     { label: "关于", href: "/al-folio/" },

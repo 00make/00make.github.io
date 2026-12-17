@@ -159,15 +159,9 @@ async function verifyLiveBrowserEnforcement() {
     const initialViolations = await page.evaluate(() => window.__cspViolations);
     assert.deepEqual(initialViolations, [], `Unexpected CSP violations on load: ${JSON.stringify(initialViolations)}`);
 
-    // 2. Inline hashed scripts executed properly: theme initialized & ninja-keys populated.
+    // 2. Inline hashed scripts executed properly: theme initialized.
     const themeAttr = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
     assert.ok(themeAttr === "light" || themeAttr === "dark", `Expected data-theme to be initialized, got: ${themeAttr}`);
-
-    const ninjaCount = await page.evaluate(() => {
-      const el = document.querySelector("ninja-keys");
-      return el && Array.isArray(el.data) ? el.data.length : 0;
-    });
-    assert.ok(ninjaCount > 0, `Expected ninja-keys data to be populated, got ${ninjaCount}`);
 
     // 3. Responsive image fallback works without inline onerror.
     const imgFallbackOk = await page.evaluate(() => {

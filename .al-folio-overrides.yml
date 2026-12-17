@@ -27,14 +27,14 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _includes/head.liquid
     upstream_sha256: 4e49d3921c880e78cab0158eeca453794c97f5ba26d0f494695fa793e56303a6
-    local_sha256: 9112aaac8333bd0a4730eac9ab202cad2881e5c62c13f9920faf9783e22cbaf7
+    local_sha256: 98b9446c5932751cf9b3e450e579ad28f804c0f2914055f6e1d9b19f0ca9e396
     acknowledged_at: "2026-12-17"
   _includes/header.liquid:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: _includes/header.liquid
     upstream_sha256: c8663513baded68d9fa5fbe4d6363a976535bbe201efe5138243d0ff03101058
-    local_sha256: 2d055729e62085b5407f730a99bd000040100b53fad8064325e3c68afab7a7e0
+    local_sha256: 2cf9fc34da8e27dc25be11a96cba86096e58ea5033b195e01459e68d5d110fd1
     acknowledged_at: "2026-12-17"
   _includes/latest_posts.liquid:
     owner: al_folio_core
@@ -64,13 +64,6 @@ overrides:
     upstream_sha256: bc15269f2273104ede299579c41b9406180d3adcfc3d18355d7e66afc8735e3e
     local_sha256: 9d32155e7c1b34fc8a1a8897c1fa94dc4a0e04134ae2f09c71355252e2b11f95
     acknowledged_at: "2026-12-17"
-  _includes/plugins/al_search_assets.liquid:
-    owner: al_folio_core
-    gem_version: 1.0.15
-    upstream_path: _includes/plugins/al_search_assets.liquid
-    upstream_sha256: f502a9eefa1bbcff7cea239755b4144004b501cfd6c57a29b1c91866eb7805fe
-    local_sha256: b876ac707b5b06a8d7b1e3b1cb4f04df8c1a0f181fb6d516836c17afcbc75234
-    acknowledged_at: "2026-12-17"
   _includes/projects.liquid:
     owner: al_folio_core
     gem_version: 1.0.15
@@ -97,7 +90,7 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _includes/scripts.liquid
     upstream_sha256: dbb92b179ff48952669a752a88053ed3981b3613393dd45d26291324253e661f
-    local_sha256: 518428c5bea8c1f200739daf58e7cb25e1efd8653de95f7ee0cf002ba229bbb1
+    local_sha256: 81efdad64f579ef788526f5d7d63eee39fab2da86406160194781ff8ee2f1dca
     acknowledged_at: "2026-12-17"
   _layouts/about.liquid:
     owner: al_folio_core
@@ -124,7 +117,7 @@ overrides:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: _layouts/default.liquid
-    upstream_sha256: 0871ab2e3315fc4c9dd5b9706cbd2129fcefa27003f60dfcc882f2aee23b247c
+    upstream_sha256: "0871ab2e3315fc4c9dd5b9706cbd2129fcefa27003f60dfcc882f2aee23b247c"
     local_sha256: 862f4fefc281201b49da01555499382f6bf0f816da696da8191edd45a00f8308
     acknowledged_at: "2026-12-17"
   _layouts/page.liquid:
