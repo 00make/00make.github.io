@@ -72,12 +72,19 @@ for root, _dirs, files in os.walk(site):
             refs.setdefault(html.unescape(m), set()).add(os.path.relpath(path, site))
 
 
+has_pagefind = os.path.isdir(os.path.join(site, "pagefind"))
+
+
 def resolves(url):
     """True if the URL maps to a file, a directory with index.html, or <path>.html."""
     path = url.split("#")[0].split("?")[0]
     if not path:  # bare "/" or "/#anchor" -> site root
         path = "/"
     decoded = urllib.parse.unquote(path)
+    # /pagefind/* assets are generated after `jekyll build` by `npx pagefind --site _site`
+    # (run in deploy.yml, not in asset-hygiene.yml or plain `bundle exec jekyll build`).
+    if not has_pagefind and (decoded == "/pagefind" or decoded.startswith("/pagefind/")):
+        return True
     target = os.path.join(site, decoded.lstrip("/"))
     if os.path.isfile(target):
         return True

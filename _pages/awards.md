@@ -171,7 +171,7 @@ _styles: |
 <div class="row my-4">
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/2020ncwfywjc.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="农村危房，有我监测 挑战杯市级二等奖" %}
+      {% include card_image.liquid path="legacy/img/portfolio/2020ncwfywjc.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="农村危房，有我监测 挑战杯市级二等奖" %}
       <div class="card-body">
         <span class="af-badge af-badge--warning mb-1">“挑战杯”市级二等奖</span>
         <h3 id="award-challenge-cup-housing" class="h6 card-title font-weight-bold">农村危房，有我监测</h3>
@@ -182,7 +182,7 @@ _styles: |
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/2020mkhjqr.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="模块化软体攀爬机器人 挑战杯三等奖" %}
+      {% include card_image.liquid path="legacy/img/portfolio/2020mkhjqr.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="模块化软体攀爬机器人 挑战杯三等奖" %}
       <div class="card-body">
         <span class="af-badge af-badge--neutral mb-1">“挑战杯”校级三等奖</span>
         <h3 id="award-challenge-cup-soft-robot" class="h6 card-title font-weight-bold">模块化软体攀爬机器人</h3>
@@ -193,7 +193,7 @@ _styles: |
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/2020djxjfl.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="多级血浆分离微流控芯片 挑战杯三等奖" %}
+      {% include card_image.liquid path="legacy/img/portfolio/2020djxjfl.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="多级血浆分离微流控芯片 挑战杯三等奖" %}
       <div class="card-body">
         <span class="af-badge af-badge--neutral mb-1">“挑战杯”校级三等奖</span>
         <h3 id="award-challenge-cup-microfluidic" class="h6 card-title font-weight-bold">多级血浆分离微流控芯片</h3>
@@ -204,7 +204,7 @@ _styles: |
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/ckmls.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="中国移动创客马拉松 全国十强" %}
+      {% include card_image.liquid path="legacy/img/portfolio/ckmls.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="中国移动创客马拉松 全国十强" %}
       <div class="card-body">
         <span class="af-badge af-badge--danger mb-1">全国十强</span>
         <h3 id="award-chinamobile-maker" class="h6 card-title font-weight-bold">中国移动创客马拉松</h3>
@@ -215,7 +215,7 @@ _styles: |
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/igems.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="国际生物基因工程竞赛 iGEM 银奖" %}
+      {% include card_image.liquid path="legacy/img/portfolio/igems.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="国际生物基因工程竞赛 iGEM 银奖" %}
       <div class="card-body">
         <span class="af-badge af-badge--info mb-1">国际银奖 (Silver)</span>
         <h3 id="award-igem-silver" class="h6 card-title font-weight-bold">国际基因工程机器设计大赛 (iGEM)</h3>
@@ -226,7 +226,7 @@ _styles: |
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/vslam1.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="VSLAM 大创一等奖" %}
+      {% include card_image.liquid path="legacy/img/portfolio/vslam1.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="VSLAM 大创一等奖" %}
       <div class="card-body">
         <span class="af-badge af-badge--success mb-1">大创一等奖</span>
         <h3 id="award-vslam" class="h6 card-title font-weight-bold">视觉 SLAM 定位导航系统</h3>
@@ -237,7 +237,7 @@ _styles: |
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/hms1.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="房屋管理系统大创一等奖" %}
+      {% include card_image.liquid path="legacy/img/portfolio/hms1.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="房屋管理系统大创一等奖" %}
       <div class="card-body">
         <span class="af-badge af-badge--success mb-1">大创一等奖</span>
         <h3 id="award-hms" class="h6 card-title font-weight-bold">房屋安全网格化监测系统</h3>
@@ -248,7 +248,7 @@ _styles: |
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/2021jxjqr.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="机械创新设计大赛 一等奖" %}
+      {% include card_image.liquid path="legacy/img/portfolio/2021jxjqr.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="机械创新设计大赛 一等奖" %}
       <div class="card-body">
         <span class="af-badge af-badge--primary mb-1">校级一等奖</span>
         <h3 id="award-mechanical-innovation" class="h6 card-title font-weight-bold">全国大学生机械创新设计大赛</h3>
@@ -259,7 +259,7 @@ _styles: |
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/2021jxjn.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="工程训练综合能力竞赛 市级一等奖" %}
+      {% include card_image.liquid path="legacy/img/portfolio/2021jxjn.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="工程训练综合能力竞赛 市级一等奖" %}
       <div class="card-body">
         <span class="af-badge af-badge--primary mb-1">市级一等奖</span>
         <h3 id="award-engineering-training" class="h6 card-title font-weight-bold">北京市大学生工程训练综合能力竞赛</h3>
@@ -270,7 +270,7 @@ _styles: |
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/sxjmbj1.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="数学建模北京联赛 一等奖" %}
+      {% include card_image.liquid path="legacy/img/portfolio/sxjmbj1.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="数学建模北京联赛 一等奖" %}
       <div class="card-body">
         <span class="af-badge af-badge--success mb-1">北京市一等奖</span>
         <h3 id="award-math-modeling-beijing" class="h6 card-title font-weight-bold">数学建模北京联赛一等奖</h3>
@@ -281,7 +281,7 @@ _styles: |
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/sxjmgs.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="全国大学生数学建模竞赛 北京二等奖" %}
+      {% include card_image.liquid path="legacy/img/portfolio/sxjmgs.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="全国大学生数学建模竞赛 北京二等奖" %}
       <div class="card-body">
         <span class="af-badge af-badge--info mb-1">北京赛区二等奖</span>
         <h3 id="award-cumcm" class="h6 card-title font-weight-bold">全国大学生数学建模竞赛 (CUMCM)</h3>
@@ -292,7 +292,7 @@ _styles: |
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/ACM-2.png" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="ACM 大学生程序设计竞赛 二等奖" %}
+      {% include card_image.liquid path="legacy/img/portfolio/ACM-2.png" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="ACM 大学生程序设计竞赛 二等奖" %}
       <div class="card-body">
         <span class="af-badge af-badge--primary mb-1">二等奖</span>
         <h3 id="award-acm" class="h6 card-title font-weight-bold">ACM 大学生程序设计竞赛</h3>
@@ -303,7 +303,7 @@ _styles: |
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/writer2.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="写字机器人 萌芽杯获奖" %}
+      {% include card_image.liquid path="legacy/img/portfolio/writer2.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="写字机器人 萌芽杯获奖" %}
       <div class="card-body">
         <span class="af-badge af-badge--warning mb-1">萌芽杯科技竞赛获奖</span>
         <h3 class="h6 card-title font-weight-bold">写字机器人软硬件控制系统</h3>
@@ -314,7 +314,7 @@ _styles: |
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/bigcreat-pass.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="大创结题证书" %}
+      {% include card_image.liquid path="legacy/img/portfolio/bigcreat-pass.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="大创结题证书" %}
       <div class="card-body">
         <span class="af-badge af-badge--success mb-1">国家级大创</span>
         <h3 class="h6 card-title font-weight-bold">大学生创新创业训练计划结题证书</h3>
@@ -331,7 +331,7 @@ _styles: |
 <div class="row my-4">
   <div class="col-md-6 mb-4">
     <div class="card h-100 shadow-sm af-card-accent-top af-card-accent-top--warning">
-      {% include card_image.liquid path="assets/img/legacy/00-high.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="中关村高新技术企业证书" %}
+      {% include card_image.liquid path="legacy/img/portfolio/00-high.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="中关村高新技术企业证书" %}
       <div class="card-body">
         <span class="af-badge af-badge--warning mb-2">高新企业认证</span>
         <h3 id="award-zgc-high-tech" class="h5 card-title font-weight-bold">中关村高新技术企业认证证书</h3>
@@ -352,7 +352,7 @@ _styles: |
 
   <div class="col-md-6 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/hlwjb.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="互联网+红旅赛道 省级三等奖" %}
+      {% include card_image.liquid path="legacy/img/portfolio/hlwjb.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="互联网+红旅赛道 省级三等奖" %}
       <div class="card-body">
         <span class="af-badge af-badge--primary mb-2">省级三等奖</span>
         <h3 class="h6 card-title font-weight-bold">“互联网+”大学生创新创业大赛 · 青年红色筑梦之旅赛道</h3>
@@ -363,7 +363,7 @@ _styles: |
 
   <div class="col-md-6 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/hlwja.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="互联网+初创赛道 省级三等奖" %}
+      {% include card_image.liquid path="legacy/img/portfolio/hlwja.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="互联网+初创赛道 省级三等奖" %}
       <div class="card-body">
         <span class="af-badge af-badge--primary mb-2">省级三等奖</span>
         <h3 class="h6 card-title font-weight-bold">“互联网+”大学生创新创业大赛 · 初创组赛道</h3>
@@ -374,7 +374,7 @@ _styles: |
 
   <div class="col-md-6 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/2021hlwjedj.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="满天星公益平台 互联网+ 二等奖" %}
+      {% include card_image.liquid path="legacy/img/portfolio/2021hlwjedj.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="满天星公益平台 互联网+ 二等奖" %}
       <div class="card-body">
         <span class="af-badge af-badge--success mb-2">北京市二等奖</span>
         <h3 class="h6 card-title font-weight-bold">满天星公益平台 — 2021“互联网+”北京市二等奖</h3>
@@ -385,7 +385,7 @@ _styles: |
 
   <div class="col-md-6 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/2021hlwjsdj.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="高速多尺度无掩膜光刻机 互联网+ 三等奖" %}
+      {% include card_image.liquid path="legacy/img/portfolio/2021hlwjsdj.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="高速多尺度无掩膜光刻机 互联网+ 三等奖" %}
       <div class="card-body">
         <span class="af-badge af-badge--info mb-2">北京市三等奖</span>
         <h3 class="h6 card-title font-weight-bold">高速多尺度无掩膜光刻机 — 2021“互联网+”北京市三等奖</h3>
@@ -400,31 +400,31 @@ _styles: |
 <div class="row my-3 text-center">
   <div class="af-trademark-col mb-3">
     <div class="card p-2 h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/zcsb00s.png" class="img-fluid rounded mb-2" sizes="(min-width: 992px) 150px, (min-width: 768px) 33vw, 48vw" alt="商标：零零后" %}
+      {% include card_image.liquid path="legacy/img/portfolio/zcsb00s.png" class="img-fluid rounded mb-2" sizes="(min-width: 992px) 150px, (min-width: 768px) 33vw, 48vw" alt="商标：零零后" %}
       <small class="font-weight-bold">“零零后”</small>
     </div>
   </div>
   <div class="af-trademark-col mb-3">
     <div class="card p-2 h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/zcsbidog.png" class="img-fluid rounded mb-2" sizes="(min-width: 992px) 150px, (min-width: 768px) 33vw, 48vw" alt="商标：iDog" %}
+      {% include card_image.liquid path="legacy/img/portfolio/zcsbidog.png" class="img-fluid rounded mb-2" sizes="(min-width: 992px) 150px, (min-width: 768px) 33vw, 48vw" alt="商标：iDog" %}
       <small class="font-weight-bold">“iDog”</small>
     </div>
   </div>
   <div class="af-trademark-col mb-3">
     <div class="card p-2 h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/zcsbllhkj.png" class="img-fluid rounded mb-2" sizes="(min-width: 992px) 150px, (min-width: 768px) 33vw, 48vw" alt="商标：零零后科技" %}
+      {% include card_image.liquid path="legacy/img/portfolio/zcsbllhkj.png" class="img-fluid rounded mb-2" sizes="(min-width: 992px) 150px, (min-width: 768px) 33vw, 48vw" alt="商标：零零后科技" %}
       <small class="font-weight-bold">“零零后科技”</small>
     </div>
   </div>
   <div class="af-trademark-col mb-3">
     <div class="card p-2 h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/zcsb00make1.png" class="img-fluid rounded mb-2" sizes="(min-width: 992px) 150px, (min-width: 768px) 33vw, 48vw" alt="商标：00make 12类" %}
+      {% include card_image.liquid path="legacy/img/portfolio/zcsb00make1.png" class="img-fluid rounded mb-2" sizes="(min-width: 992px) 150px, (min-width: 768px) 33vw, 48vw" alt="商标：00make 12类" %}
       <small class="font-weight-bold">“00make (12类)”</small>
     </div>
   </div>
   <div class="af-trademark-col mb-3">
     <div class="card p-2 h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/zcsb00make2.png" class="img-fluid rounded mb-2" sizes="(min-width: 992px) 150px, (min-width: 768px) 33vw, 48vw" alt="商标：00make 35类" %}
+      {% include card_image.liquid path="legacy/img/portfolio/zcsb00make2.png" class="img-fluid rounded mb-2" sizes="(min-width: 992px) 150px, (min-width: 768px) 33vw, 48vw" alt="商标：00make 35类" %}
       <small class="font-weight-bold">“00make (35类)”</small>
     </div>
   </div>
@@ -437,7 +437,7 @@ _styles: |
 <div class="row my-4">
   <div class="col-md-3 col-sm-6 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/2021rzwlk.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 225px, (min-width: 768px) 25vw, (min-width: 576px) 50vw, 95vw" alt="微流控芯片仿真系统 软件著作权" %}
+      {% include card_image.liquid path="legacy/img/portfolio/2021rzwlk.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 225px, (min-width: 768px) 25vw, (min-width: 576px) 50vw, 95vw" alt="微流控芯片仿真系统 软件著作权" %}
       <div class="card-body p-3">
         <span class="af-badge af-badge--neutral mb-1">国家版权局</span>
         <h3 class="h6 card-title font-weight-bold mb-1">微流控芯片仿真系统</h3>
@@ -448,7 +448,7 @@ _styles: |
 
   <div class="col-md-3 col-sm-6 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/2021rzfw.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 225px, (min-width: 768px) 25vw, (min-width: 576px) 50vw, 95vw" alt="房屋管理系统 软件著作权" %}
+      {% include card_image.liquid path="legacy/img/portfolio/2021rzfw.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 225px, (min-width: 768px) 25vw, (min-width: 576px) 50vw, 95vw" alt="房屋管理系统 软件著作权" %}
       <div class="card-body p-3">
         <span class="af-badge af-badge--neutral mb-1">国家版权局</span>
         <h3 class="h6 card-title font-weight-bold mb-1">房屋管理系统</h3>
@@ -459,7 +459,7 @@ _styles: |
 
   <div class="col-md-3 col-sm-6 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/2021rz1.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 225px, (min-width: 768px) 25vw, (min-width: 576px) 50vw, 95vw" alt="写字机器人控制系统 软件著作权" %}
+      {% include card_image.liquid path="legacy/img/portfolio/2021rz1.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 225px, (min-width: 768px) 25vw, (min-width: 576px) 50vw, 95vw" alt="写字机器人控制系统 软件著作权" %}
       <div class="card-body p-3">
         <span class="af-badge af-badge--neutral mb-1">国家版权局</span>
         <h3 class="h6 card-title font-weight-bold mb-1">写字机器人控制系统</h3>
@@ -470,7 +470,7 @@ _styles: |
 
   <div class="col-md-3 col-sm-6 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/2021rz2.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 225px, (min-width: 768px) 25vw, (min-width: 576px) 50vw, 95vw" alt="步进式光刻平台控制系统 软件著作权" %}
+      {% include card_image.liquid path="legacy/img/portfolio/2021rz2.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 225px, (min-width: 768px) 25vw, (min-width: 576px) 50vw, 95vw" alt="步进式光刻平台控制系统 软件著作权" %}
       <div class="card-body p-3">
         <span class="af-badge af-badge--neutral mb-1">国家版权局</span>
         <h3 class="h6 card-title font-weight-bold mb-1">步进式光刻平台控制系统</h3>
@@ -481,7 +481,7 @@ _styles: |
 
   <div class="col-md-3 col-sm-6 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/2021rz3.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 225px, (min-width: 768px) 25vw, (min-width: 576px) 50vw, 95vw" alt="传染病评估与预测系统 软件著作权" %}
+      {% include card_image.liquid path="legacy/img/portfolio/2021rz3.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 225px, (min-width: 768px) 25vw, (min-width: 576px) 50vw, 95vw" alt="传染病评估与预测系统 软件著作权" %}
       <div class="card-body p-3">
         <span class="af-badge af-badge--neutral mb-1">国家版权局</span>
         <h3 class="h6 card-title font-weight-bold mb-1">传染病评估与预测系统</h3>
@@ -492,7 +492,7 @@ _styles: |
 
   <div class="col-md-3 col-sm-6 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/2021rz4.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 225px, (min-width: 768px) 25vw, (min-width: 576px) 50vw, 95vw" alt="蓝藻群生命周期模拟系统 软件著作权" %}
+      {% include card_image.liquid path="legacy/img/portfolio/2021rz4.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 225px, (min-width: 768px) 25vw, (min-width: 576px) 50vw, 95vw" alt="蓝藻群生命周期模拟系统 软件著作权" %}
       <div class="card-body p-3">
         <span class="af-badge af-badge--neutral mb-1">国家版权局</span>
         <h3 class="h6 card-title font-weight-bold mb-1">蓝藻群生命周期模拟系统</h3>
@@ -503,7 +503,7 @@ _styles: |
 
   <div class="col-md-3 col-sm-6 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/2021rz5.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 225px, (min-width: 768px) 25vw, (min-width: 576px) 50vw, 95vw" alt="模块化软体攀爬机器人系统 软件著作权" %}
+      {% include card_image.liquid path="legacy/img/portfolio/2021rz5.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 225px, (min-width: 768px) 25vw, (min-width: 576px) 50vw, 95vw" alt="模块化软体攀爬机器人系统 软件著作权" %}
       <div class="card-body p-3">
         <span class="af-badge af-badge--neutral mb-1">国家版权局</span>
         <h3 class="h6 card-title font-weight-bold mb-1">模块化软体机器人管控系统</h3>
@@ -514,7 +514,7 @@ _styles: |
 
   <div class="col-md-3 col-sm-6 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/2021rz6.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 225px, (min-width: 768px) 25vw, (min-width: 576px) 50vw, 95vw" alt="无人物流机器人管控系统 软件著作权" %}
+      {% include card_image.liquid path="legacy/img/portfolio/2021rz6.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 225px, (min-width: 768px) 25vw, (min-width: 576px) 50vw, 95vw" alt="无人物流机器人管控系统 软件著作权" %}
       <div class="card-body p-3">
         <span class="af-badge af-badge--neutral mb-1">国家版权局</span>
         <h3 class="h6 card-title font-weight-bold mb-1">无人物流机器人管控系统</h3>
@@ -531,7 +531,7 @@ _styles: |
 <div class="row my-4">
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/qnfwgj.png" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="青年服务国家 先进个人" %}
+      {% include card_image.liquid path="legacy/img/portfolio/qnfwgj.png" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="青年服务国家 先进个人" %}
       <div class="card-body">
         <span class="af-badge af-badge--danger mb-1">首都表彰</span>
         <h3 class="h6 card-title font-weight-bold">首都大中专学生“青年服务国家”先进个人</h3>
@@ -542,7 +542,7 @@ _styles: |
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/2020yxsjtd.png" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="青年服务国家 优秀团队" %}
+      {% include card_image.liquid path="legacy/img/portfolio/2020yxsjtd.png" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="青年服务国家 优秀团队" %}
       <div class="card-body">
         <span class="af-badge af-badge--danger mb-1">首都表彰</span>
         <h3 class="h6 card-title font-weight-bold">“青年服务国家”暑期社会实践优秀团队</h3>
@@ -553,7 +553,7 @@ _styles: |
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/shsjjj.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="北京化工大学社会实践金奖" %}
+      {% include card_image.liquid path="legacy/img/portfolio/shsjjj.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="北京化工大学社会实践金奖" %}
       <div class="card-body">
         <span class="af-badge af-badge--warning mb-1">全校金奖</span>
         <h3 class="h6 card-title font-weight-bold">北京化工大学暑期社会实践金奖</h3>
@@ -564,7 +564,7 @@ _styles: |
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/2019buctstar-broken.png" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="化大之星 校园青春榜样" %}
+      {% include card_image.liquid path="legacy/img/portfolio/2019buctstar-broken.png" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="化大之星 校园青春榜样" %}
       <div class="card-body">
         <span class="af-badge af-badge--primary mb-1">最高青年榜样</span>
         <h3 class="h6 card-title font-weight-bold">北京化工大学“化大之星·校园青春榜样”</h3>
@@ -575,7 +575,7 @@ _styles: |
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/star-UP2.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="B站官方认证 校园星UP" %}
+      {% include card_image.liquid path="legacy/img/portfolio/star-UP2.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="B站官方认证 校园星UP" %}
       <div class="card-body">
         <span class="af-badge af-badge--info mb-1">B站官方认证</span>
         <h3 class="h6 card-title font-weight-bold">哔哩哔哩 官方“校园星 UP”认证</h3>
@@ -586,7 +586,7 @@ _styles: |
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/ccf-pass2.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="CCF 宣传大使聘书" %}
+      {% include card_image.liquid path="legacy/img/portfolio/ccf-pass2.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="CCF 宣传大使聘书" %}
       <div class="card-body">
         <span class="af-badge af-badge--neutral mb-1">中国计算机学会</span>
         <h3 class="h6 card-title font-weight-bold">CCF 官方校园宣传大使聘书</h3>
@@ -597,7 +597,7 @@ _styles: |
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/xh-jgs.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="星环架构师培训证书" %}
+      {% include card_image.liquid path="legacy/img/portfolio/xh-jgs.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="星环架构师培训证书" %}
       <div class="card-body">
         <span class="af-badge af-badge--neutral mb-1">专业技术资质</span>
         <h3 class="h6 card-title font-weight-bold">星环科技 大数据架构师培训认证</h3>
@@ -608,7 +608,7 @@ _styles: |
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/datamanager.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="数字化管理师认证" %}
+      {% include card_image.liquid path="legacy/img/portfolio/datamanager.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="数字化管理师认证" %}
       <div class="card-body">
         <span class="af-badge af-badge--neutral mb-1">职业技能认证</span>
         <h3 class="h6 card-title font-weight-bold">阿里 / 钉钉 数字化管理师职业认证</h3>
@@ -619,7 +619,7 @@ _styles: |
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/wuhan-volunteer.png" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="Wuhan2020 开源志愿者" %}
+      {% include card_image.liquid path="legacy/img/portfolio/wuhan-volunteer.png" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="Wuhan2020 开源志愿者" %}
       <div class="card-body">
         <span class="af-badge af-badge--success mb-1">开源公益</span>
         <h3 class="h6 card-title font-weight-bold">Wuhan2020 开源项目技术志愿者证书</h3>
