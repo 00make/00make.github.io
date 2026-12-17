@@ -33,8 +33,8 @@ _styles: |
     <p class="talks-cta-desc">欢迎大会主办方、高校实验室与播客团队直接获取标准化演讲者简介与高清肖像照，或一键复制联络邮箱。</p>
   </div>
   <div class="talks-cta-actions">
-    <a href="/press/#press-kit" class="talks-cta-link"><i class="fa-solid fa-box-open" aria-hidden="true"></i> 媒体资料包与简介</a>
-    <span class="talks-cta-email-pill"><i class="fa-solid fa-envelope" aria-hidden="true"></i> {% al_email_protect_link site.data.socials.email %}</span>
+    <a href="/press/#press-kit" class="talks-cta-link">{% include icon.liquid name='box-open' %} 媒体资料包与简介</a>
+    <span class="talks-cta-email-pill">{% include icon.liquid name='envelope' %} {% al_email_protect_link site.data.socials.email %}</span>
   </div>
 </div>
 
@@ -454,7 +454,7 @@ _styles: |
     <p class="talks-cta-desc">媒体资料包内含一句话/短版/完整版简介、硬事实速查表与高清肖像照，均支持一键复制。</p>
   </div>
   <div class="talks-cta-actions">
-    <a href="/press/#press-kit" class="talks-cta-link"><i class="fa-solid fa-box-open" aria-hidden="true"></i> 前往媒体资料包</a>
-    <span class="talks-cta-email-pill"><i class="fa-solid fa-envelope" aria-hidden="true"></i> {% al_email_protect_link site.data.socials.email %}</span>
+    <a href="/press/#press-kit" class="talks-cta-link">{% include icon.liquid name='box-open' %} 前往媒体资料包</a>
+    <span class="talks-cta-email-pill">{% include icon.liquid name='envelope' %} {% al_email_protect_link site.data.socials.email %}</span>
   </div>
 </div>
