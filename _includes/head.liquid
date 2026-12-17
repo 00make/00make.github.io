@@ -25,7 +25,6 @@
 {% if page.pretty_table and site.al_folio.compat.bootstrap.enabled %}
   <!-- Bootstrap Table -->
   <link
-    defer
     rel="stylesheet"
     href="{{ site.third_party_libraries.bootstrap-table.url.css }}"
     integrity="{{ site.third_party_libraries.bootstrap-table.integrity.css }}"
@@ -36,7 +35,6 @@
 {% if page.toc and page.toc.sidebar %}
   <!-- Tocbot -->
   <link
-    defer
     rel="stylesheet"
     href="{{ site.third_party_libraries.tocbot.url.css }}"
     integrity="{{ site.third_party_libraries.tocbot.integrity.css }}"
@@ -46,30 +44,46 @@
 
 <!-- Icons -->
 {% if site.plugins contains 'al_icons' %}
-  {% include plugins/al_icons_styles.liquid %}
+  {% capture al_icons_styles %}{% include plugins/al_icons_styles.liquid %}{% endcapture %}
+  {{ al_icons_styles | replace: '<link defer ', '<link ' }}
 {% endif %}
-<link
-  defer
-  rel="stylesheet"
-  type="text/css"
-  href="{{ site.third_party_libraries.google_fonts.url.fonts }}"
->
+{% if site.third_party_libraries.google_fonts.url.fonts and site.third_party_libraries.google_fonts.url.fonts != '' %}
+  <link
+    rel="stylesheet"
+    type="text/css"
+    href="{{ site.third_party_libraries.google_fonts.url.fonts }}"
+    media="print"
+    onload="this.media='all'"
+  >
+  <noscript>
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{{ site.third_party_libraries.google_fonts.url.fonts }}"
+    >
+  </noscript>
+{% endif %}
 
-<!-- Code Syntax Highlighting -->
-<link
-  defer
-  rel="stylesheet"
-  href="{{ '/assets/css/jekyll-pygments-themes-github.css' | relative_url | bust_file_cache }}"
-  media=""
-  id="highlight_theme_light"
->
+{% assign has_code_highlight = false %}
+{% if page.code_highlight or content contains 'class="highlight"' %}
+  {% assign has_code_highlight = true %}
+{% endif %}
+
+{% if has_code_highlight %}
+  <!-- Code Syntax Highlighting -->
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/jekyll-pygments-themes-github.css' | relative_url | bust_file_cache }}"
+    media=""
+    id="highlight_theme_light"
+  >
+{% endif %}
 
 <!-- Styles -->
 
 {% if page.pseudocode %}
   <!-- pseudocode -->
   <link
-    defer
     rel="stylesheet"
     href="{{ site.third_party_libraries.pseudocode.url.css }}"
     integrity="{{ site.third_party_libraries.pseudocode.integrity.css }}"
@@ -130,13 +144,14 @@
   <script>
     {% include theme.js %}
   </script>
-  <link
-    defer
-    rel="stylesheet"
-    href="{{ '/assets/css/jekyll-pygments-themes-native.css' | relative_url | bust_file_cache }}"
-    media="none"
-    id="highlight_theme_dark"
-  >
+  {% if has_code_highlight %}
+    <link
+      rel="stylesheet"
+      href="{{ '/assets/css/jekyll-pygments-themes-native.css' | relative_url | bust_file_cache }}"
+      media="none"
+      id="highlight_theme_dark"
+    >
+  {% endif %}
   <script>
     initTheme();
   </script>
@@ -145,7 +160,6 @@
 {% if page.map %}
   <!-- GeoJSON support via Leaflet -->
   <link
-    defer
     rel="stylesheet"
     href="{{ site.third_party_libraries.leaflet.url.css }}"
     integrity="{{ site.third_party_libraries.leaflet.integrity.css }}"
@@ -156,7 +170,6 @@
 {% if page.code_diff %}
   <!-- diff2html -->
   <link
-    defer
     rel="stylesheet"
     href="{{ site.third_party_libraries.highlightjs.url.css.light }}"
     integrity="{{ site.third_party_libraries.highlightjs.integrity.css.light }}"
@@ -164,7 +177,6 @@
     media="screen and (prefers-color-scheme: light)"
   >
   <link
-    defer
     rel="stylesheet"
     href="{{ site.third_party_libraries.highlightjs.url.css.dark }}"
     integrity="{{ site.third_party_libraries.highlightjs.integrity.css.dark }}"
@@ -172,7 +184,6 @@
     media="screen and (prefers-color-scheme: dark)"
   >
   <link
-    defer
     rel="stylesheet"
     href="{{ site.third_party_libraries.diff2html.url.css }}"
     integrity="{{ site.third_party_libraries.diff2html.integrity.css }}"
