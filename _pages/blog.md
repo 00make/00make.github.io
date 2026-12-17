@@ -268,8 +268,8 @@ pagination:
     line-height: 1.3;
     font-weight: 500;
     border-radius: 999px;
-    background-color: var(--global-theme-color);
-    color: var(--global-hover-text-color, #fff);
+    background-color: var(--a11y-accent-bg, var(--global-theme-color));
+    color: var(--a11y-on-accent, #ffffff);
     vertical-align: baseline;
   }
   .blog-filter-bar {
