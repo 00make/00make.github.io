@@ -11,7 +11,7 @@ contact_note: >
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   张振尧，具身智能全栈工程师、机器人开发者生态布道者。NVIDIA Hackathon 年度总决赛冠军。
 footer_text: >
-  © 2026 张振尧 · 零零后科技 CEO<br>合作与媒体采访见
+  零零后科技 CEO<br>合作与媒体采访见
   <a href="/press/#press-kit">媒体资料包</a> · <a href="/privacy/">隐私政策</a> · <a href="/">关于</a> · 站点基于
   <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> 构建
 keywords: 张振尧, 具身智能, 机器人, VLA, NVIDIA, 开发者生态, 技术布道 # add your own keywords or leave empty
@@ -163,7 +163,7 @@ giscus:
   dark_theme: dark # name of the dark color scheme (preferred works well with al-folio dark mode)
   light_theme: light # name of the light color scheme (preferred works well with al-folio light mode)
   emit_metadata: 0
-  lang: en
+  lang: zh-CN
 
 # Disqus comments (DEPRECATED)
 disqus_shortname: al-folio # put your disqus shortname

@@ -1,0 +1,98 @@
+zh-CN:
+  dates:
+    format: "%Y年%m月%d日"
+    short_format: "%Y年%m月%d日"
+  reading_time:
+    chars_per_minute: 300
+    prefix: "约"
+    suffix: "分钟阅读"
+  nav:
+    toggle: "切换导航菜单"
+    current: "（当前页）"
+    search_title: "搜索"
+    search_aria: "打开站内搜索"
+    theme_title: "切换主题"
+    theme_aria: "切换明暗主题"
+  about:
+    news: "最新动态"
+    latest_posts: "最新日志"
+    selected_publications: "代表论文"
+  post:
+    created_on: "发布于"
+    by: "作者："
+    last_updated_on: "最后更新于"
+    references: "参考文献"
+  related_posts:
+    heading: "喜欢这篇文章吗？"
+    prompt: "接下来你可能还想阅读："
+    subscribe_prompt: "订阅以获取后续文章更新："
+  archive:
+    category_description: "该分类下的文章归档"
+    year_description: "该年份的文章归档"
+    tag_description: "该标签下的文章归档"
+  news:
+    empty: "暂无动态。"
+  latest_posts:
+    empty: "暂无日志。"
+  pagination:
+    aria_label: "日志分页导航"
+    previous: "上一页"
+    next: "下一页"
+    page_prefix: "第 "
+    page_suffix: " 页"
+  footer:
+    impressum: "法律声明"
+    last_updated: "最后更新于："
+  cv:
+    contact_information: "基本信息"
+    name: "姓名"
+    professional_title: "头衔"
+    email: "邮箱"
+    phone: "电话"
+    location: "所在地"
+    website: "个人网站"
+    summary: "个人简介"
+    experience: "核心经历"
+    education: "教育背景"
+    awards: "荣誉奖项"
+    publications: "学术发表"
+    skills: "专业技能"
+    languages: "语言能力"
+    interests: "研究兴趣"
+    certificates: "资格认证"
+    projects: "代表项目"
+    references: "推荐人"
+    empty: "暂无简历数据。"
+    sections:
+      Summary: "个人简介"
+      Experience: "核心经历"
+      Volunteer: "核心经历"
+      Education: "教育背景"
+      Awards: "荣誉奖项"
+      Honors and Awards: "荣誉奖项"
+      Publications: "学术发表"
+      Skills: "专业技能"
+      Languages: "语言能力"
+      Interests: "研究兴趣"
+      Academic Interests: "研究兴趣"
+      Certificates: "资格认证"
+      Projects: "代表项目"
+      Open Source Projects: "代表项目"
+      References: "推荐人"
+  search:
+    placeholder: "输入关键词开始搜索..."
+    sections:
+      navigation: "页面导航"
+      dropdown: "更多页面"
+      posts: "开发者日志"
+      news: "最新动态"
+      projects: "项目作品"
+      socials: "社交链接"
+      theme: "外观主题"
+    theme:
+      light_title: "切换为浅色主题"
+      light_description: "将网站外观切换为浅色模式"
+      dark_title: "切换为深色主题"
+      dark_description: "将网站外观切换为深色模式"
+      system_title: "跟随系统主题"
+      system_description: "自动跟随操作系统的明暗外观设置"

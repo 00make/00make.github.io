@@ -1,6 +1,12 @@
 # Social links for Zhang Zhenyao
-github_username: 00make
-cv_pdf: /assets/pdf/resume/resume.pdf
+github:
+  logo: fa-brands fa-github
+  title: GitHub (00make)
+  url: https://github.com/00make
+resume_pdf:
+  logo: ai ai-cv
+  title: 个人简历 PDF
+  url: /assets/pdf/resume/resume.pdf
 wechat:
   logo: fa-brands fa-weixin
   title: 微信 (towardsdawn)

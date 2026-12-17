@@ -16,6 +16,8 @@ pagination:
     after: 3 # The number of links after the current page
 ---
 
+{% assign t = site.data.i18n[site.lang] | default: site.data.i18n['zh-CN'] %}
+{% assign chars_per_minute = t.reading_time.chars_per_minute | default: 300 %}
 <div class="post">
 
 {% assign blog_name_size = site.blog_name | size %}
@@ -77,14 +79,15 @@ pagination:
 <p class="card-text">{{ post.description }}</p>
 
                     {% if post.external_source == blank %}
-                      {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
+                      {% assign char_count = post.content | strip_html | strip_newlines | remove: ' ' | remove: '	' | size %}
                     {% else %}
-                      {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
+                      {% assign char_count = post.feed_content | strip_html | strip_newlines | remove: ' ' | remove: '	' | size %}
                     {% endif %}
+                    {% assign read_time = char_count | divided_by: chars_per_minute | plus: 1 %}
                     {% assign year = post.date | date: "%Y" %}
 
                     <p class="post-meta">
-                      {{ read_time }} min read &nbsp; &middot; &nbsp;
+                      {{ t.reading_time.prefix }} {{ read_time }} {{ t.reading_time.suffix }} &nbsp; &middot; &nbsp;
                       <a href="{{ year | prepend: '/blog/' | relative_url }}">
                         <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
                     </p>
@@ -112,10 +115,11 @@ pagination:
     {% for post in postlist %}
 
     {% if post.external_source == blank %}
-      {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
+      {% assign char_count = post.content | strip_html | strip_newlines | remove: ' ' | remove: '	' | size %}
     {% else %}
-      {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
+      {% assign char_count = post.feed_content | strip_html | strip_newlines | remove: ' ' | remove: '	' | size %}
     {% endif %}
+    {% assign read_time = char_count | divided_by: chars_per_minute | plus: 1 %}
     {% assign year = post.date | date: "%Y" %}
     {% assign tags = post.tags | join: "" %}
     {% assign categories = post.categories | join: "" %}
@@ -141,8 +145,8 @@ pagination:
       </h3>
       <p>{{ post.description }}</p>
       <p class="post-meta">
-        {{ read_time }} min read &nbsp; &middot; &nbsp;
-        {{ post.date | date: '%B %d, %Y' }}
+        {{ t.reading_time.prefix }} {{ read_time }} {{ t.reading_time.suffix }} &nbsp; &middot; &nbsp;
+        {{ post.date | date: t.dates.format }}
         {% if post.external_source %}
         &nbsp; &middot; &nbsp; {{ post.external_source }}
         {% endif %}
