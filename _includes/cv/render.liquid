@@ -200,11 +200,6 @@
                     {% if cv.address.postalCode %}{{ cv.address.postalCode }}{% endif %}
                   </td>
                 </tr>
-              {% elsif cv.location %}
-                <tr>
-                  <td class="p-1 pr-2 font-weight-bold"><b>Location</b></td>
-                  <td class="p-1 pl-2 font-weight-light">{{ cv.location }}</td>
-                </tr>
               {% endif %}
               {% if cv.custom_connections %}
                 {% for conn in cv.custom_connections %}
@@ -240,7 +235,9 @@
                       <a href="{{ '/press/#press-kit' | relative_url }}" class="cv-contact-link">媒体资料包 (Press Kit)</a>
                     </td>
                   {% else %}
-                    <td class="p-1 pr-2 font-weight-bold"><b>{{ t.cv.website }}</b></td>
+                    <td class="p-1 pr-2 font-weight-bold">
+                      <b>{{ t.cv.website }}</b>
+                    </td>
                     <td class="p-1 pl-2 font-weight-light">
                       <a href="{{ cv.website }}" class="cv-contact-link" target="_blank" rel="noopener noreferrer">{{ cv.website }}</a>
                     </td>
