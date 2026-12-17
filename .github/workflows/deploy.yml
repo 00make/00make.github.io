@@ -30,6 +30,7 @@ on:
       - main
     paths:
       - "assets/**"
+      - "legacy/**"
       - "**.bib"
       - "**.html"
       - "**.js"
@@ -40,6 +41,9 @@ on:
       - "Gemfile.lock"
       - ".ruby-version"
       - ".node-version"
+      - "bin/check_asset_hygiene.py"
+      - "bin/check_internal_links.sh"
+      - ".github/asset-hygiene-allowlist.txt"
       - "!.github/workflows/axe.yml"
       - "!.github/workflows/prettier.yml"
       - "!docs/CONTRIBUTING.md"
@@ -76,6 +80,9 @@ jobs:
           args: --offline --root-dir ${{ github.workspace }}/_site --remap '_site(/[^/]+)?/assets/(.*) _site/assets/$2' --verbose --no-progress '_site/**/*.html'
       - name: Check internal links 🔎
         run: bin/check_internal_links.sh _site
+      - name: Check static asset hygiene 🧹
+        if: github.event_name == 'pull_request'
+        run: python3 bin/check_asset_hygiene.py --site _site
       - name: Upload site artifact ⬆️
         if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
