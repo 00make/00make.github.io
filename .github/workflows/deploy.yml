@@ -105,6 +105,15 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+      - name: Link Checker 🔗
+        uses: lycheeverse/lychee-action@v2.0.2
+        with:
+          fail: true
+          # only check local links; remap only a single-segment baseurl prefix
+          # so legacy/lib/owlcarousel/assets/ paths are not rewritten to _site/assets/
+          args: --offline --remap '_site(/[^/]+)?/assets/(.*) _site/assets/$2' --verbose --no-progress '_site/**/*.html'
+      - name: Check internal links 🔎
+        run: bin/check_internal_links.sh _site
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
