@@ -65,6 +65,15 @@ jobs:
         uses: actions/checkout@v7
       - name: Build site 🏗️
         uses: ./.github/actions/build-site
+      - name: Link Checker 🔗
+        uses: lycheeverse/lychee-action@v2.0.2
+        with:
+          fail: true
+          # only check local links; remap only a single-segment baseurl prefix
+          # so legacy/lib/owlcarousel/assets/ paths are not rewritten to _site/assets/
+          args: --offline --remap '_site(/[^/]+)?/assets/(.*) _site/assets/$2' --verbose --no-progress '_site/**/*.html'
+      - name: Check internal links 🔎
+        run: bin/check_internal_links.sh _site
       - name: Upload site artifact ⬆️
         if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v7
