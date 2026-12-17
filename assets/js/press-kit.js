@@ -58,24 +58,6 @@
     return "";
   }
 
-  function legacyExecCopy(text) {
-    var field = document.createElement("textarea");
-    field.value = text;
-    field.setAttribute("readonly", "");
-    field.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;";
-    document.body.appendChild(field);
-    field.focus();
-    field.select();
-    var ok = false;
-    try {
-      ok = document.execCommand("copy");
-    } catch (err) {
-      ok = false;
-    }
-    document.body.removeChild(field);
-    return ok;
-  }
-
   function showSelectableFallback(button, text) {
     var container = button.closest(".pk-wechat-dialog-body, .pk-contact-item, .pk-block-header") || button.parentElement;
     if (!container) {
@@ -148,27 +130,19 @@
       return;
     }
 
-    if (navigator.clipboard && window.isSecureContext) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(
         function () {
           showCopiedState(button);
         },
         function () {
-          if (legacyExecCopy(text)) {
-            showCopiedState(button);
-          } else {
-            showSelectableFallback(button, text);
-          }
+          showSelectableFallback(button, text);
         }
       );
       return;
     }
 
-    if (legacyExecCopy(text)) {
-      showCopiedState(button);
-    } else {
-      showSelectableFallback(button, text);
-    }
+    showSelectableFallback(button, text);
   }
 
   function initWechatDialog() {

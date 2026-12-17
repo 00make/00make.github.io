@@ -37,16 +37,25 @@ pagination:
   {% endif %}
 
 {% assign seen_years = "" %}
+{% assign post_years_str = "" %}
+{% for post in site.posts %}
+{% assign post_year = post.date | date: "%Y" %}
+{% assign year_token = "|" | append: post_year | append: "|" %}
+{% unless seen_years contains year_token %}
+    {% assign seen_years = seen_years | append: year_token %}
+    {% if post_years_str != "" %}
+      {% assign post_years_str = post_years_str | append: "," %}
+    {% endif %}
+    {% assign post_years_str = post_years_str | append: post_year %}
+{% endunless %}
+{% endfor %}
+{% assign post_years = post_years_str | split: "," %}
+
   <nav class="blog-year-nav" aria-label="按年份快速跳转归档">
     <div class="blog-year-nav__track">
       <span class="blog-year-nav__label"><i class="fa-solid fa-calendar fa-sm" aria-hidden="true"></i> 年份归档</span>
-      {% for post in site.posts %}
-        {% assign post_year = post.date | date: "%Y" %}
-        {% assign year_token = "|" | append: post_year | append: "|" %}
-        {% unless seen_years contains year_token %}
-          {% assign seen_years = seen_years | append: year_token %}
-          <a class="blog-year-nav__pill" href="{{ post_year | prepend: '/blog/' | append: '/' | relative_url }}">{{ post_year }}</a>
-        {% endunless %}
+      {% for post_year in post_years %}
+        <a class="blog-year-nav__pill" href="{{ post_year | prepend: '/blog/' | append: '/' | relative_url }}">{{ post_year }}</a>
       {% endfor %}
     </div>
   </nav>
@@ -93,33 +102,7 @@ pagination:
 <h3 class="card-title text-lowercase">{{ post.title }}</h3>
 <p class="card-text">{{ post.description }}</p>
 
-                    {% if post.external_source == blank %}
-                      {% assign raw_text = post.content %}
-                    {% else %}
-                      {% assign raw_text = post.feed_content %}
-                    {% endif %}
-                    {% assign plain_text = raw_text | strip_html | strip_newlines | remove: " " | remove: "	" | remove: "　" %}
-                    {% assign char_count = plain_text | size %}
-                    {% assign read_time = char_count | plus: 399 | divided_by: 400 %}
-                    {% if read_time < 1 %}
-                      {% assign read_time = 1 %}
-                    {% endif %}
-                    {% assign year = post.date | date: "%Y" %}
-                    {% assign post_lang = post.lang | default: 'zh' | downcase %}
-                    {% if post_lang contains 'en' %}
-                      {% assign post_lang_label = 'EN' %}
-                      {% assign post_lang_badge_class = 'af-badge af-badge--primary' %}
-                    {% else %}
-                      {% assign post_lang_label = '中文' %}
-                      {% assign post_lang_badge_class = 'af-badge af-badge--neutral' %}
-                    {% endif %}
-
-                    <p class="post-meta">
-                      <span class="{{ post_lang_badge_class }} mr-1">{{ post_lang_label }}</span>
-                      {{ t.reading_time.prefix }} {% include blog_post_read_time.liquid post=post %} {{ t.reading_time.suffix }}{% if char_count > 200 %} <span class="blog-longform-badge">长文</span>{% endif %} &nbsp; &middot; &nbsp;
-                      <a href="{{ year | prepend: '/blog/' | append: '/' | relative_url }}">
-                        <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
-                    </p>
+                    {% include blog_post_meta.liquid post=post variant='featured' %}
                   </div>
                 </div>
               </div>
@@ -183,23 +166,12 @@ pagination:
     {% else %}
       {% assign raw_text = post.feed_content %}
     {% endif %}
-    {% assign plain_text = raw_text | strip_html | strip_newlines | remove: " " | remove: "	" | remove: "　" %}
-    {% assign char_count = plain_text | size %}
-    {% assign read_time = char_count | plus: 399 | divided_by: 400 %}
-    {% if read_time < 1 %}
-      {% assign read_time = 1 %}
-    {% endif %}
+    {% assign stripped_text = raw_text | strip_html | strip_newlines | remove: " " | remove: "	" %}
+    {% assign read_time_chars = stripped_text | size %}
+    {% assign char_count = stripped_text | remove: "　" | size %}
     {% assign year = post.date | date: "%Y" %}
     {% assign tags = post.tags | join: "" %}
     {% assign categories = post.categories | join: "" %}
-    {% assign post_lang = post.lang | default: 'zh' | downcase %}
-    {% if post_lang contains 'en' %}
-      {% assign post_lang_label = 'EN' %}
-      {% assign post_lang_badge_class = 'af-badge af-badge--primary' %}
-    {% else %}
-      {% assign post_lang_label = '中文' %}
-      {% assign post_lang_badge_class = 'af-badge af-badge--neutral' %}
-    {% endif %}
 
     <li data-year="{{ year }}" data-tags="{{ post.tags | join: ',' | escape }}" data-title="{{ post.title | escape }}" data-chars="{{ char_count }}">
 
@@ -221,17 +193,7 @@ pagination:
         {% endif %}
       </h3>
       <p>{{ post.description }}</p>
-      <p class="post-meta">
-        <span class="{{ post_lang_badge_class }} mr-1">{{ post_lang_label }}</span>
-        {{ t.reading_time.prefix }} {% include blog_post_read_time.liquid post=post %} {{ t.reading_time.suffix }} &nbsp; &middot; &nbsp;
-        {{ post.date | date: t.dates.format }}
-        {% if char_count > 200 %}
-        &nbsp; &middot; &nbsp; <span class="blog-longform-badge">长文</span>
-        {% endif %}
-        {% if post.external_source %}
-        &nbsp; &middot; &nbsp; {{ post.external_source }}
-        {% endif %}
-      </p>
+      {% include blog_post_meta.liquid post=post variant='list' char_count=char_count read_time_chars=read_time_chars %}
       <p class="post-tags">
         <a href="{{ year | prepend: '/blog/' | append: '/' | relative_url }}">
           <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>

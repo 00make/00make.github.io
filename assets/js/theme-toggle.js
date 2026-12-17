@@ -31,23 +31,11 @@
     }
   };
 
-  const setSearchTheme = (theme) => {
-    const ninjaKeys = document.querySelector("ninja-keys");
-    if (!ninjaKeys) return;
-
-    if (theme === "dark") {
-      ninjaKeys.classList.add("dark");
-    } else {
-      ninjaKeys.classList.remove("dark");
-    }
-  };
-
   const applyTheme = () => {
     const theme = typeof window.determineComputedTheme === "function" ? window.determineComputedTheme() : "light";
 
     transTheme();
     setHighlight(theme);
-    setSearchTheme(theme);
 
     document.documentElement.setAttribute("data-theme", theme);
 

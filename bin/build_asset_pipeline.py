@@ -3,6 +3,11 @@
 apply the privacy blocklist, bucket into hero/proof, emit the transform plan."""
 import json, os, re, sys, glob, collections
 
+_BIN_DIR = os.path.dirname(os.path.abspath(__file__))
+if _BIN_DIR not in sys.path:
+    sys.path.insert(0, _BIN_DIR)
+import rules_parser
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB = os.environ.get("RESUME_LIB", os.path.expanduser("~/Downloads/个人履历资产库"))
 MEDIA = os.path.join(LIB, "evidence/sns_self_export/media")
@@ -15,24 +20,18 @@ PRIVATE_DENY = os.path.join(REPO, "bin", "journal_denylist.private.txt")
 
 
 def load_privacy_blocklists(path=PUBLIC_RULES):
-    if not os.path.isfile(path):
-        print(f"FATAL: missing public rules file {path}", file=sys.stderr)
-        sys.exit(2)
     banned_posts, banned_files = set(), set()
-    with open(path, encoding="utf-8") as fh:
-        for line in fh:
-            stripped = line.strip()
-            if not stripped or stripped.startswith("#"):
-                continue
-            parts = stripped.split("@@@")
-            if len(parts) < 3:
-                print(f"FATAL: malformed rule in {path}: {stripped}", file=sys.stderr)
-                sys.exit(2)
-            kind, value = parts[0], parts[1]
+    try:
+        for kind, value, _ in rules_parser.parse_rules_file(path):
+            if value:
+                rules_parser.compile_pattern(value)
             if kind == "PRIVACY_POST":
                 banned_posts.add(value)
             elif kind == "PRIVACY_FILE":
                 banned_files.add(value)
+    except (FileNotFoundError, ValueError) as exc:
+        print(f"FATAL: {exc}", file=sys.stderr)
+        sys.exit(2)
     if not banned_posts or not banned_files:
         print(f"FATAL: empty privacy blocklists in {path}", file=sys.stderr)
         sys.exit(2)
@@ -40,44 +39,27 @@ def load_privacy_blocklists(path=PUBLIC_RULES):
 
 
 def load_private(rules_path=PRIVATE_RULES, deny_path=PRIVATE_DENY):
-    for label, path in (("private rules", rules_path), ("private denylist", deny_path)):
-        if not os.path.isfile(path):
-            print(f"FATAL: missing {label} file {path} — refusing to run.", file=sys.stderr)
-            sys.exit(2)
-
     private_posts, private_files = set(), set()
     alt_deny = []
-    with open(rules_path, encoding="utf-8") as fh:
-        for line in fh:
-            stripped = line.strip()
-            if not stripped or stripped.startswith("#"):
-                continue
-            parts = stripped.split("@@@")
-            if len(parts) < 3:
-                print(f"FATAL: malformed rule in {rules_path}: {stripped}", file=sys.stderr)
-                sys.exit(2)
-            kind, value = parts[0].strip(), parts[1].strip()
+    try:
+        for kind, value, _ in rules_parser.parse_rules_file(rules_path):
             if kind in ("FORBIDDEN_NAME", "PRIVACY_STRING") and value:
-                py_pattern = value.replace("[[:space:]]", r"\s")
-                try:
-                    alt_deny.append(re.compile(py_pattern))
-                except re.error as exc:
-                    print(f"FATAL: invalid regex in {rules_path}: {value!r} ({exc})", file=sys.stderr)
-                    sys.exit(2)
+                alt_deny.append(rules_parser.compile_pattern(value))
             elif kind == "PRIVACY_POST" and value:
                 private_posts.add(value)
             elif kind == "PRIVACY_FILE" and value:
                 private_files.add(value)
+            elif value:
+                rules_parser.compile_pattern(value)
 
-    with open(deny_path, encoding="utf-8") as fh:
-        for line in fh:
-            entry = line.split("#", 1)[0].strip()
-            if not entry:
-                continue
+        for entry in rules_parser.parse_denylist_file(deny_path):
             if "_" in entry:
                 private_files.add(entry)
             else:
                 private_posts.add(entry)
+    except (FileNotFoundError, ValueError) as exc:
+        print(f"FATAL: {exc} — refusing to run.", file=sys.stderr)
+        sys.exit(2)
 
     if not alt_deny:
         print(
@@ -112,7 +94,7 @@ def redact(s, alt_deny=None):
         if isinstance(d, re.Pattern):
             s = d.sub("［已隐去］", s)
         else:
-            s = re.sub(d.replace("[[:space:]]", r"\s"), "［已隐去］", s)
+            s = re.sub(rules_parser.translate_ere(d), "［已隐去］", s)
     s = re.sub(r"[|｜]", " · ", s)
     s = s.replace('"', "'").replace("\t", " ")
     return s[:150]
