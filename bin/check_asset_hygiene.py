@@ -236,16 +236,43 @@ def compute_reachable(repo: str, site_dir: str | None, all_files: set[str]) -> s
     return reachable
 
 
-def find_duplicates(repo: str, all_files: set[str]) -> dict[str, list[str]]:
+def is_intentional_legacy_webp_pair(files: list[str]) -> bool:
+    """Allow 1:1 mirrors between assets/img/legacy/<name> and legacy/img/portfolio/<name>.
+
+    assets/img/legacy/* holds responsive WebP inputs under imagemagick.input_directories
+    for card_image.liquid while legacy/img/portfolio/* is preserved for /legacy/ and hotlinks.
+    """
+    if len(files) != 2:
+        return False
+    a, b = sorted(files)
+    prefix_a = "assets/img/legacy/"
+    prefix_b = "legacy/img/portfolio/"
+    return (
+        a.startswith(prefix_a)
+        and b.startswith(prefix_b)
+        and a[len(prefix_a) :] == b[len(prefix_b) :]
+    )
+
+
+def find_duplicates(
+    repo: str, all_files: set[str], allowlist: list[str] | None = None
+) -> dict[str, list[str]]:
+    patterns = allowlist or []
     by_hash: dict[str, list[str]] = defaultdict(list)
     for rel in sorted(all_files):
+        if patterns and is_allowlisted(rel, patterns):
+            continue
         p = os.path.join(repo, rel)
         h = hashlib.sha256()
         with open(p, "rb") as f:
             for chunk in iter(lambda: f.read(65536), b""):
                 h.update(chunk)
         by_hash[h.hexdigest()].append(rel)
-    return {h: fs for h, fs in by_hash.items() if len(fs) > 1}
+    return {
+        h: fs
+        for h, fs in by_hash.items()
+        if len(fs) > 1 and not is_intentional_legacy_webp_pair(fs)
+    }
 
 
 def main() -> int:
@@ -295,7 +322,7 @@ def main() -> int:
     allowlisted_used = sorted(
         f for f in (all_files - reachable) if is_allowlisted(f, allowlist)
     )
-    duplicates = find_duplicates(repo, all_files)
+    duplicates = find_duplicates(repo, all_files, allowlist)
 
     unref_bytes = sum(os.path.getsize(os.path.join(repo, f)) for f in unreferenced)
     dup_extra_files = sum(len(fs) - 1 for fs in duplicates.values())
