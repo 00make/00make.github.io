@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import importlib.util
 import os
-import re
 import shutil
 import subprocess
 import tempfile
@@ -29,6 +28,7 @@ import unittest
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC_RULES_PATH = os.path.join(REPO, "bin", "check_claims.public.rules")
 CHECK_CLAIMS_SH = os.path.join(REPO, "bin", "check_claims.sh")
+RULES_PARSER_PY = os.path.join(REPO, "bin", "rules_parser.py")
 ASSET_PIPELINE_PY = os.path.join(REPO, "bin", "build_asset_pipeline.py")
 JOURNAL_POSTS_PY = os.path.join(REPO, "bin", "build_journal_posts.py")
 
@@ -71,18 +71,14 @@ def load_module(name: str, path: str, cwd: str | None = None):
         os.chdir(old_cwd)
 
 
+RULES_PARSER = load_module("rules_parser_sync_test", RULES_PARSER_PY)
+
+
 def parse_public_rules(path: str = PUBLIC_RULES_PATH) -> list[tuple[str, str, str]]:
-    rules: list[tuple[str, str, str]] = []
-    with open(path, encoding="utf-8") as fh:
-        for lineno, line in enumerate(fh, 1):
-            stripped = line.strip()
-            if not stripped or stripped.startswith("#"):
-                continue
-            parts = stripped.split("@@@")
-            if len(parts) != 3:
-                raise AssertionError(f"Line {lineno} in {path} must have 3 @@@-separated fields: {stripped!r}")
-            rules.append((parts[0], parts[1], parts[2]))
-    return rules
+    try:
+        return RULES_PARSER.parse_rules_file(path, exact_fields=True)
+    except ValueError as exc:
+        raise AssertionError(str(exc)) from exc
 
 
 class TestPublicRulesSync(unittest.TestCase):
@@ -111,11 +107,10 @@ class TestPublicRulesSync(unittest.TestCase):
             )
 
             # Verify Python re accepts the pattern after [[:space:]] -> \s translation.
-            py_pattern = pattern.replace("[[:space:]]", r"\s")
             try:
-                re.compile(py_pattern)
-            except re.error as exc:
-                self.fail(f"Python re rejected pattern {py_pattern!r} (from {pattern!r}): {exc}")
+                RULES_PARSER.compile_pattern(pattern)
+            except ValueError as exc:
+                self.fail(f"Python re rejected pattern {pattern!r}: {exc}")
 
     def test_build_asset_pipeline_loads_all_privacy_blocklists(self) -> None:
         with tempfile.TemporaryDirectory() as other_cwd:
