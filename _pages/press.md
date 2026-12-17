@@ -451,8 +451,8 @@ nav_order: 5
         </button>
       </span>
       <span class="pk-portrait-item">
-        <a href="/assets/img/events/191207-DevFEST.jpg" target="_blank" rel="noopener noreferrer">开发者大会现场照</a>
-        <button type="button" class="pk-copy-btn" data-copy-text="{{ site.url }}/assets/img/events/191207-DevFEST.jpg" aria-label="复制开发者大会现场照链接">
+        <a href="/legacy/img/portfolio/191207-DevFEST.jpg" target="_blank" rel="noopener noreferrer">开发者大会现场照</a>
+        <button type="button" class="pk-copy-btn" data-copy-text="{{ site.url }}/legacy/img/portfolio/191207-DevFEST.jpg" aria-label="复制开发者大会现场照链接">
           <i class="fa-regular fa-copy" aria-hidden="true"></i> 复制链接
         </button>
       </span>
