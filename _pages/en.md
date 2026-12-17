@@ -1,7 +1,8 @@
 ---
 layout: page
 permalink: /en/
-title: EN
+title: Zhenyao Zhang (张振尧)
+nav_title: EN
 nav: true
 nav_order: 8
 lang: en
@@ -18,8 +19,6 @@ description: "Zhenyao Zhang — Full-Stack Embodied AI Engineer, Robotics Develo
   </div>
 </div>
 
-## Zhenyao Zhang (张振尧)
-
 > **Full-Stack Embodied AI Engineer & Robotics Developer Ecosystem Advocate**  
 > **2025 NVIDIA Hackathon Grand Champion** · **2M+ Views Tech Creator** · **CEO, Linglinghou Tech (Beijing)**
 
@@ -35,25 +34,25 @@ Based in **Beijing, China**, I build end-to-end robotics systems that bridge fou
 <div class="row text-center my-4">
   <div class="col-6 col-md-3 mb-3">
     <div class="card h-100 shadow-sm p-3">
-      <h2 class="af-metric-value af-metric-value--primary mb-1">3&times;</h2>
+      <div class="af-metric-value af-metric-value--primary mb-1">3&times;</div>
       <small class="af-muted">Major Hackathon &amp; Robotics Championships</small>
     </div>
   </div>
   <div class="col-6 col-md-3 mb-3">
     <div class="card h-100 shadow-sm p-3">
-      <h2 class="af-metric-value af-metric-value--primary mb-1">2M+</h2>
+      <div class="af-metric-value af-metric-value--primary mb-1">2M+</div>
       <small class="af-muted">Bilibili Tech &amp; Robotics Video Views</small>
     </div>
   </div>
   <div class="col-6 col-md-3 mb-3">
     <div class="card h-100 shadow-sm p-3">
-      <h2 class="af-metric-value af-metric-value--primary mb-1">RTX 5090</h2>
+      <div class="af-metric-value af-metric-value--primary mb-1">RTX 5090</div>
       <small class="af-muted">Single-GPU 80-Layer VLA Real-Robot Loop (33–100ms)</small>
     </div>
   </div>
   <div class="col-6 col-md-3 mb-3">
     <div class="card h-100 shadow-sm p-3">
-      <h2 class="af-metric-value af-metric-value--primary mb-1">500+</h2>
+      <div class="af-metric-value af-metric-value--primary mb-1">500+</div>
       <small class="af-muted">Edge Offline Voice &amp; AI Hardware Units Shipped</small>
     </div>
   </div>
@@ -109,7 +108,7 @@ Browse certificates and full award gallery at [Awards (/awards/)](/awards/) _(Ch
 Open to international research collaborations, robotics developer relations (DevRel), embodied AI open-source partnerships, speaking invitations, and media inquiries.
 
 - **GitHub**: [github.com/00make](https://github.com/00make)
-- **HuggingFace**: [huggingface.co/datasets/00make/so100_teleoperation_dataset](https://huggingface.co/datasets/00make/so100_teleoperation_dataset)
+- **HuggingFace**: [SO-100 Teleoperation Dataset (00make)](https://huggingface.co/datasets/00make/so100_teleoperation_dataset)
 - **CV / Resume**: [Web CV (/cv/)](/cv/) _(Chinese)_ · [Download PDF](/assets/pdf/resume/resume.pdf)
 - **WeChat**: `towardsdawn` · **Press Kit & Media Inquiries**: [/press/#press-kit](/press/#press-kit)
 - **Developer Logs**: [/blog/](/blog/) _(2018–2026 engineering logs, primarily in Chinese)_

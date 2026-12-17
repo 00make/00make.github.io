@@ -275,10 +275,15 @@ html[data-theme="dark"] {
   padding-bottom: 0.5rem;
 }
 
-/* Metric highlights on About page */
+/* Metric highlights on About and EN pages */
 .af-metric-value {
   font-weight: 700;
   line-height: 1.2;
+}
+
+div.af-metric-value,
+p.af-metric-value {
+  font-size: 1.5rem;
 }
 
 .af-metric-value--primary {
@@ -401,6 +406,11 @@ html[data-theme="dark"] {
 /* Repository cards container */
 .repositories {
   gap: 1rem;
+}
+
+/* Prevent long URLs in article content from overflowing narrow mobile viewports */
+.post article a {
+  overflow-wrap: anywhere;
 }
 
 /* Blog index layout & controls */

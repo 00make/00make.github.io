@@ -97,7 +97,8 @@
                     aria-haspopup="true"
                     aria-expanded="false"
                   >
-                    {{- p.title }}
+                    {% assign dropdown_default_label = p.nav_title | default: p.title %}
+                    {{- t.nav.links[p.permalink] | default: dropdown_default_label }}
                     {% if page.title == p.title or has_active_child %}
                       <span class="sr-only">{{ t.nav.current }}</span>
                     {% endif %}
@@ -130,7 +131,8 @@
                 </li>
               {% else %}
                 {% assign parent_link = p.permalink | remove: 'index.html' %}
-                {% assign p_nav_title = t.nav.links[parent_link] | default: t.nav.links[p.permalink] | default: p.title %}
+                {% assign default_nav_label = p.nav_title | default: p.title %}
+                {% assign p_nav_title = t.nav.links[parent_link] | default: t.nav.links[p.permalink] | default: default_nav_label %}
                 <li class="nav-item {% if page.url contains parent_link %}active{% endif %}">
                   {%- if p.permalink contains '://' -%}
                     {%- assign url = p.permalink -%}

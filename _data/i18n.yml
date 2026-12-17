@@ -99,6 +99,10 @@ en:
   dates:
     format: "%B %-d, %Y"
     short_format: "%b %-d, %Y"
+  reading_time:
+    chars_per_minute: 1200
+    prefix: ""
+    suffix: " min read"
   nav:
     primary_aria: "Primary navigation"
     toggle: "Toggle navigation"
@@ -122,6 +126,7 @@ en:
       /press/: "Press"
       /cv/: "CV"
       /blog/: "Blog"
+      /en/: "EN"
   footer:
     impressum: "Impressum"
     last_updated: "Last updated: "

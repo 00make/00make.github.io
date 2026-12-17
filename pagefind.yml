@@ -1,0 +1,3 @@
+# Index bilingual pages (zh-CN and en) into a single unified search index so
+# /search/ and the Ctrl+K modal find both English and Chinese content.
+force_language: zh-cn
