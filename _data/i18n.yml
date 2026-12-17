@@ -7,12 +7,18 @@ zh-CN:
     prefix: "约"
     suffix: "分钟阅读"
   nav:
+    primary_aria: "主导航"
     toggle: "切换导航菜单"
     current: "（当前页）"
     search_title: "搜索"
     search_aria: "打开站内搜索"
     theme_title: "切换主题"
     theme_aria: "切换明暗主题"
+    theme_mode_system: "跟随系统"
+    theme_mode_light: "浅色"
+    theme_mode_dark: "深色"
+    theme_aria_template: "切换明暗主题（当前：{mode}）"
+    theme_title_template: "切换主题（当前：{mode}）"
   about:
     news: "最新动态"
     latest_posts: "最新日志"
