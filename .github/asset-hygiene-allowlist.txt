@@ -4,6 +4,9 @@
 # intentionally kept in git without internal HTML links — for example,
 # build-only automation inputs or direct-download PDFs.
 #
+# Prefix a pattern with `dup:` to exempt it from duplicate detection only
+# (reachability is still enforced).
+#
 # Lines starting with '#' and blank lines are ignored.
 
 # Required by bin/build_journal_posts.py and bin/ingest_screened_images.py
