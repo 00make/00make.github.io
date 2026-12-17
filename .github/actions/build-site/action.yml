@@ -15,7 +15,7 @@ runs:
       with:
         setup-node: "true"
     - name: Setup Python 🐍
-      uses: actions/setup-python@v7
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
         python-version: "3.13"
         cache: "pip" # caching pip dependencies
@@ -42,11 +42,10 @@ runs:
       shell: bash
       run: |
         sudo apt-get update && sudo apt-get install -y imagemagick
-        pip3 install --upgrade nbconvert
+        pip3 install nbconvert==7.18.0
         export JEKYLL_ENV=production
         bundle exec jekyll build
     - name: Purge unused CSS 🧹
       shell: bash
       run: |
-        npm install -g purgecss
-        purgecss -c purgecss.config.js
+        npx --no-install purgecss -c purgecss.config.js
