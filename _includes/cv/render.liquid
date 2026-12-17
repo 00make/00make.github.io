@@ -1,13 +1,104 @@
 {% comment %}
-  Unified CV layout that handles both RenderCV (YAML) and JSONResume (JSON) formats
-  Localized via _data/i18n.yml and preserving RenderCV YAML section order (e.g., Summary before Experience).
+  Unified CV layout that handles both RenderCV (YAML) and JSONResume (JSON) formats,
+  localized via _data/i18n.yml and preserving RenderCV YAML section order (e.g., Summary before Experience):
+  - Renders a clearly labeled "下载 PDF 简历" button with aria-label next to the CV title.
+  - Displays location, WeChat (towardsdawn), Press Kit link, and social networks in Contact Information.
 {% endcomment %}
 {% assign t = site.data.i18n[site.lang] | default: site.data.i18n['zh-CN'] %}
 
+<style>
+  .cv-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .cv-header-row .post-title {
+    margin-bottom: 0;
+  }
+
+  .cv-pdf-btn,
+  .cv-pdf-btn span,
+  .cv-pdf-btn i {
+    color: #ffffff !important;
+  }
+
+  .cv-pdf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.25;
+    border-radius: 0.375rem;
+    background-color: var(--global-theme-color);
+    border: 1px solid var(--global-theme-color);
+    text-decoration: none !important;
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .cv-pdf-btn:hover,
+  .cv-pdf-btn:hover span,
+  .cv-pdf-btn:hover i {
+    opacity: 0.92;
+    color: #ffffff !important;
+    text-decoration: none !important;
+  }
+
+  .cv-pdf-btn:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
+  }
+
+  html[data-theme='dark'] .cv-pdf-btn,
+  html[data-theme='dark'] .cv-pdf-btn span,
+  html[data-theme='dark'] .cv-pdf-btn i,
+  html[data-theme='dark'] .cv-pdf-btn:hover,
+  html[data-theme='dark'] .cv-pdf-btn:hover span,
+  html[data-theme='dark'] .cv-pdf-btn:hover i {
+    color: #0f172a !important;
+  }
+
+  .cv-contact-table td,
+  .cv-contact-table td b {
+    color: var(--global-text-color);
+  }
+
+  .cv-contact-table td:first-child {
+    white-space: nowrap;
+    width: 1%;
+    padding-right: 1rem !important;
+  }
+
+  .cv-contact-link {
+    color: var(--global-theme-color);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .cv-contact-link:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .cv-contact-note {
+    color: var(--global-text-color-light);
+    font-size: 0.875em;
+    margin-left: 0.35rem;
+  }
+</style>
+
 <div class="post">
   <header class="post-header">
-    <h1 class="post-title">
-      {{ page.title }}
+    <div class="cv-header-row">
+      <h1 class="post-title">{{ page.title }}</h1>
       {% if page.cv_pdf %}
         <a
           {% if page.cv_pdf contains '://' %}
@@ -17,15 +108,16 @@
           {% endif %}
           target="_blank"
           rel="noopener noreferrer"
-          class="float-right"
+          class="cv-pdf-btn"
           aria-label="{{ t.cv.download_pdf | default: '下载 PDF 简历' }}"
         >
           <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+          <span>下载 PDF 简历</span>
         </a>
       {% endif %}
-    </h1>
+    </div>
     {% if page.description %}
-      <p class="post-description">{{ page.description }}</p>
+      <p class="post-description mt-2">{{ page.description }}</p>
     {% endif %}
   </header>
 
@@ -53,10 +145,10 @@
         {% assign cv = site.data.cv.cv %}
 
         <!-- Header/Contact Information -->
-        {% if cv.name or cv.label or cv.location or cv.address or cv.email or cv.phone or cv.website %}
+        {% if cv.name or cv.label or cv.location or cv.address or cv.email or cv.phone or cv.website or cv.custom_connections or cv.social_networks %}
           <div class="card mt-3 p-3">
             <h3 class="card-title font-weight-medium">{{ t.cv.contact_information }}</h3>
-            <table class="table table-cv table-sm table-borderless">
+            <table class="table table-cv table-sm table-borderless cv-contact-table">
               {% if cv.name %}
                 <tr>
                   <td class="p-1 pr-2 font-weight-bold">
@@ -108,16 +200,73 @@
                     {% if cv.address.postalCode %}{{ cv.address.postalCode }}{% endif %}
                   </td>
                 </tr>
+              {% elsif cv.location %}
+                <tr>
+                  <td class="p-1 pr-2 font-weight-bold"><b>Location</b></td>
+                  <td class="p-1 pl-2 font-weight-light">{{ cv.location }}</td>
+                </tr>
+              {% endif %}
+              {% if cv.custom_connections %}
+                {% for conn in cv.custom_connections %}
+                  {% assign conn_text = conn.placeholder | default: conn.url %}
+                  {% if conn_text contains '微信' %}
+                    {% assign wechat_id = conn_text | replace: '微信：', '' | replace: '微信:', '' | strip %}
+                    <tr>
+                      <td class="p-1 pr-2 font-weight-bold"><b>WeChat</b></td>
+                      <td class="p-1 pl-2 font-weight-light">
+                        <span>{{ wechat_id }}</span>
+                        <span class="cv-contact-note">（添加请备注机构/来意）</span>
+                      </td>
+                    </tr>
+                  {% else %}
+                    <tr>
+                      <td class="p-1 pr-2 font-weight-bold"><b>Contact</b></td>
+                      <td class="p-1 pl-2 font-weight-light">
+                        {% if conn.url %}
+                          <a href="{{ conn.url }}" class="cv-contact-link" target="_blank" rel="noopener noreferrer">{{ conn_text }}</a>
+                        {% else %}
+                          {{ conn_text }}
+                        {% endif %}
+                      </td>
+                    </tr>
+                  {% endif %}
+                {% endfor %}
               {% endif %}
               {% if cv.website %}
                 <tr>
-                  <td class="p-1 pr-2 font-weight-bold">
-                    <b>{{ t.cv.website }}</b>
-                  </td>
-                  <td class="p-1 pl-2 font-weight-light">
-                    <a href="{{ cv.website }}" target="_blank">{{ cv.website }}</a>
-                  </td>
+                  {% if cv.website contains '/press/#press-kit' %}
+                    <td class="p-1 pr-2 font-weight-bold"><b>Press Kit</b></td>
+                    <td class="p-1 pl-2 font-weight-light">
+                      <a href="{{ '/press/#press-kit' | relative_url }}" class="cv-contact-link">媒体资料包 (Press Kit)</a>
+                    </td>
+                  {% else %}
+                    <td class="p-1 pr-2 font-weight-bold"><b>{{ t.cv.website }}</b></td>
+                    <td class="p-1 pl-2 font-weight-light">
+                      <a href="{{ cv.website }}" class="cv-contact-link" target="_blank" rel="noopener noreferrer">{{ cv.website }}</a>
+                    </td>
+                  {% endif %}
                 </tr>
+              {% endif %}
+              {% if cv.social_networks %}
+                {% for net in cv.social_networks %}
+                  {% if net.network == 'GitHub' and net.username %}
+                    <tr>
+                      <td class="p-1 pr-2 font-weight-bold"><b>GitHub</b></td>
+                      <td class="p-1 pl-2 font-weight-light">
+                        <a href="https://github.com/{{ net.username }}" class="cv-contact-link" target="_blank" rel="noopener noreferrer">
+                          {{- net.username -}}
+                        </a>
+                      </td>
+                    </tr>
+                  {% elsif net.network and net.username %}
+                    <tr>
+                      <td class="p-1 pr-2 font-weight-bold">
+                        <b>{{ net.network }}</b>
+                      </td>
+                      <td class="p-1 pl-2 font-weight-light">{{ net.username }}</td>
+                    </tr>
+                  {% endif %}
+                {% endfor %}
               {% endif %}
             </table>
           </div>
@@ -270,7 +419,7 @@
                     <b>{{ t.cv.website }}</b>
                   </td>
                   <td class="p-1 pl-2 font-weight-light">
-                    <a href="{{ basics.url }}" target="_blank">{{ basics.url }}</a>
+                    <a href="{{ basics.url }}" target="_blank" rel="noopener noreferrer">{{ basics.url }}</a>
                   </td>
                 </tr>
               {% endif %}

@@ -7,6 +7,69 @@ nav: true
 nav_order: 5
 ---
 
+<style>
+  .press-top-jump {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 0.375rem;
+    background-color: var(--global-card-bg-color);
+    font-size: 0.9rem;
+  }
+
+  .press-top-jump-note {
+    color: var(--global-text-color-light);
+    margin: 0;
+  }
+
+  .press-jump-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 0.375rem;
+    border: 1px solid var(--global-theme-color);
+    color: var(--global-theme-color) !important;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .press-jump-link:hover,
+  .press-jump-link:hover span,
+  .press-jump-link:hover i {
+    background-color: var(--global-theme-color);
+    color: #ffffff !important;
+    text-decoration: none !important;
+  }
+
+  html[data-theme="dark"] .press-jump-link:hover,
+  html[data-theme="dark"] .press-jump-link:hover span,
+  html[data-theme="dark"] .press-jump-link:hover i {
+    color: #0f172a !important;
+  }
+
+  .press-jump-link:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
+  }
+</style>
+
+<div class="press-top-jump">
+  <p class="press-top-jump-note">媒体采访、播客邀约与会议主办方？可直接获取标准化简介、肖像照与微信联络方式。</p>
+  <a href="#press-kit" class="press-jump-link" aria-label="直达媒体资料包">
+    <i class="fa-solid fa-box-open" aria-hidden="true"></i>
+    <span>直达媒体资料包</span>
+  </a>
+</div>
+
 ### 🏛️ 国家级权威主流媒体报道
 
 ---

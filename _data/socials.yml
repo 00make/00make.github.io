@@ -20,7 +20,7 @@ rss_icon: true
 wechat:
   logo: fa-brands fa-weixin
   title: 微信 (towardsdawn)
-  url: https://zhangzhenyao.com/press/#press-kit
+  url: /press/#press-kit
 # Optional verified handles (uncomment when verified):
 # x_username:
 # linkedin_username:
