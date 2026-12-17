@@ -85,7 +85,7 @@ Site regression suites (`python3 -m unittest discover -s test -p 'test_*.py' -v`
 - Run `npm run lint:prettier` (Prettier with `@shopify/prettier-plugin-liquid`, `printWidth: 150`). Run `npm run format:prettier` to fix formatting.
 - Run `pre-commit run --all-files` (install with `pip install pre-commit`; run `pre-commit install` to enable local git hooks). CI enforces all hooks in `.pre-commit-config.yaml` on pull requests and pushes to `main`/`master`.
 - Run `python3 -m unittest discover -s test -p 'test_*.py' -v`, `bash test/integration_security_excludes.sh`, and `npm run test:csp` (after `bundle exec jekyll build`) to match `.github/workflows/site-tests.yml`.
-- Run `bin/check_internal_links.sh _site` after a plain `bundle exec jekyll build` (blank `baseurl`), or `bin/check_internal_links.sh` against the running Docker container, to verify internal links and assets before pushing.
+- Run `python3 bin/check_asset_hygiene.py --site _site` and `bin/check_internal_links.sh _site` after a plain `bundle exec jekyll build` (blank `baseurl`), or `bin/check_internal_links.sh` against the running Docker container, to verify static asset hygiene, internal links, and assets before pushing.
 - Keep docs aligned with v1 ownership, and keep each fact in one place — link rather than restate.
 - If you create or keep local overrides of plugin-owned files, run `bundle exec al-folio upgrade overrides audit` and commit `.al-folio-overrides.yml` after review.
 
