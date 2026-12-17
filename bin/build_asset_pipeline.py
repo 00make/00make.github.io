@@ -8,30 +8,36 @@ MEDIA = os.path.join(LIB, "evidence/sns_self_export/media")
 FRAMES = os.path.join(LIB, "evidence/frames")
 OUT = os.environ.get("STAGE2_OUT", "/Users/max/.stage2")
 
-# Whole-post ban: these Moments posts must never be published in any form.
-BANNED_POSTS = {
-    "13115959418939445327",  # 实习证明, exposes 学号
-    "13199729329019031637",  # 微信转账记录
-    "13765953714521837768",  # 私聊截图 (third-party name)
-    "13222288603235618872",  # 群聊截图 (third-party names)
-    "13375982735844380758",  # 私聊截图
-    "14883698989262770803",  # 群聊截图
-    "14676224291064648272",  # 股票/加密持仓录屏 + 已装应用列表
-    "14640901784026485323",  # 礼堂满座未成年人学生
-    "13053660164394389584",  # 营业执照
-    "13582607130138120434",  # 营业执照
-    "13870459481523097800",  # 发明专利证书, 发明人非本人
-    "14942396303284441709",  # 短信签到提醒 (time + address)
-    "13181905918145663063",  # 工行营业厅内
-    "14966168407575302770",  # 新华社权威快报 (political)
-}
-# Per-file ban: the post stays usable, these indexes do not ship.
-BANNED_FILES = {
-    "14660503463249908311_0",  # 离职证明
-    "14660503463249908311_5",  # 记账截图 单月收入
-    "14660503463249908311_8",  # 社保增员表
-    "14660503463249908311_7",  # 与他人合影的自拍, 未复核 -> 保守排除
-}
+PUBLIC_RULES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "check_claims.public.rules")
+
+
+def load_privacy_blocklists(path=PUBLIC_RULES):
+    if not os.path.isfile(path):
+        print(f"FATAL: missing public rules file {path}", file=sys.stderr)
+        sys.exit(2)
+    banned_posts, banned_files = set(), set()
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#"):
+                continue
+            parts = stripped.split("@@@")
+            if len(parts) < 3:
+                print(f"FATAL: malformed rule in {path}: {stripped}", file=sys.stderr)
+                sys.exit(2)
+            kind, value = parts[0], parts[1]
+            if kind == "PRIVACY_POST":
+                banned_posts.add(value)
+            elif kind == "PRIVACY_FILE":
+                banned_files.add(value)
+    if not banned_posts or not banned_files:
+        print(f"FATAL: empty privacy blocklists in {path}", file=sys.stderr)
+        sys.exit(2)
+    return banned_posts, banned_files
+
+
+# Whole-post and per-file bans loaded from bin/check_claims.public.rules.
+BANNED_POSTS, BANNED_FILES = load_privacy_blocklists()
 # Redaction for alt text: never name these on the site.
 ALT_DENY = ["王明玥", "王玥玥", "熊矿箭", "幺巧宇", "金成宇", "石予童", "颜昊清",
             "2017110005", "112,238", "112238", "91110108MA01JBX3"]
@@ -152,4 +158,5 @@ def main():
     print("source bytes : %.1f MB" % (tb / 1048576))
 
 
-main()
+if __name__ == "__main__":
+    main()

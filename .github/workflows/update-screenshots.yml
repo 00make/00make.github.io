@@ -97,6 +97,8 @@ jobs:
           bundle exec jekyll build --destination _screenshot_site/al-folio
 
       - name: Serve and capture 📸
+        env:
+          INPUT_SHOTS: ${{ inputs.shots }}
         run: |
           set -euo pipefail
           # Silence the access log: it emits a line per asset per page, which
@@ -109,7 +111,11 @@ jobs:
             if curl -fsS -o /dev/null http://127.0.0.1:4000/al-folio/; then break; fi
             sleep 1
           done
-          node bin/capture_screenshots.js http://127.0.0.1:4000/al-folio readme_preview ${{ inputs.shots }}
+          shots=()
+          if [ -n "${INPUT_SHOTS}" ]; then
+            read -r -a shots <<< "${INPUT_SHOTS}"
+          fi
+          node bin/capture_screenshots.js http://127.0.0.1:4000/al-folio readme_preview ${shots[@]+"${shots[@]}"}
 
       - name: Commit if changed 💾
         env:
