@@ -1,5 +1,6 @@
 {
   "scripts": {
+    "format:prettier": "prettier . --write",
     "lint:prettier": "prettier . --check",
     "lint:style-contract": "node test/style_contract.js",
     "test:csp": "node test/csp_regression.js",
