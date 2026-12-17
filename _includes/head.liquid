@@ -17,22 +17,6 @@
 <!-- Tailwind-first core styles -->
 <link rel="stylesheet" href="{{ '/assets/css/tailwind.css' | relative_url | bust_file_cache }}">
 
-{% if site.al_folio.compat.bootstrap.enabled %}
-  <!-- Optional Bootstrap compatibility layer -->
-  <link rel="stylesheet" href="{{ '/assets/css/bootstrap-compat.css' | relative_url | bust_file_cache }}">
-{% endif %}
-
-{% if page.pretty_table and site.al_folio.compat.bootstrap.enabled %}
-  <!-- Bootstrap Table -->
-  <link
-    defer
-    rel="stylesheet"
-    href="{{ site.third_party_libraries.bootstrap-table.url.css }}"
-    integrity="{{ site.third_party_libraries.bootstrap-table.integrity.css }}"
-    crossorigin="anonymous"
-  >
-{% endif %}
-
 {% if page.toc and page.toc.sidebar %}
   <!-- Tocbot -->
   <link
