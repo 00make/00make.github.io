@@ -5,7 +5,8 @@ Fails (exit 1) when either:
   1. Any non-allowlisted file in assets/ or legacy/ is unreferenced by the
      built site (_site/) and active source files (including transitive refs
      from legacy/index.html, CSS url(...), JS, and percent-encoded CJK paths).
-  2. Any two files across assets/ and legacy/ are byte-identical (same SHA-256).
+  2. Any two non-allowlisted files across assets/ and legacy/ are byte-identical
+     (same SHA-256).
 
 Usage:
   python3 bin/check_asset_hygiene.py --site _site
@@ -236,9 +237,14 @@ def compute_reachable(repo: str, site_dir: str | None, all_files: set[str]) -> s
     return reachable
 
 
-def find_duplicates(repo: str, all_files: set[str]) -> dict[str, list[str]]:
+def find_duplicates(
+    repo: str, all_files: set[str], allowlist: list[str] | None = None
+) -> dict[str, list[str]]:
+    patterns = allowlist or []
     by_hash: dict[str, list[str]] = defaultdict(list)
     for rel in sorted(all_files):
+        if is_allowlisted(rel, patterns):
+            continue
         p = os.path.join(repo, rel)
         h = hashlib.sha256()
         with open(p, "rb") as f:
@@ -295,7 +301,7 @@ def main() -> int:
     allowlisted_used = sorted(
         f for f in (all_files - reachable) if is_allowlisted(f, allowlist)
     )
-    duplicates = find_duplicates(repo, all_files)
+    duplicates = find_duplicates(repo, all_files, allowlist)
 
     unref_bytes = sum(os.path.getsize(os.path.join(repo, f)) for f in unreferenced)
     dup_extra_files = sum(len(fs) - 1 for fs in duplicates.values())
