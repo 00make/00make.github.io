@@ -18,21 +18,6 @@
 <!-- Tailwind-first core styles -->
 <link rel="stylesheet" href="{{ '/assets/css/tailwind.css' | relative_url | bust_file_cache }}">
 
-{% if site.al_folio.compat.bootstrap.enabled %}
-  <!-- Optional Bootstrap compatibility layer -->
-  <link rel="stylesheet" href="{{ '/assets/css/bootstrap-compat.css' | relative_url | bust_file_cache }}">
-{% endif %}
-
-{% if page.pretty_table and site.al_folio.compat.bootstrap.enabled %}
-  <!-- Bootstrap Table -->
-  <link
-    rel="stylesheet"
-    href="{{ site.third_party_libraries.bootstrap-table.url.css }}"
-    integrity="{{ site.third_party_libraries.bootstrap-table.integrity.css }}"
-    crossorigin="anonymous"
-  >
-{% endif %}
-
 {% if page.toc and page.toc.sidebar %}
   <!-- Tocbot -->
   <link
@@ -45,21 +30,39 @@
 
 <!-- Icons -->
 {% if site.plugins contains 'al_icons' %}
-  {% include plugins/al_icons_styles.liquid %}
+  {% capture al_icons_styles %}{% include plugins/al_icons_styles.liquid %}{% endcapture %}
+  {{ al_icons_styles | replace: '<link defer ', '<link ' }}
 {% endif %}
-<link
-  rel="stylesheet"
-  type="text/css"
-  href="{{ site.third_party_libraries.google_fonts.url.fonts }}"
->
+{% if site.third_party_libraries.google_fonts.url.fonts and site.third_party_libraries.google_fonts.url.fonts != '' %}
+  <link
+    rel="stylesheet"
+    type="text/css"
+    href="{{ site.third_party_libraries.google_fonts.url.fonts }}"
+    media="print"
+    onload="this.media='all'"
+  >
+  <noscript>
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{{ site.third_party_libraries.google_fonts.url.fonts }}"
+    >
+  </noscript>
+{% endif %}
+{% assign has_code_highlight = false %}
+{% if page.code_highlight or content contains 'class="highlight"' %}
+  {% assign has_code_highlight = true %}
+{% endif %}
 
-<!-- Code Syntax Highlighting -->
-<link
-  rel="stylesheet"
-  href="{{ '/assets/css/jekyll-pygments-themes-github.css' | relative_url | bust_file_cache }}"
-  media=""
-  id="highlight_theme_light"
->
+{% if has_code_highlight %}
+  <!-- Code Syntax Highlighting -->
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/jekyll-pygments-themes-github.css' | relative_url | bust_file_cache }}"
+    media=""
+    id="highlight_theme_light"
+  >
+{% endif %}
 
 <!-- Styles -->
 
@@ -126,12 +129,14 @@
 
 {% if site.enable_darkmode %}
   <!-- Dark Mode: minimal pre-paint bootstrap inline to prevent flicker; interactive toggle deferred -->
-  <link
-    rel="stylesheet"
-    href="{{ '/assets/css/jekyll-pygments-themes-native.css' | relative_url | bust_file_cache }}"
-    media="none"
-    id="highlight_theme_dark"
-  >
+  {% if has_code_highlight %}
+    <link
+      rel="stylesheet"
+      href="{{ '/assets/css/jekyll-pygments-themes-native.css' | relative_url | bust_file_cache }}"
+      media="none"
+      id="highlight_theme_dark"
+    >
+  {% endif %}
   <script>
     {% include theme.js %}
   </script>
