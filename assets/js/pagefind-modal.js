@@ -5,19 +5,53 @@
   const PAGEFIND_UI_CSS = "/pagefind/pagefind-ui.css";
   const PAGEFIND_THEME_CSS = "/assets/css/search/pagefind-theme.css";
 
-  const PAGEFIND_TRANSLATIONS = {
-    placeholder: "搜索演讲、荣誉、媒体、项目、博客、简历...",
-    clear_search: "清空",
-    load_more: "加载更多结果",
-    search_label: "全站搜索",
-    filters_label: "筛选",
-    zero_results: "未找到与 [SEARCH_TERM] 相关的内容",
-    many_results: "找到 [COUNT] 条与 [SEARCH_TERM] 相关的结果",
-    one_result: "找到 1 条与 [SEARCH_TERM] 相关的结果",
-    alt_search: "未找到 [SEARCH_TERM]，以下展示 [DIFFERENT_TERM] 的结果",
-    search_suggestion: "未找到 [SEARCH_TERM]，试试搜索以下关键词：",
-    searching: "正在搜索 [SEARCH_TERM]...",
+  const LOCALE_STRINGS = {
+    zh: {
+      modalTitle: "全站搜索",
+      fullPageLabel: "分类筛选页 ↗",
+      closeAria: "关闭搜索",
+      loadingStatus: "正在加载搜索索引...",
+      errorStatusHtml: '搜索索引暂未就绪，请前往 <a href="/search/">搜索页</a> 或运行构建后重试。',
+      translations: {
+        placeholder: "搜索演讲、荣誉、媒体、项目、博客、简历...",
+        clear_search: "清空",
+        load_more: "加载更多结果",
+        search_label: "全站搜索",
+        filters_label: "筛选",
+        zero_results: "未找到与 [SEARCH_TERM] 相关的内容",
+        many_results: "找到 [COUNT] 条与 [SEARCH_TERM] 相关的结果",
+        one_result: "找到 1 条与 [SEARCH_TERM] 相关的结果",
+        alt_search: "未找到 [SEARCH_TERM]，以下展示 [DIFFERENT_TERM] 的结果",
+        search_suggestion: "未找到 [SEARCH_TERM]，试试搜索以下关键词：",
+        searching: "正在搜索 [SEARCH_TERM]...",
+      },
+    },
+    en: {
+      modalTitle: "Site Search",
+      fullPageLabel: "Full Search & Filters ↗",
+      closeAria: "Close search",
+      loadingStatus: "Loading search index...",
+      errorStatusHtml: 'Search index is not ready yet. Visit the <a href="/search/">search page</a> or rebuild the site and try again.',
+      translations: {
+        placeholder: "Search talks, awards, press, projects, blog, CV...",
+        clear_search: "Clear",
+        load_more: "Load more results",
+        search_label: "Site search",
+        filters_label: "Filters",
+        zero_results: "No results found for [SEARCH_TERM]",
+        many_results: "[COUNT] results for [SEARCH_TERM]",
+        one_result: "1 result for [SEARCH_TERM]",
+        alt_search: "No results for [SEARCH_TERM]. Showing results for [DIFFERENT_TERM] instead",
+        search_suggestion: "No results for [SEARCH_TERM]. Try one of the following searches:",
+        searching: "Searching for [SEARCH_TERM]...",
+      },
+    },
   };
+
+  function getLocaleStrings() {
+    const lang = (document.documentElement.lang || "").toLowerCase();
+    return lang === "en" || lang.indexOf("en-") === 0 ? LOCALE_STRINGS.en : LOCALE_STRINGS.zh;
+  }
 
   let assetsPromise = null;
   let modalEl = null;
@@ -71,6 +105,7 @@
       return modalEl;
     }
 
+    const locale = getLocaleStrings();
     const backdrop = document.createElement("div");
     backdrop.id = "pagefind-modal";
     backdrop.className = "pagefind-modal-backdrop";
@@ -80,14 +115,22 @@
     backdrop.innerHTML =
       '<div class="pagefind-modal-dialog">' +
       '  <div class="pagefind-modal-header">' +
-      '    <h2 id="pagefind-modal-title" class="pagefind-modal-title">全站搜索</h2>' +
+      '    <h2 id="pagefind-modal-title" class="pagefind-modal-title">' +
+      locale.modalTitle +
+      "</h2>" +
       '    <div class="pagefind-modal-actions">' +
-      '      <a id="pagefind-modal-fullpage" class="pagefind-modal-fullpage-link" href="/search/">分类筛选页 ↗</a>' +
-      '      <button type="button" class="pagefind-modal-close" aria-label="关闭搜索">ESC</button>' +
+      '      <a id="pagefind-modal-fullpage" class="pagefind-modal-fullpage-link" href="/search/">' +
+      locale.fullPageLabel +
+      "</a>" +
+      '      <button type="button" class="pagefind-modal-close" aria-label="' +
+      locale.closeAria +
+      '">ESC</button>' +
       "    </div>" +
       "  </div>" +
       '  <div class="pagefind-modal-body">' +
-      '    <div id="pagefind-modal-search"><p class="pagefind-modal-status">正在加载搜索索引...</p></div>' +
+      '    <div id="pagefind-modal-search"><p class="pagefind-modal-status">' +
+      locale.loadingStatus +
+      "</p></div>" +
       "  </div>" +
       "</div>";
 
@@ -138,13 +181,14 @@
           if (container) {
             container.innerHTML = "";
           }
+          const locale = getLocaleStrings();
           new window.PagefindUI({
             element: "#pagefind-modal-search",
             showSubResults: true,
             showImages: false,
             showEmptyFilters: false,
             resetStyles: false,
-            translations: PAGEFIND_TRANSLATIONS,
+            translations: locale.translations,
           });
           pagefindInitialized = true;
         }
@@ -153,7 +197,7 @@
       .catch(function () {
         const container = backdrop.querySelector("#pagefind-modal-search");
         if (container) {
-          container.innerHTML = '<p class="pagefind-modal-status">搜索索引暂未就绪，请前往 <a href="/search/">搜索页</a> 或运行构建后重试。</p>';
+          container.innerHTML = '<p class="pagefind-modal-status">' + getLocaleStrings().errorStatusHtml + "</p>";
         }
       });
   }

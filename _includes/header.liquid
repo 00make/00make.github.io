@@ -1,11 +1,14 @@
-{% assign t = site.data.i18n[site.lang] | default: site.data.i18n['zh-CN'] %}
+{% assign page_lang = page.lang | default: site.lang %}
+{% assign t = site.data.i18n[page_lang] | default: site.data.i18n['zh-CN'] %}
 <header>
   <!-- Nav Bar -->
   <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
       {% if page.permalink != '/' %}
         <a class="navbar-brand title font-weight-lighter" href="{{ site.baseurl }}/">
-          {% if site.title == 'blank' %}
+          {% if t.nav.brand %}
+            {{- t.nav.brand -}}
+          {% elsif site.title == 'blank' %}
             {% if site.first_name %}
               <span class="font-weight-bold">
                 {{- site.first_name -}}
@@ -45,11 +48,12 @@
           {% for page in site.pages %}
             {% if page.permalink == '/' %} {% assign about_title = page.title %} {% endif %}
           {% endfor %}
+          {% assign about_label = t.nav.items['/'] | default: about_title %}
 
           <!-- About -->
           <li class="nav-item {% if page.permalink == '/' %}active{% endif %}">
             <a class="nav-link" href="{{ '/' | relative_url }}">
-              {{- about_title }}
+              {{- about_label }}
               {% if page.permalink == '/' %}
                 <span class="sr-only">{{ t.nav.current }}</span>
               {% endif %}
@@ -77,7 +81,8 @@
                     aria-haspopup="true"
                     aria-expanded="false"
                   >
-                    {{- p.title }}
+                    {% assign dropdown_default_label = p.nav_title | default: p.title %}
+                    {{- t.nav.items[p.permalink] | default: dropdown_default_label }}
                     {% if page.title == p.title or has_active_child %}
                       <span class="sr-only">{{ t.nav.current }}</span>
                     {% endif %}
@@ -107,8 +112,10 @@
                   {%- else -%}
                     {%- assign url = p.url -%}
                   {%- endif %}
+                  {% assign default_nav_label = p.nav_title | default: p.title %}
+                  {% assign nav_label = t.nav.items[url] | default: t.nav.items[p.permalink] | default: default_nav_label %}
                   <a class="nav-link" href="{{ url | relative_url }}">
-                    {{- p.title }}
+                    {{- nav_label }}
                     {% if page.url contains p.url %}
                       <span class="sr-only">{{ t.nav.current }}</span>
                     {% endif %}

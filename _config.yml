@@ -237,6 +237,7 @@ exclude:
   - _pages/repositories.md
   - _pages/teaching.md
   - purgecss.config.js
+  - pagefind.yml
   - README.md
   - gems/
   - migrations/

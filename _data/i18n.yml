@@ -97,3 +97,54 @@ zh-CN:
       dark_description: "将网站外观切换为深色模式"
       system_title: "跟随系统主题"
       system_description: "自动跟随操作系统的明暗外观设置"
+
+en:
+  dates:
+    format: "%B %d, %Y"
+    short_format: "%b %d, %Y"
+  reading_time:
+    chars_per_minute: 1200
+    prefix: ""
+    suffix: " min read"
+  nav:
+    brand: "Zhenyao Zhang"
+    toggle: "Toggle navigation"
+    current: "(current)"
+    search_title: "Search"
+    search_aria: "Open site search"
+    theme_title: "Change theme"
+    theme_aria: "Toggle light/dark theme"
+    items:
+      "/": "About"
+      "/projects/": "Projects"
+      "/talks/": "Talks"
+      "/awards/": "Awards"
+      "/press/": "Press"
+      "/cv/": "CV"
+      "/blog/": "Blog"
+      "/en/": "EN"
+  footer:
+    author: "Zhenyao Zhang"
+    text: >-
+      CEO, Linglinghou Tech<br><a href="/press/#press-kit">Press Kit</a> · <a href="/privacy/">Privacy</a> ·
+      <a href="/">About</a> · <a href="/feed.xml"><i class="fa-solid fa-rss fa-sm" aria-hidden="true"></i> RSS</a> ·
+      Built with <a href="https://jekyllrb.com/" target="_blank" rel="noopener noreferrer">Jekyll</a>
+    impressum: "Impressum"
+    last_updated: "Last updated: "
+  search:
+    placeholder: "Type to search..."
+    sections:
+      navigation: "Navigation"
+      dropdown: "More pages"
+      posts: "Developer Logs"
+      news: "News"
+      projects: "Projects"
+      socials: "Socials"
+      theme: "Theme"
+    theme:
+      light_title: "Change theme to light"
+      light_description: "Change the theme of the site to Light"
+      dark_title: "Change theme to dark"
+      dark_description: "Change the theme of the site to Dark"
+      system_title: "Use system default theme"
+      system_description: "Change the theme of the site to System Default"

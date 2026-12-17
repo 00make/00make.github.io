@@ -1,10 +1,19 @@
-{% assign t = site.data.i18n[site.lang] | default: site.data.i18n['zh-CN'] %}
+{% assign page_lang = page.lang | default: site.lang %}
+{% assign t = site.data.i18n[page_lang] | default: site.data.i18n['zh-CN'] %}
+{% capture footer_author %}
+  {%- if t.footer.author -%}
+    {{ t.footer.author }}
+  {%- else -%}
+    {{ site.first_name -}}
+    {%- if site.middle_name %} {{ site.middle_name }}{% endif -%}
+    {%- if site.last_name %} {{ site.last_name }}{% endif -%}
+  {%- endif -%}
+{% endcapture %}
+{% assign footer_text = t.footer.text | default: site.footer_text %}
 {% capture footer_contents %}
   &copy; {{ site.time | date: '%Y' }}
-  {{ site.first_name -}}
-  {%- if site.middle_name %} {{ site.middle_name }}{% endif -%}
-  {%- if site.last_name %} {{ site.last_name }}{% endif -%}
-  {%- if site.footer_text %} · {{ site.footer_text }}{% endif %}
+  {{ footer_author | strip -}}
+  {%- if footer_text %} · {{ footer_text }}{% endif %}
   {% if site.impressum_path %}
     <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">{{ t.footer.impressum }}</a>
   {% endif %}
