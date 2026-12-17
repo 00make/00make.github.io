@@ -1,0 +1,245 @@
+{% assign jump_items = page.jump_links %}
+{% if jump_items == null and include.categories %}
+  {% assign use_categories = true %}
+{% endif %}
+
+{% if jump_items or use_categories %}
+  <style>
+    .section-jump-bar {
+      position: sticky;
+      top: var(--jump-bar-top, 56px);
+      z-index: 30;
+      background-color: color-mix(in srgb, var(--global-bg-color) 94%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--global-divider-color);
+      padding: 0.625rem 0;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-jump-bar__track {
+      display: flex;
+      align-items: center;
+      gap: 0.42rem;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .section-jump-bar__track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .section-jump-bar__pill {
+      flex-shrink: 0;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.28rem 0.68rem;
+      border-radius: 9999px;
+      font-size: 0.8125rem;
+      line-height: 1.4;
+      text-decoration: none !important;
+      color: var(--global-text-color);
+      border: 1px solid var(--global-divider-color);
+      background-color: transparent;
+      transition:
+        color 0.15s ease,
+        border-color 0.15s ease,
+        background-color 0.15s ease;
+    }
+
+    .section-jump-bar__pill:hover,
+    .section-jump-bar__pill:focus-visible {
+      color: var(--global-theme-color);
+      border-color: color-mix(in srgb, var(--global-theme-color) 48%, transparent);
+      background-color: color-mix(in srgb, var(--global-theme-color) 7%, transparent);
+    }
+
+    .section-jump-bar__pill--highlight {
+      font-weight: 500;
+      color: var(--global-theme-color);
+      border-color: color-mix(in srgb, var(--global-theme-color) 48%, transparent);
+      background-color: color-mix(in srgb, var(--global-theme-color) 7%, transparent);
+    }
+
+    .section-jump-bar__pill.is-active {
+      font-weight: 500;
+      color: var(--global-theme-color);
+      border-color: color-mix(in srgb, var(--global-theme-color) 58%, transparent);
+      background-color: color-mix(in srgb, var(--global-theme-color) 12%, transparent);
+    }
+
+    .post article h2[id],
+    .post article #press-kit,
+    .projects > a[id] {
+      scroll-margin-top: calc(var(--jump-bar-top, 56px) + 4.5rem);
+    }
+
+    .projects > a[id] {
+      display: block;
+    }
+  </style>
+
+  <nav
+    class="section-jump-bar"
+    aria-label="{{ include.aria_label | default: '页面章节快速跳转' }}"
+    data-section-jump-bar
+  >
+    <div class="section-jump-bar__track">
+      {% if jump_items %}
+        {% for item in jump_items %}
+          <a
+            class="section-jump-bar__pill{% if forloop.first %} is-active{% endif %}{% if item.highlight %} section-jump-bar__pill--highlight{% endif %}"
+            href="#{{ item.id }}"
+            {% if forloop.first %}
+              aria-current="location"
+            {% endif %}
+          >
+            {{- item.label -}}
+          </a>
+        {% endfor %}
+      {% else %}
+        {% for category in include.categories %}
+          <a
+            class="section-jump-bar__pill{% if forloop.first %} is-active{% endif %}"
+            href="#{{ category }}"
+            {% if forloop.first %}
+              aria-current="location"
+            {% endif %}
+          >
+            {{- category -}}
+          </a>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      function initSectionJumpBar() {
+        var nav = document.querySelector('[data-section-jump-bar]');
+        if (!nav) return;
+
+        var track = nav.querySelector('.section-jump-bar__track');
+        var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+        if (!links.length) return;
+
+        function syncNavbarOffset() {
+          var navbar = document.getElementById('navbar');
+          if (navbar) {
+            var h = Math.round(navbar.getBoundingClientRect().height);
+            if (h > 0) {
+              document.documentElement.style.setProperty('--jump-bar-top', h + 'px');
+            }
+          }
+        }
+
+        syncNavbarOffset();
+        window.addEventListener('resize', syncNavbarOffset, { passive: true });
+
+        var targets = [];
+        links.forEach(function (link) {
+          var rawId = link.getAttribute('href').slice(1);
+          var id = rawId;
+          try {
+            id = decodeURIComponent(rawId);
+          } catch (e) {}
+          var el = document.getElementById(id);
+          if (el) {
+            targets.push({ id: id, el: el, link: link });
+          }
+        });
+
+        if (!targets.length) return;
+
+        function setActive(activeLink, scrollPill) {
+          links.forEach(function (link) {
+            var active = link === activeLink;
+            link.classList.toggle('is-active', active);
+            if (active) {
+              link.setAttribute('aria-current', 'location');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+          if (scrollPill && track && activeLink && typeof activeLink.scrollIntoView === 'function') {
+            var trackRect = track.getBoundingClientRect();
+            var pillRect = activeLink.getBoundingClientRect();
+            if (pillRect.left < trackRect.left || pillRect.right > trackRect.right) {
+              activeLink.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+            }
+          }
+        }
+
+        function updateActiveFromScroll() {
+          var navbar = document.getElementById('navbar');
+          var navH = navbar ? navbar.getBoundingClientRect().height : 56;
+          var barH = nav.getBoundingClientRect().height || 48;
+          var threshold = navH + barH + 28;
+          var current = targets[0];
+
+          for (var i = 0; i < targets.length; i++) {
+            var rect = targets[i].el.getBoundingClientRect();
+            if (rect.top <= threshold) {
+              current = targets[i];
+            } else {
+              break;
+            }
+          }
+
+          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+            current = targets[targets.length - 1];
+          }
+
+          setActive(current.link, true);
+        }
+
+        links.forEach(function (link) {
+          link.addEventListener('click', function () {
+            setActive(link, false);
+          });
+        });
+
+        var ticking = false;
+        window.addEventListener(
+          'scroll',
+          function () {
+            if (!ticking) {
+              ticking = true;
+              window.requestAnimationFrame(function () {
+                updateActiveFromScroll();
+                ticking = false;
+              });
+            }
+          },
+          { passive: true }
+        );
+
+        if (window.location.hash) {
+          var hashId = window.location.hash.slice(1);
+          try {
+            hashId = decodeURIComponent(hashId);
+          } catch (e) {}
+          var matched = targets.filter(function (t) {
+            return t.id === hashId;
+          })[0];
+          if (matched) {
+            setActive(matched.link, true);
+            return;
+          }
+        }
+
+        updateActiveFromScroll();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSectionJumpBar);
+      } else {
+        initSectionJumpBar();
+      }
+    })();
+  </script>
+{% endif %}

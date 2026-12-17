@@ -5,9 +5,19 @@ permalink: /talks/
 description: 公开技术演讲、开发者大会、高校学术报告与实战工作坊。记录从校园极客到具身智能前沿的实战思考与工程总结，提供完整课件 PDF、演讲大纲与现场记录。
 nav: true
 nav_order: 3
+jump_bar_label: 演讲分类快速跳转
+jump_links:
+  - id: featured-talks
+    label: 精选公开演讲
+  - id: conference-highlights
+    label: 大会现场掠影
+  - id: speaking-timeline
+    label: 演讲与布道年表
+  - id: evangelism-gallery
+    label: 现场布道影像
 ---
 
-### 🎙️ 精选公开演讲、技术研讨与实战工坊
+<h2 id="featured-talks">🎙️ 精选公开演讲、技术研讨与实战工坊</h2>
 
 > “论文里的机器人永远不会摔倒，摩擦力永远是线性的。但现实不是。算法可以在云端飘逸，但硬件必须在泥泞里打滚——请把手弄脏（Get your hands dirty），去感受物理世界的真实阻抗。”
 
@@ -251,7 +261,7 @@ nav_order: 3
 
 ---
 
-### 📸 开发者大会现场与演讲掠影
+<h2 id="conference-highlights">📸 开发者大会现场与演讲掠影</h2>
 
 <div class="row my-4">
   <div class="col-md-4 mb-4">
@@ -310,7 +320,7 @@ nav_order: 3
 
 ---
 
-### 📅 公开演讲与技术布道年表 (2019–2026)
+<h2 id="speaking-timeline">📅 公开演讲与技术布道年表 (2019–2026)</h2>
 
 上表为本人在影像与文字档案中**逐条可核证的 18 场次**（2019—2026），并非完整全量；平台覆盖 Google、腾讯科技、智源研究院、地瓜机器人、嘉立创、火山引擎、NVIDIA 生态、清华 MBA 具身智能俱乐部与小红书科技。线下单场规模最大为嘉立创星火大会（现场 2,000+ 工程师开发者），单场报名最快满员为模力营公开课（400+ 人）。各场次人数为**独立现场数据，非累计去重**。
 
@@ -337,7 +347,7 @@ nav_order: 3
 
 ---
 
-### 🎪 现场掠影与布道影像
+<h2 id="evangelism-gallery">🎪 现场掠影与布道影像</h2>
 
 <div class="row my-4">
   <div class="col-md-4 mb-4">
