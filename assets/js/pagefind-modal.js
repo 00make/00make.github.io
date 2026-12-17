@@ -181,6 +181,7 @@
   }
 
   function init() {
+    window.openSearchModal = openModal;
     initShortcutHint();
 
     const toggleBtn = document.getElementById("search-toggle");
