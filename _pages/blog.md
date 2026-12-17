@@ -151,7 +151,7 @@ pagination:
     <ul class="p-0 m-0">
       {% include blog_taxonomy_links.liquid items=site.display_tags base_path='/blog/tag/' icon_class='fa-solid fa-hashtag fa-sm' variant='list' %}
       {% if site.display_categories.size > 0 and site.display_tags.size > 0 %}
-        <p>&bull;</p>
+        <li aria-hidden="true">&bull;</li>
       {% endif %}
       {% include blog_taxonomy_links.liquid items=site.display_categories base_path='/blog/category/' icon_class='fa-solid fa-tag fa-sm' variant='list' %}
     </ul>
@@ -161,9 +161,6 @@ pagination:
         <li>
           <i class="fa-solid fa-calendar fa-sm"></i> <a href="{{ y | prepend: '/blog/' | append: '/' | relative_url }}">{{ y }}</a>
         </li>
-        {% unless forloop.last %}
-          <p>&bull;</p>
-        {% endunless %}
       {% endfor %}
     </ul>
     {% endif %}
@@ -429,7 +426,8 @@ pagination:
 </div>
 
   <div class="col-sm-3">
-    {% include card_image.liquid path=post.thumbnail class="card-img" picture_class="d-block h-100" style="object-fit: cover; height: 90%" sizes="(min-width: 930px) 225px, (min-width: 576px) 25vw, 95vw" alt=post.title %}
+    {% assign thumb_alt = post.thumbnail_alt | default: post.title %}
+    {% include card_image.liquid path=post.thumbnail class="card-img" picture_class="d-block h-100" style="object-fit: cover; height: 90%" sizes="(min-width: 930px) 225px, (min-width: 576px) 25vw, 95vw" alt=thumb_alt %}
   </div>
 </div>
 {% endif %}
