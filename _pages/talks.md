@@ -15,10 +15,10 @@ nav_order: 3
 
 #### 🤖 一、 具身智能与大模型软硬协同 (Embodied AI & VLA)
 
-<div class="card mb-4 shadow-sm border-left-primary">
+<div class="card mb-4 shadow-sm" style="border-left: 4px solid var(--color-blue-900);">
   <div class="card-body">
     <div class="d-flex justify-content-between align-items-center mb-2">
-      <span class="badge badge-primary">高校学术俱乐部分享</span>
+      <span class="badge inline-flex align-items-center px-2 py-1 rounded font-semibold text-white" style="background-color: var(--color-blue-900); color: var(--color-white);">高校学术俱乐部分享</span>
       <span class="text-muted small">2026 · 清华大学</span>
     </div>
     <h4 class="card-title font-weight-bold">《代码的重量——如何用一行 Python 撬动物理世界》</h4>
@@ -26,7 +26,7 @@ nav_order: 3
     <p class="card-text">
       <strong>演讲背景与摘要：</strong>面对高校顶尖机器人与 AI 开发者，深度剖析从纯数字世界（LLM / VLM）走向物理实体世界的阻抗匹配。开篇直面 2025 国际人形机器人技能大赛夺冠背后的“工程幸存者偏差”，讲述在决赛前一周为消除步态抖动连续熬夜调试、在焊锡焦味与电机过热中攻坚真机闭环的战壕经历；详解消费级单卡上优化 80 层 VLA 模型推理与 LeRobot 机械臂低延迟控制的软硬件协同方法。
     </p>
-    <div class="bg-light p-3 rounded mb-3">
+    <div class="p-3 rounded mb-3 border" style="background-color: var(--global-code-bg-color); border-color: var(--global-divider-color); color: var(--global-text-color);">
       <strong>🔥 核心观点与金句：</strong>
       <ul class="mb-0 mt-2 pl-3">
         <li><strong>第一性原理突破门槛</strong>：从在宿舍自制微米级无掩模光刻机被 CERN 关注，到具身智能开发——“昂贵的设备从来不是壁垒，对物理第一性原理的理解才是。”</li>
@@ -41,10 +41,10 @@ nav_order: 3
   </div>
 </div>
 
-<div class="card mb-4 shadow-sm border-left-success">
+<div class="card mb-4 shadow-sm" style="border-left: 4px solid var(--global-tip-block);">
   <div class="card-body">
     <div class="d-flex justify-content-between align-items-center mb-2">
-      <span class="badge badge-success">顶尖创新答辩</span>
+      <span class="badge inline-flex align-items-center px-2 py-1 rounded font-semibold text-white" style="background-color: var(--color-green-700); color: var(--color-white);">顶尖创新答辩</span>
       <span class="text-muted small">2026.03 · 具身智能创新评审</span>
     </div>
     <h4 class="card-title font-weight-bold">《打通具身智能落地的最后一公里：基于单卡的 WALL-OSS 机械臂全栈部署闭环》</h4>
@@ -52,7 +52,7 @@ nav_order: 3
     <p class="card-text">
       <strong>演讲背景与摘要：</strong>针对具身智能动辄依赖 8 卡集群与高昂算力的痛点，系统汇报团队在<strong>单张 32GB 显存消费级显卡 (RTX 5090)</strong> 上实现 80 层 VLA 大模型端到端微调与 LeRobot SO-101 真机平滑闭环的极致工程突破。现场展示抓取腕带与溜溜球任务的丝滑操作。
     </p>
-    <div class="bg-light p-3 rounded mb-3">
+    <div class="p-3 rounded mb-3 border" style="background-color: var(--global-code-bg-color); border-color: var(--global-divider-color); color: var(--global-text-color);">
       <strong>🔥 硬核技术亮点：</strong>
       <ul class="mb-0 mt-2 pl-3">
         <li><strong>拒绝机械臂抖动的数学基石</strong>：抛弃易受噪声畸变的 Min-Max 归一化，采用 <strong>q1-q99 分位数归一化</strong>；引入 OpenPI RunningStats 架构与 5000 动态 bin 算法，实现在线流式分位数估计，彻底杜绝 OOM。</li>
@@ -67,10 +67,10 @@ nav_order: 3
   </div>
 </div>
 
-<div class="card mb-4 shadow-sm border-left-info">
+<div class="card mb-4 shadow-sm" style="border-left: 4px solid var(--color-teal-600);">
   <div class="card-body">
     <div class="d-flex justify-content-between align-items-center mb-2">
-      <span class="badge badge-info">社群技术公开课</span>
+      <span class="badge inline-flex align-items-center px-2 py-1 rounded font-semibold text-white" style="background-color: color-mix(in srgb, var(--color-teal-600) 78%, #000); color: var(--color-white);">社群技术公开课</span>
       <span class="text-muted small">2026 · 开发者社群</span>
     </div>
     <h4 class="card-title font-weight-bold">《Single GPU Full Stack Embodied AI：消费级硬件上的具身智能全栈探索》</h4>
@@ -88,10 +88,10 @@ nav_order: 3
 
 #### 🛠️ 二、 开源硬件、极限压榨与工程量产 (Hardware Engineering & Maker)
 
-<div class="card mb-4 shadow-sm border-left-warning">
+<div class="card mb-4 shadow-sm" style="border-left: 4px solid var(--global-warning-block);">
   <div class="card-body">
     <div class="d-flex justify-content-between align-items-center mb-2">
-      <span class="badge badge-warning text-dark font-weight-bold">开源硬件年度盛会特邀演讲</span>
+      <span class="badge inline-flex align-items-center px-2 py-1 rounded font-semibold border" style="background-color: var(--global-warning-block-bg); color: var(--global-warning-block-text); border-color: var(--global-warning-block);">开源硬件年度盛会特邀演讲</span>
       <span class="text-muted small">2026.09 · 深圳会展中心</span>
     </div>
     <h4 class="card-title font-weight-bold">《从原型到真实应用：跨学科硬件项目的落地实践》</h4>
@@ -99,7 +99,7 @@ nav_order: 3
     <p class="card-text">
       <strong>演讲背景与摘要：</strong>在深圳会展中心 3.72:1 超宽屏主会场，面向数千名硬核硬件开发者、嵌入式工程师与创客同仁展开 15 分钟深度主题演讲。通过生动的“个人编年史”叙事，剖析一个跨学科硬件产品如何从学生时代的“玩具原型”一步步走向真实世界量产。
     </p>
-    <div class="bg-light p-3 rounded mb-3">
+    <div class="p-3 rounded mb-3 border" style="background-color: var(--global-code-bg-color); border-color: var(--global-divider-color); color: var(--global-text-color);">
       <strong>🔥 精彩故事与工程干货：</strong>
       <ul class="mb-0 mt-2 pl-3">
         <li><strong>极客起点</strong>：10 岁拆坏 DVD、16 岁用生活费在垃圾桶捡破损 iPhone 4 翻新成功；大学手搓步进电机写字机器人与 550W 高功率动力系统。</li>
@@ -114,10 +114,10 @@ nav_order: 3
   </div>
 </div>
 
-<div class="card mb-4 shadow-sm border-left-danger">
+<div class="card mb-4 shadow-sm" style="border-left: 4px solid var(--color-red-700);">
   <div class="card-body">
     <div class="d-flex justify-content-between align-items-center mb-2">
-      <span class="badge badge-danger">企业技术分享与实战工坊</span>
+      <span class="badge inline-flex align-items-center px-2 py-1 rounded font-semibold text-white" style="background-color: var(--color-red-700); color: var(--color-white);">企业技术分享与实战工坊</span>
       <span class="text-muted small">2025–2026 · 字节跳动</span>
     </div>
     <h4 class="card-title font-weight-bold">《用 Vibe Coding 与 Skill 打造具身智能 Agent：从“手搓”几千行 C++ 到一句话让机器人跳舞》</h4>
@@ -125,7 +125,7 @@ nav_order: 3
     <p class="card-text">
       <strong>演讲背景与摘要：</strong>传统机器人开发门槛极高，复杂的正逆运动学解算、ROS 环境配置、异构网络接口让大量富有创意的开发者和跨界设计师望而却步。张振尧现场展示如何借助以 Trae 为代表的现代 AI 编码助手开启 <strong>Vibe Coding</strong> 范式，通过自然语言编排 Agent Skill，将开发者从底层繁琐语法与环境报错中解放出来。
     </p>
-    <div class="bg-light p-3 rounded mb-3">
+    <div class="p-3 rounded mb-3 border" style="background-color: var(--global-code-bg-color); border-color: var(--global-divider-color); color: var(--global-text-color);">
       <strong>🔥 现场金句与实践展示：</strong>
       <ul class="mb-0 mt-2 pl-3">
         <li>“以前为了让机器人转个头，我们要面对密密麻麻的运动学方程和抓耳挠腮的编译报错；现在有了 Skill 模块与 AI Agent，<strong>我们不再是写底层的‘码农’，我们是‘导演’，机器人是听话的‘演员’</strong>。”</li>
@@ -138,10 +138,10 @@ nav_order: 3
   </div>
 </div>
 
-<div class="card mb-4 shadow-sm border-left-secondary">
+<div class="card mb-4 shadow-sm" style="border-left: 4px solid var(--color-gray-500);">
   <div class="card-body">
     <div class="d-flex justify-content-between align-items-center mb-2">
-      <span class="badge badge-secondary">生态开发者大会</span>
+      <span class="badge inline-flex align-items-center px-2 py-1 rounded font-semibold text-white" style="background-color: var(--color-gray-600); color: var(--color-white);">生态开发者大会</span>
       <span class="text-muted small">2026 · 地瓜机器人</span>
     </div>
     <h4 class="card-title font-weight-bold">《RDK 机器人操作系统与算法演进：从算力芯片到通用运动大脑》</h4>
@@ -159,10 +159,10 @@ nav_order: 3
 
 #### 💡 三、 智能体变革与黑客松路演 (AI Engineering & Hackathon)
 
-<div class="card mb-4 shadow-sm border-left-info">
+<div class="card mb-4 shadow-sm" style="border-left: 4px solid var(--color-teal-600);">
   <div class="card-body">
     <div class="d-flex justify-content-between align-items-center mb-2">
-      <span class="badge badge-info">大模型工程架构路演</span>
+      <span class="badge inline-flex align-items-center px-2 py-1 rounded font-semibold text-white" style="background-color: color-mix(in srgb, var(--color-teal-600) 78%, #000); color: var(--color-white);">大模型工程架构路演</span>
       <span class="text-muted small">2026 · 扣子 AI 开发者大赛</span>
     </div>
     <h4 class="card-title font-weight-bold">《AI Engineering Revolution：智能体驱动的工程范式跃迁》</h4>
@@ -176,10 +176,10 @@ nav_order: 3
   </div>
 </div>
 
-<div class="card mb-4 shadow-sm border-left-primary">
+<div class="card mb-4 shadow-sm" style="border-left: 4px solid var(--color-blue-900);">
   <div class="card-body">
     <div class="d-flex justify-content-between align-items-center mb-2">
-      <span class="badge badge-primary">NVIDIA 官方优秀案例项目路演</span>
+      <span class="badge inline-flex align-items-center px-2 py-1 rounded font-semibold text-white" style="background-color: var(--color-blue-900); color: var(--color-white);">NVIDIA 官方优秀案例项目路演</span>
       <span class="text-muted small">2025–2026 · 开发者大赛</span>
     </div>
     <h4 class="card-title font-weight-bold">《PCBTool AI：基于大模型微调的电路硬件设计专家智能体》</h4>
@@ -197,10 +197,10 @@ nav_order: 3
 
 #### 🎓 四、 青年创新、高校巡讲与闭门对谈 (University, Media & Industry Talks)
 
-<div class="card mb-4 shadow-sm border-left-success">
+<div class="card mb-4 shadow-sm" style="border-left: 4px solid var(--global-tip-block);">
   <div class="card-body">
     <div class="d-flex justify-content-between align-items-center mb-2">
-      <span class="badge badge-success">高校官方特邀创新讲座</span>
+      <span class="badge inline-flex align-items-center px-2 py-1 rounded font-semibold text-white" style="background-color: var(--color-green-700); color: var(--color-white);">高校官方特邀创新讲座</span>
       <span class="text-muted small">2025 · 北京化工大学</span>
     </div>
     <h4 class="card-title font-weight-bold">《从校园创客到技术创业者：一块碎屏引发的硬核探索》</h4>
@@ -208,17 +208,17 @@ nav_order: 3
     <p class="card-text">
       <strong>演讲背景与摘要：</strong>受母校邀请为机工系与工程师学院学弟学妹开展创新创业经验报告。张振尧以“一块摔碎的手机屏幕”为引子，坦诚分享如何从大一在宿舍里帮室友换屏、自学维修技术创立“新干线维修”服务 3000+ 订单、设立 100+ 勤工助学岗位，再到获得学校孵化基地支持创办零零后科技，研发“屋必安”物联网危房监测传感器助力脱贫攻坚防灾减灾，并最终跨入前沿具身智能赛道的真实蜕变历程。
     </p>
-    <div class="bg-light p-3 rounded mb-3">
+    <div class="p-3 rounded mb-3 border" style="background-color: var(--global-code-bg-color); border-color: var(--global-divider-color); color: var(--global-text-color);">
       <strong>💡 寄语青年学子：</strong>
       “动手是最好的老师。不要把年轻当成资本，而要把年轻当成试错的筹码。真正的技术创业不是站在聚光灯下讲概念，而是在宿舍台灯下、在实验室工作台前，用一行行代码和一块块电路板，去解决身边哪怕最微小的一个真实痛点。”
     </div>
   </div>
 </div>
 
-<div class="card mb-4 shadow-sm border-left-info">
+<div class="card mb-4 shadow-sm" style="border-left: 4px solid var(--color-teal-600);">
   <div class="card-body">
     <div class="d-flex justify-content-between align-items-center mb-2">
-      <span class="badge badge-info">产业高端闭门沙龙</span>
+      <span class="badge inline-flex align-items-center px-2 py-1 rounded font-semibold text-white" style="background-color: color-mix(in srgb, var(--color-teal-600) 78%, #000); color: var(--color-white);">产业高端闭门沙龙</span>
       <span class="text-muted small">2026 · 清华科技园 Luma</span>
     </div>
     <h4 class="card-title font-weight-bold">《从玩家到开发者，我为什么要给机器狗写 SDK？》</h4>
@@ -229,10 +229,10 @@ nav_order: 3
   </div>
 </div>
 
-<div class="card mb-4 shadow-sm border-left-dark">
+<div class="card mb-4 shadow-sm" style="border-left: 4px solid var(--color-gray-700);">
   <div class="card-body">
     <div class="d-flex justify-content-between align-items-center mb-2">
-      <span class="badge badge-dark">腾讯科技产业专题研讨</span>
+      <span class="badge inline-flex align-items-center px-2 py-1 rounded font-semibold text-white border" style="background-color: var(--color-gray-800); border-color: var(--global-divider-color); color: var(--color-white);">腾讯科技产业专题研讨</span>
       <span class="text-muted small">2025.05 · 腾讯科技《具身之路》</span>
     </div>
     <h4 class="card-title font-weight-bold">《桌面机器人：下一代陪伴宠物，还是下一代智商税？》</h4>
