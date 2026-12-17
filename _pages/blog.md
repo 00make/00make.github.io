@@ -33,6 +33,106 @@ pagination:
   </div>
   {% endif %}
 
+  <style>
+    .blog-year-nav {
+      border-bottom: 1px solid var(--global-divider-color);
+      padding: 0.75rem 0;
+    }
+
+    .blog-year-nav__track {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    @media (max-width: 640px) {
+      .blog-year-nav__track {
+        justify-content: flex-start;
+      }
+    }
+
+    .blog-year-nav__track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .blog-year-nav__label {
+      flex-shrink: 0;
+      white-space: nowrap;
+      font-size: 0.8125rem;
+      color: var(--global-text-color-light);
+      margin-right: 0.125rem;
+    }
+
+    .blog-year-nav__pill {
+      flex-shrink: 0;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.8125rem;
+      line-height: 1.4;
+      text-decoration: none !important;
+      color: var(--global-text-color);
+      border: 1px solid var(--global-divider-color);
+      background-color: transparent;
+      transition:
+        color 0.15s ease,
+        border-color 0.15s ease,
+        background-color 0.15s ease;
+    }
+
+    .blog-year-nav__pill:hover,
+    .blog-year-nav__pill:focus-visible {
+      color: var(--global-theme-color);
+      border-color: color-mix(in srgb, var(--global-theme-color) 48%, transparent);
+      background-color: color-mix(in srgb, var(--global-theme-color) 8%, transparent);
+    }
+
+    .blog-pagination-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem 1rem;
+      margin-top: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .blog-pagination-bar .af-pagination {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    .blog-pagination-status {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--global-text-color-light);
+      white-space: nowrap;
+    }
+  </style>
+
+{% assign seen_years = "" %}
+  <nav class="blog-year-nav" aria-label="按年份快速跳转归档">
+    <div class="blog-year-nav__track">
+      <span class="blog-year-nav__label"><i class="fa-solid fa-calendar fa-sm" aria-hidden="true"></i> 年份归档</span>
+      {% for post in site.posts %}
+        {% assign post_year = post.date | date: "%Y" %}
+        {% assign year_token = "|" | append: post_year | append: "|" %}
+        {% unless seen_years contains year_token %}
+          {% assign seen_years = seen_years | append: year_token %}
+          <a class="blog-year-nav__pill" href="{{ post_year | prepend: '/blog/' | append: '/' | relative_url }}">{{ post_year }}</a>
+        {% endunless %}
+      {% endfor %}
+    </div>
+  </nav>
+
 {% assign post_years_str = "" %}
 {% for post in site.posts %}
 {% assign post_year = post.date | date: "%Y" %}
@@ -412,7 +512,12 @@ pagination:
 </script>
 
 {% if page.pagination.enabled %}
-{% include pagination.liquid %}
+  <div class="blog-pagination-bar">
+    {% include pagination.liquid %}
+    {% if paginator.total_pages > 1 %}
+      <p class="blog-pagination-status" aria-live="polite">第 {{ paginator.page }} / {{ paginator.total_pages }} 页</p>
+    {% endif %}
+  </div>
 {% endif %}
 
 </div>

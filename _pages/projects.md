@@ -7,6 +7,8 @@ nav: true
 nav_order: 2
 display_categories: [具身智能, AI应用与智能体, 边缘智能与嵌入式, 开源生态与创业]
 horizontal: false
+jump_bar_categories: true
+jump_bar_label: 项目分类快速跳转
 ---
 
 <!-- pages/projects.md -->

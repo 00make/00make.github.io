@@ -6,6 +6,25 @@ description: 记录主流官媒、头部科技媒体、深度产业智库、科�
 nav: true
 nav_order: 5
 pagefind_filter: 媒体
+jump_bar_label: 媒体报道与资料包快速跳转
+jump_links:
+  - id: national-media
+    label: 国家级主流媒体
+  - id: tech-media
+    label: 头部科技媒体
+  - id: finance-media
+    label: 财经与行业发声
+  - id: tech-podcasts
+    label: 科技播客专访
+  - id: cctv-official-media
+    label: 央视与官方通讯社
+  - id: vertical-tech-media
+    label: 科技垂类媒体
+  - id: community-video
+    label: 社区与视频影响
+  - id: press-kit
+    label: 📦 媒体资料包 (Press Kit)
+    highlight: true
 ---
 
 <style>
@@ -71,7 +90,7 @@ pagefind_filter: 媒体
   </a>
 </div>
 
-### 🏛️ 国家级权威主流媒体报道
+<h2 id="national-media">🏛️ 国家级权威主流媒体报道</h2>
 
 ---
 
@@ -128,7 +147,7 @@ pagefind_filter: 媒体
 
 ---
 
-### 🎥 头部科技媒体深度对话与行业纵深
+<h2 id="tech-media">🎥 头部科技媒体深度对话与行业纵深</h2>
 
 ---
 
@@ -216,7 +235,7 @@ pagefind_filter: 媒体
 
 ---
 
-### 📰 财经门户技术科普与行业发声
+<h2 id="finance-media">📰 财经门户技术科普与行业发声</h2>
 
 ---
 
@@ -230,7 +249,7 @@ pagefind_filter: 媒体
 
 ---
 
-### 🎙️ 科技播客与前沿极客社群深度专访
+<h2 id="tech-podcasts">🎙️ 科技播客与前沿极客社群深度专访</h2>
 
 ---
 
@@ -260,7 +279,7 @@ pagefind_filter: 媒体
 
 ---
 
-### 🛰️ 央视系与官方通讯社现场报道 (2025–2026)
+<h2 id="cctv-official-media">🛰️ 央视系与官方通讯社现场报道 (2025–2026)</h2>
 
 > 以下条目依据本人在公开社交平台留存的一手记录（含现场照片、报道截图与主办方确认）逐条整理。凡原文页面未能由本人当场核验到稳定链接者，本页只标注出处媒体与时间，**不做链接臆造**，需要引用原文的记者可通过下方"检索指引"栏目按媒体 + 时间定位。
 
@@ -312,7 +331,7 @@ pagefind_filter: 媒体
 
 ---
 
-### 🔬 科技垂类媒体与深度内容补充 (2025–2026)
+<h2 id="vertical-tech-media">🔬 科技垂类媒体与深度内容补充 (2025–2026)</h2>
 
 ---
 
@@ -407,7 +426,7 @@ pagefind_filter: 媒体
 
 ---
 
-### 📺 开发者社区与视频内容影响力
+<h2 id="community-video">📺 开发者社区与视频内容影响力</h2>
 
 <div class="row my-4">
   <div class="col-md-6 mb-4">
