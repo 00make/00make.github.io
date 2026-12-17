@@ -6,7 +6,7 @@
  */
 
 :is([role="main"], main)
-  :is(p, li, dd, dt, td, th, blockquote, figcaption, .caption)
+  :is(p, li, dd, dt, td, th, blockquote, figcaption, .caption, .contact-note)
   a:not(.btn, .badge, .nav-link, .dropdown-item, .navbar-brand, .page-link, .af-page-link, .toc-link, .post-title, .anchor, [role="button"]) {
   text-decoration: underline;
   text-decoration-line: underline;
