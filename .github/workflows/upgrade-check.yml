@@ -54,6 +54,9 @@ jobs:
           ruby-version: "3.3"
           bundler-cache: true
 
+      - name: Run upgrade CLI integration test 🧪
+        run: bash test/integration_upgrade_cli.sh
+
       - name: Run upgrade audit 🧪
         run: bundle exec al-folio upgrade audit
 
