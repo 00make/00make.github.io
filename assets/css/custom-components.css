@@ -313,6 +313,19 @@ html[data-theme="dark"] {
 }
 
 /* Action buttons & layout utilities */
+.af-btn-outline-primary {
+  color: var(--af-primary-text);
+  border-color: var(--af-primary-accent);
+  background-color: transparent;
+}
+
+.af-btn-outline-primary:hover,
+.af-btn-outline-primary:focus {
+  color: var(--global-hover-text-color);
+  background-color: var(--af-primary-accent);
+  border-color: var(--af-primary-accent);
+}
+
 .af-btn-outline-info {
   color: var(--af-info-text);
   border-color: var(--af-info-accent);
@@ -330,6 +343,12 @@ html[data-theme="dark"] {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+.af-actions--between {
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .af-list {

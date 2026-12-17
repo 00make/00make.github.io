@@ -1,11 +1,25 @@
-{% assign t = site.data.i18n[site.lang] | default: site.data.i18n['zh-CN'] %}
+{% assign current_lang = page.lang | default: site.lang %}
+{% assign current_lang_downcase = current_lang | downcase %}
+{% if site.data.i18n[current_lang] %}
+  {% assign t = site.data.i18n[current_lang] %}
+{% elsif current_lang_downcase contains 'en' and site.data.i18n.en %}
+  {% assign t = site.data.i18n.en %}
+{% else %}
+  {% assign t = site.data.i18n['zh-CN'] %}
+{% endif %}
+{% assign is_en_locale = false %}
+{% if current_lang_downcase contains 'en' %}
+  {% assign is_en_locale = true %}
+{% endif %}
 <header>
   <!-- Nav Bar -->
   <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
       {% if page.permalink != '/' %}
         <a class="navbar-brand title font-weight-lighter" href="{{ site.baseurl }}/">
-          {% if site.title == 'blank' %}
+          {% if t.site.brand %}
+            {{- t.site.brand -}}
+          {% elsif site.title == 'blank' %}
             {% if site.first_name %}
               <span class="font-weight-bold">
                 {{- site.first_name -}}
@@ -42,14 +56,15 @@
 
       <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav">
         <ul class="navbar-nav navbar-menu-list flex-nowrap">
-          {% for page in site.pages %}
-            {% if page.permalink == '/' %} {% assign about_title = page.title %} {% endif %}
+          {% for p_about in site.pages %}
+            {% if p_about.permalink == '/' %} {% assign about_title = p_about.title %} {% endif %}
           {% endfor %}
+          {% assign about_nav_title = t.nav.links['/'] | default: about_title %}
 
           <!-- About -->
           <li class="nav-item {% if page.permalink == '/' %}active{% endif %}">
             <a class="nav-link" href="{{ '/' | relative_url }}">
-              {{- about_title }}
+              {{- about_nav_title }}
               {% if page.permalink == '/' %}
                 <span class="sr-only">{{ t.nav.current }}</span>
               {% endif %}
@@ -97,8 +112,20 @@
                     {% endfor %}
                   </div>
                 </li>
+              {% elsif is_en_locale and p.permalink == '/en/' %}
+                <li class="nav-item">
+                  <a
+                    class="nav-link"
+                    href="{{ '/' | relative_url }}"
+                    aria-label="{{ t.nav.lang_switch_aria }}"
+                    title="{{ t.nav.lang_switch_aria }}"
+                  >
+                    {{- t.nav.lang_switch_label -}}
+                  </a>
+                </li>
               {% else %}
                 {% assign parent_link = p.permalink | remove: 'index.html' %}
+                {% assign p_nav_title = t.nav.links[parent_link] | default: t.nav.links[p.permalink] | default: p.title %}
                 <li class="nav-item {% if page.url contains parent_link %}active{% endif %}">
                   {%- if p.permalink contains '://' -%}
                     {%- assign url = p.permalink -%}
@@ -108,7 +135,7 @@
                     {%- assign url = p.url -%}
                   {%- endif %}
                   <a class="nav-link" href="{{ url | relative_url }}">
-                    {{- p.title }}
+                    {{- p_nav_title }}
                     {% if page.url contains p.url %}
                       <span class="sr-only">{{ t.nav.current }}</span>
                     {% endif %}
@@ -120,7 +147,34 @@
           {% if site.pagefind_search or site.search_enabled %}
             <!-- Search -->
             <li class="nav-item">
-              <button id="search-toggle" type="button" title="{{ t.nav.search_title }}" aria-label="{{ t.nav.search_aria }}">
+              <button
+                id="search-toggle"
+                type="button"
+                title="{{ t.nav.search_title }}"
+                aria-label="{{ t.nav.search_aria }}"
+                {% if t.search.modal %}
+                  data-modal-title="{{ t.search.modal.title | escape }}"
+                  data-modal-fullpage="{{ t.search.modal.fullpage_label | escape }}"
+                  data-modal-close-aria="{{ t.search.modal.close_aria | escape }}"
+                  data-modal-loading="{{ t.search.modal.loading | escape }}"
+                  data-modal-unavailable-prefix="{{ t.search.modal.unavailable_prefix | escape }}"
+                  data-modal-unavailable-link="{{ t.search.modal.unavailable_link | escape }}"
+                  data-modal-unavailable-suffix="{{ t.search.modal.unavailable_suffix | escape }}"
+                {% endif %}
+                {% if t.search.pagefind %}
+                  data-pf-placeholder="{{ t.search.pagefind.placeholder | escape }}"
+                  data-pf-clear-search="{{ t.search.pagefind.clear_search | escape }}"
+                  data-pf-load-more="{{ t.search.pagefind.load_more | escape }}"
+                  data-pf-search-label="{{ t.search.pagefind.search_label | escape }}"
+                  data-pf-filters-label="{{ t.search.pagefind.filters_label | escape }}"
+                  data-pf-zero-results="{{ t.search.pagefind.zero_results | escape }}"
+                  data-pf-many-results="{{ t.search.pagefind.many_results | escape }}"
+                  data-pf-one-result="{{ t.search.pagefind.one_result | escape }}"
+                  data-pf-alt-search="{{ t.search.pagefind.alt_search | escape }}"
+                  data-pf-search-suggestion="{{ t.search.pagefind.search_suggestion | escape }}"
+                  data-pf-searching="{{ t.search.pagefind.searching | escape }}"
+                {% endif %}
+              >
                 <span class="sr-only">{{ t.nav.search_aria }} </span>
                 <span class="nav-link"
                   ><span id="search-shortcut-hint">ctrl k</span> <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i

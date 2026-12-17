@@ -5,7 +5,17 @@
   const PAGEFIND_UI_CSS = "/pagefind/pagefind-ui.css";
   const PAGEFIND_THEME_CSS = "/assets/css/search/pagefind-theme.css";
 
-  const PAGEFIND_TRANSLATIONS = {
+  const DEFAULT_MODAL_COPY = {
+    title: "全站搜索",
+    fullpage: "分类筛选页 ↗",
+    closeAria: "关闭搜索",
+    loading: "正在加载搜索索引...",
+    unavailablePrefix: "搜索索引暂未就绪，请前往 ",
+    unavailableLink: "搜索页",
+    unavailableSuffix: " 或运行构建后重试。",
+  };
+
+  const DEFAULT_PAGEFIND_TRANSLATIONS = {
     placeholder: "搜索演讲、荣誉、媒体、项目、博客、简历...",
     clear_search: "清空",
     load_more: "加载更多结果",
@@ -18,6 +28,35 @@
     search_suggestion: "未找到 [SEARCH_TERM]，试试搜索以下关键词：",
     searching: "正在搜索 [SEARCH_TERM]...",
   };
+
+  function getSearchStrings() {
+    const toggleBtn = document.getElementById("search-toggle");
+    const ds = toggleBtn ? toggleBtn.dataset : {};
+    return {
+      modal: {
+        title: ds.modalTitle || DEFAULT_MODAL_COPY.title,
+        fullpage: ds.modalFullpage || DEFAULT_MODAL_COPY.fullpage,
+        closeAria: ds.modalCloseAria || DEFAULT_MODAL_COPY.closeAria,
+        loading: ds.modalLoading || DEFAULT_MODAL_COPY.loading,
+        unavailablePrefix: ds.modalUnavailablePrefix || DEFAULT_MODAL_COPY.unavailablePrefix,
+        unavailableLink: ds.modalUnavailableLink || DEFAULT_MODAL_COPY.unavailableLink,
+        unavailableSuffix: ds.modalUnavailableSuffix || DEFAULT_MODAL_COPY.unavailableSuffix,
+      },
+      pagefind: {
+        placeholder: ds.pfPlaceholder || DEFAULT_PAGEFIND_TRANSLATIONS.placeholder,
+        clear_search: ds.pfClearSearch || DEFAULT_PAGEFIND_TRANSLATIONS.clear_search,
+        load_more: ds.pfLoadMore || DEFAULT_PAGEFIND_TRANSLATIONS.load_more,
+        search_label: ds.pfSearchLabel || DEFAULT_PAGEFIND_TRANSLATIONS.search_label,
+        filters_label: ds.pfFiltersLabel || DEFAULT_PAGEFIND_TRANSLATIONS.filters_label,
+        zero_results: ds.pfZeroResults || DEFAULT_PAGEFIND_TRANSLATIONS.zero_results,
+        many_results: ds.pfManyResults || DEFAULT_PAGEFIND_TRANSLATIONS.many_results,
+        one_result: ds.pfOneResult || DEFAULT_PAGEFIND_TRANSLATIONS.one_result,
+        alt_search: ds.pfAltSearch || DEFAULT_PAGEFIND_TRANSLATIONS.alt_search,
+        search_suggestion: ds.pfSearchSuggestion || DEFAULT_PAGEFIND_TRANSLATIONS.search_suggestion,
+        searching: ds.pfSearching || DEFAULT_PAGEFIND_TRANSLATIONS.searching,
+      },
+    };
+  }
 
   let assetsPromise = null;
   let modalEl = null;
@@ -71,6 +110,7 @@
       return modalEl;
     }
 
+    const strings = getSearchStrings();
     const backdrop = document.createElement("div");
     backdrop.id = "pagefind-modal";
     backdrop.className = "pagefind-modal-backdrop";
@@ -80,16 +120,33 @@
     backdrop.innerHTML =
       '<div class="pagefind-modal-dialog">' +
       '  <div class="pagefind-modal-header">' +
-      '    <h2 id="pagefind-modal-title" class="pagefind-modal-title">全站搜索</h2>' +
+      '    <h2 id="pagefind-modal-title" class="pagefind-modal-title"></h2>' +
       '    <div class="pagefind-modal-actions">' +
-      '      <a id="pagefind-modal-fullpage" class="pagefind-modal-fullpage-link" href="/search/">分类筛选页 ↗</a>' +
-      '      <button type="button" class="pagefind-modal-close" aria-label="关闭搜索">ESC</button>' +
+      '      <a id="pagefind-modal-fullpage" class="pagefind-modal-fullpage-link" href="/search/"></a>' +
+      '      <button type="button" class="pagefind-modal-close">ESC</button>' +
       "    </div>" +
       "  </div>" +
       '  <div class="pagefind-modal-body">' +
-      '    <div id="pagefind-modal-search"><p class="pagefind-modal-status">正在加载搜索索引...</p></div>' +
+      '    <div id="pagefind-modal-search"><p class="pagefind-modal-status"></p></div>' +
       "  </div>" +
       "</div>";
+
+    const titleEl = backdrop.querySelector("#pagefind-modal-title");
+    if (titleEl) {
+      titleEl.textContent = strings.modal.title;
+    }
+    const fullPageLink = backdrop.querySelector("#pagefind-modal-fullpage");
+    if (fullPageLink) {
+      fullPageLink.textContent = strings.modal.fullpage;
+    }
+    const closeBtn = backdrop.querySelector(".pagefind-modal-close");
+    if (closeBtn) {
+      closeBtn.setAttribute("aria-label", strings.modal.closeAria);
+    }
+    const statusEl = backdrop.querySelector(".pagefind-modal-status");
+    if (statusEl) {
+      statusEl.textContent = strings.modal.loading;
+    }
 
     backdrop.addEventListener("click", function (event) {
       if (event.target === backdrop) {
@@ -97,12 +154,10 @@
       }
     });
 
-    const closeBtn = backdrop.querySelector(".pagefind-modal-close");
     if (closeBtn) {
       closeBtn.addEventListener("click", closeModal);
     }
 
-    const fullPageLink = backdrop.querySelector("#pagefind-modal-fullpage");
     if (fullPageLink) {
       fullPageLink.addEventListener("click", function () {
         const input = backdrop.querySelector(".pagefind-ui__search-input");
@@ -127,6 +182,7 @@
 
   function openModal() {
     lastFocusedEl = document.activeElement;
+    const strings = getSearchStrings();
     const backdrop = ensureModalElement();
     backdrop.classList.add("is-open");
     document.body.style.overflow = "hidden";
@@ -144,7 +200,7 @@
             showImages: false,
             showEmptyFilters: false,
             resetStyles: false,
-            translations: PAGEFIND_TRANSLATIONS,
+            translations: strings.pagefind,
           });
           pagefindInitialized = true;
         }
@@ -153,7 +209,16 @@
       .catch(function () {
         const container = backdrop.querySelector("#pagefind-modal-search");
         if (container) {
-          container.innerHTML = '<p class="pagefind-modal-status">搜索索引暂未就绪，请前往 <a href="/search/">搜索页</a> 或运行构建后重试。</p>';
+          container.innerHTML = "";
+          const status = document.createElement("p");
+          status.className = "pagefind-modal-status";
+          status.appendChild(document.createTextNode(strings.modal.unavailablePrefix));
+          const link = document.createElement("a");
+          link.href = "/search/";
+          link.textContent = strings.modal.unavailableLink;
+          status.appendChild(link);
+          status.appendChild(document.createTextNode(strings.modal.unavailableSuffix));
+          container.appendChild(status);
         }
       });
   }

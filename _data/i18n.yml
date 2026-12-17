@@ -97,3 +97,57 @@ zh-CN:
       dark_description: "将网站外观切换为深色模式"
       system_title: "跟随系统主题"
       system_description: "自动跟随操作系统的明暗外观设置"
+
+en:
+  site:
+    brand: "Zhenyao Zhang"
+    author_name: "Zhenyao Zhang"
+  dates:
+    format: "%B %-d, %Y"
+    short_format: "%b %-d, %Y"
+  nav:
+    toggle: "Toggle navigation"
+    current: "(current)"
+    search_title: "Search"
+    search_aria: "Open site search"
+    theme_title: "Change theme"
+    theme_aria: "Toggle light and dark theme"
+    lang_switch_label: "EN / 中文"
+    lang_switch_aria: "Switch to Chinese homepage"
+    links:
+      /: "About"
+      /projects/: "Projects"
+      /talks/: "Talks"
+      /awards/: "Awards"
+      /press/: "Press"
+      /cv/: "CV"
+      /blog/: "Blog"
+  footer:
+    impressum: "Impressum"
+    last_updated: "Last updated: "
+    text: >-
+      CEO, Linglinghou Tech<br>Media &amp; inquiries:
+      <a href="/press/#press-kit">Press Kit</a> · <a href="/privacy/">Privacy</a> · <a href="/">中文首页</a> ·
+      <a href="/feed.xml"><i class="fa-solid fa-rss fa-sm" aria-hidden="true"></i> RSS</a> · Built with
+      <a href="https://jekyllrb.com/" target="_blank" rel="noopener noreferrer">Jekyll</a>
+  search:
+    modal:
+      title: "Site Search"
+      fullpage_label: "Filter by category ↗"
+      close_aria: "Close search"
+      loading: "Loading search index..."
+      unavailable_prefix: "Search index is not ready yet. Visit the "
+      unavailable_link: "search page"
+      unavailable_suffix: " or rebuild the site and try again."
+    pagefind:
+      placeholder: "Search talks, awards, press, projects, blog, CV, English overview..."
+      clear_search: "Clear"
+      load_more: "Load more results"
+      search_label: "Site search"
+      filters_label: "Filters"
+      zero_results: "No results found for [SEARCH_TERM]"
+      many_results: "[COUNT] results for [SEARCH_TERM]"
+      one_result: "1 result for [SEARCH_TERM]"
+      alt_search: "No results for [SEARCH_TERM]. Showing results for [DIFFERENT_TERM] instead"
+      search_suggestion: "No results for [SEARCH_TERM]. Try one of the following searches:"
+      searching: "Searching for [SEARCH_TERM]..."
