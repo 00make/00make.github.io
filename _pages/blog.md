@@ -179,7 +179,7 @@ pagination:
 </div>
 
   <div class="col-sm-3">
-    <img class="card-img" src="{{ post.thumbnail | relative_url }}" style="object-fit: cover; height: 90%" alt="image">
+    {% include card_image.liquid path=post.thumbnail class="card-img" picture_class="d-block h-100" style="object-fit: cover; height: 90%" sizes="(min-width: 930px) 225px, (min-width: 576px) 25vw, 95vw" alt=post.title %}
   </div>
 </div>
 {% endif %}
