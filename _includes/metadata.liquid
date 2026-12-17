@@ -16,10 +16,13 @@
 
 {% capture author_name %}{{ site.first_name }}{% if site.middle_name %} {{ site.middle_name }}{% endif %} {{ site.last_name }}{% endcapture %}
 
+{% assign page_lang = page.lang | default: site.lang %}
+
 <!-- Standard metadata -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta http-equiv="content-language" content="{{ page_lang }}">
 <title>
   {% if site.title == 'blank' %}
     {% capture title %}{{ author_name }}{% endcapture %}
@@ -68,7 +71,7 @@
     {% endif %}
     <meta property="og:image" content="{{ og_image_url }}">
   {% endif %}
-  <meta property="og:locale" content="{{ site.lang }}">
+  <meta property="og:locale" content="{{ page_lang }}">
 
   <!-- Twitter card -->
   <meta name="twitter:card" content="summary">
@@ -251,6 +254,7 @@
         {% if sameaslinks != blank %}
         "sameAs": {{ sameaslinks | jsonify }},
         {% endif %}
+        "inLanguage": {{ page_lang | jsonify }},
         "name": {{ author_name | strip | jsonify }},
         "@context": "https://schema.org"
     }

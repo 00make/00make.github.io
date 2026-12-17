@@ -82,9 +82,18 @@ pagination:
                       {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
                     {% endif %}
                     {% assign year = post.date | date: "%Y" %}
+                    {% assign post_lang = post.lang | default: 'zh' | downcase %}
+                    {% if post_lang contains 'en' %}
+                      {% assign post_lang_label = 'EN' %}
+                      {% assign post_lang_badge_class = 'badge badge-primary' %}
+                    {% else %}
+                      {% assign post_lang_label = '中文' %}
+                      {% assign post_lang_badge_class = 'badge badge-secondary' %}
+                    {% endif %}
 
                     <p class="post-meta">
-                      {{ read_time }} min read &nbsp; &middot; &nbsp;
+                      <span class="{{ post_lang_badge_class }} mr-1">{{ post_lang_label }}</span>
+                      约 {{ read_time }} 分钟阅读 &nbsp; &middot; &nbsp;
                       <a href="{{ year | prepend: '/blog/' | relative_url }}">
                         <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
                     </p>
@@ -119,6 +128,14 @@ pagination:
     {% assign year = post.date | date: "%Y" %}
     {% assign tags = post.tags | join: "" %}
     {% assign categories = post.categories | join: "" %}
+    {% assign post_lang = post.lang | default: 'zh' | downcase %}
+    {% if post_lang contains 'en' %}
+      {% assign post_lang_label = 'EN' %}
+      {% assign post_lang_badge_class = 'badge badge-primary' %}
+    {% else %}
+      {% assign post_lang_label = '中文' %}
+      {% assign post_lang_badge_class = 'badge badge-secondary' %}
+    {% endif %}
 
     <li>
 
@@ -141,8 +158,9 @@ pagination:
       </h3>
       <p>{{ post.description }}</p>
       <p class="post-meta">
-        {{ read_time }} min read &nbsp; &middot; &nbsp;
-        {{ post.date | date: '%B %d, %Y' }}
+        <span class="{{ post_lang_badge_class }} mr-1">{{ post_lang_label }}</span>
+        约 {{ read_time }} 分钟阅读 &nbsp; &middot; &nbsp;
+        {{ post.date | date: '%Y年%m月%d日' }}
         {% if post.external_source %}
         &nbsp; &middot; &nbsp; {{ post.external_source }}
         {% endif %}
