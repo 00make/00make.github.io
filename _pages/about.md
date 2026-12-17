@@ -17,6 +17,20 @@ profile:
 selected_papers: false
 social: true
 
+hero_ctas:
+  - label: 项目作品
+    url: /projects/
+    icon: fa-solid fa-code
+  - label: 技术演讲
+    url: /talks/
+    icon: fa-solid fa-microphone
+  - label: 媒体资料包
+    url: /press/#press-kit
+    icon: fa-solid fa-newspaper
+  - label: 个人简历
+    url: /cv/
+    icon: fa-solid fa-file-lines
+
 announcements:
   enabled: true
   scrollable: true
@@ -34,28 +48,35 @@ latest_posts:
 ## ⚡ 核心数据与关键成果
 
 <div class="row text-center my-4">
-  <div class="col-6 col-md-3 mb-3">
+  <div class="col-6 mb-3">
     <div class="card h-100 shadow-sm p-3">
-      <h2 class="text-primary font-weight-bold mb-1">3 项</h2>
-      <small class="text-muted">顶级黑客松 / 机器人大赛冠军</small>
+      <h2 class="af-metric-value af-metric-value--primary mb-1">3 项</h2>
+      <small class="af-muted">顶级黑客松 / 机器人大赛冠军</small>
     </div>
   </div>
-  <div class="col-6 col-md-3 mb-3">
+  <div class="col-6 mb-3">
+    <a
+      href="https://space.bilibili.com/450924546"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="card h-100 shadow-sm p-3 d-block hoverable"
+      style="text-decoration: none; color: inherit"
+      aria-label="访问 B站 超级无敌麻辣串 个人主页（新标签页打开）"
+    >
+      <h2 class="af-metric-value af-metric-value--primary mb-1">200万+</h2>
+      <small class="af-muted">B站科技内容播放量 (校园星UP)</small>
+    </a>
+  </div>
+  <div class="col-6 mb-3">
     <div class="card h-100 shadow-sm p-3">
-      <h2 class="text-primary font-weight-bold mb-1">200万+</h2>
-      <small class="text-muted">B站科技内容播放量 (校园星UP)</small>
+      <h2 class="af-metric-value af-metric-value--primary mb-1">RTX 5090</h2>
+      <small class="af-muted">单卡跑通 80层 VLA 模型真机闭环</small>
     </div>
   </div>
-  <div class="col-6 col-md-3 mb-3">
+  <div class="col-6 mb-3">
     <div class="card h-100 shadow-sm p-3">
-      <h2 class="text-primary font-weight-bold mb-1">RTX 5090</h2>
-      <small class="text-muted">单卡跑通 80层 VLA 模型真机闭环</small>
-    </div>
-  </div>
-  <div class="col-6 col-md-3 mb-3">
-    <div class="card h-100 shadow-sm p-3">
-      <h2 class="text-primary font-weight-bold mb-1">500+ 台</h2>
-      <small class="text-muted">端侧离线语音与硬件量产交付</small>
+      <h2 class="af-metric-value af-metric-value--primary mb-1">500+ 台</h2>
+      <small class="af-muted">端侧离线语音与硬件量产交付</small>
     </div>
   </div>
 </div>
@@ -63,6 +84,8 @@ latest_posts:
 ---
 
 ## 🗓️ 2018–2026 关键节点速览
+
+<div class="table-responsive" markdown="1">
 
 | 年份 | 关键节点                                                                                                                                                                                                                                                                     |
 | :--- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -76,33 +99,42 @@ latest_posts:
 | 2025 | 获 **2025 NVIDIA Hackathon 年度总决赛冠军**、亚马逊开发者峰会现场挑战赛冠军；作为清华大学紫荆战队成员参加 2025 国际人形机器人技能大赛（上海张江），取得 1 项赛会纪录 · 3 项冠军 · 4 项亚军；成立机器人租赁与二次开发业务，接受新京报贝壳财经、镜相工作室等一线产业调研采访   |
 | 2026 | 单张 32GB 消费级显卡跑通 80 层 VLA 模型全链路微调与真机闭环并开源 8,199 帧遥操作数据集；"吹了么"具身理容机械臂获小红书首届黑客松硬件赛道三等奖并亮相 WAIC 2026；担任中国首届"探月计划 · Physical AI 黑客松"赛事主理人与决赛评委；在深圳会展中心完成嘉立创星火大会主题演讲    |
 
+</div>
+
 ---
 
 ## 📊 补充量化坐标
 
 <div class="row text-center my-4">
   <div class="col-6 col-md-3 mb-3">
+    <a
+      href="https://huggingface.co/00make"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="card h-100 shadow-sm p-3 d-block hoverable"
+      style="text-decoration: none; color: inherit"
+      aria-label="访问 HuggingFace 00make 开源主页（新标签页打开）"
+    >
+      <h2 class="af-metric-value af-metric-value--success mb-1">8,199 帧</h2>
+      <small class="af-muted">HuggingFace 公开遥操作物理轨迹数据集</small>
+    </a>
+  </div>
+  <div class="col-6 col-md-3 mb-3">
     <div class="card h-100 shadow-sm p-3">
-      <h2 class="text-success font-weight-bold mb-1">8,199 帧</h2>
-      <small class="text-muted">HuggingFace 公开遥操作物理轨迹数据集</small>
+      <h2 class="af-metric-value af-metric-value--success mb-1">18 场次</h2>
+      <small class="af-muted">2019–2026 可核证公开演讲与技术布道</small>
     </div>
   </div>
   <div class="col-6 col-md-3 mb-3">
     <div class="card h-100 shadow-sm p-3">
-      <h2 class="text-success font-weight-bold mb-1">18 场次</h2>
-      <small class="text-muted">2019–2026 可核证公开演讲与技术布道</small>
+      <h2 class="af-metric-value af-metric-value--success mb-1">48 小时</h2>
+      <small class="af-muted">软硬件一体具身机器人从零到一极限交付</small>
     </div>
   </div>
   <div class="col-6 col-md-3 mb-3">
     <div class="card h-100 shadow-sm p-3">
-      <h2 class="text-success font-weight-bold mb-1">48 小时</h2>
-      <small class="text-muted">软硬件一体具身机器人从零到一极限交付</small>
-    </div>
-  </div>
-  <div class="col-6 col-md-3 mb-3">
-    <div class="card h-100 shadow-sm p-3">
-      <h2 class="text-success font-weight-bold mb-1">200 位 / 50 支</h2>
-      <small class="text-muted">首届 Physical AI 黑客松 参赛开发者与战队规模</small>
+      <h2 class="af-metric-value af-metric-value--success mb-1">200 位 / 50 支</h2>
+      <small class="af-muted">首届 Physical AI 黑客松 参赛开发者与战队规模</small>
     </div>
   </div>
 </div>
@@ -154,4 +186,4 @@ latest_posts:
 
 ---
 
-<small class="text-muted">💡 欢迎访问 <a href="/legacy/" target="_blank">2020旧版归档</a>，查阅大学创客时期的历史作品、早期大创与竞赛足迹。</small>
+<small class="af-muted">💡 欢迎访问 <a href="/legacy/" target="_blank">2020旧版归档</a>，查阅大学创客时期的历史作品、早期大创与竞赛足迹。</small>

@@ -2,7 +2,7 @@
 layout: page
 title: PCBTool AI — 基于 NVIDIA NIM 的电路设计智能体
 description: 运行于 NVIDIA NIM 微服务架构的 RAG 驱动电路设计智能体。入选英伟达展台优秀案例展示，并签署正式官方展示授权。
-img: assets/img/awards/英伟达展台优秀案例展示.jpg
+img: assets/img/awards/nvidia_booth_showcase.jpg
 importance: 4
 category: AI应用与智能体
 related_publications: false

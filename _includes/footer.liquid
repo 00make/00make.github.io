@@ -1,0 +1,36 @@
+{% assign t = site.data.i18n[site.lang] | default: site.data.i18n['zh-CN'] %}
+{% capture footer_contents %}
+  &copy; {{ site.time | date: '%Y' }}
+  {{ site.first_name -}}
+  {%- if site.middle_name %} {{ site.middle_name }}{% endif -%}
+  {%- if site.last_name %} {{ site.last_name }}{% endif -%}
+  {%- if site.footer_text %} · {{ site.footer_text }}{% endif %}
+  {% if site.impressum_path %}
+    <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">{{ t.footer.impressum }}</a>
+  {% endif %}
+  {% if site.last_updated %}
+    {{ t.footer.last_updated }}{{ 'now' | date: t.dates.format }}
+  {% endif %}
+{% endcapture %}
+
+{% if site.footer_fixed %}
+  <footer class="fixed-bottom" role="contentinfo">
+    <div class="container mt-0">
+      {{ footer_contents }}
+    </div>
+  </footer>
+{% else %}
+  <footer class="sticky-bottom mt-5" role="contentinfo">
+    {% if site.newsletter.enabled %}
+      {% if site.plugins contains 'al_newsletter' %}
+        {% include plugins/al_newsletter_form_center.liquid %}
+      {% else %}
+        {% include newsletter.liquid %}
+      {% endif %}
+    {% endif %}
+
+    <div class="container">
+      {{ footer_contents }}
+    </div>
+  </footer>
+{% endif %}
