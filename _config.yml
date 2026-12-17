@@ -475,6 +475,7 @@ imagemagick:
   input_directories:
     - assets/img/
     - assets/proof/
+    - legacy/img/portfolio/
   input_formats:
     - ".jpg"
     - ".jpeg"

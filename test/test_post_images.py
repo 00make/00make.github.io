@@ -59,6 +59,7 @@ class TestPostImagesPipeline(unittest.TestCase):
 
         self.assertIn("assets/img/", input_dirs)
         self.assertIn("assets/proof/", input_dirs)
+        self.assertIn("legacy/img/portfolio/", input_dirs)
 
     def test_posts_contain_no_raw_undimensioned_img_tags(self) -> None:
         posts = sorted(glob.glob(os.path.join(POSTS_DIR, "*.md")))
@@ -116,6 +117,7 @@ class TestPostImagesPipeline(unittest.TestCase):
         all_files = {
             "assets/img/journal/028-2026-award_14929153526942339703-0.jpg",
             "assets/proof/007-2026-award_14929153526942339703-0.jpg",
+            "legacy/img/portfolio/ACM-2.png",
         }
         for width in (480, 800, 1400):
             resolved_img = mod.resolve_ref(
@@ -135,6 +137,15 @@ class TestPostImagesPipeline(unittest.TestCase):
             self.assertEqual(
                 resolved_proof,
                 "assets/proof/007-2026-award_14929153526942339703-0.jpg",
+            )
+            resolved_legacy = mod.resolve_ref(
+                "awards/index.html",
+                f"/legacy/img/portfolio/ACM-2-{width}.webp",
+                all_files,
+            )
+            self.assertEqual(
+                resolved_legacy,
+                "legacy/img/portfolio/ACM-2.png",
             )
 
 
