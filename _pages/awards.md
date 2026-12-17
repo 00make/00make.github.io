@@ -5,9 +5,27 @@ permalink: /awards/
 description: 记录从大学极客创客时期到具身智能前沿探索的全量大赛荣誉、科技竞赛奖项、高新企业资质、知识产权与官方认证。
 nav: true
 nav_order: 4
+jump_bar_label: 荣誉分类快速跳转
+jump_links:
+  - id: international-national
+    label: 国际与国家级大赛
+  - id: robotics-tech
+    label: 机器人与科技竞赛
+  - id: entrepreneurship-qualifications
+    label: 创新创业与资质
+  - id: software-copyrights
+    label: 软件著作权
+  - id: youth-role-models
+    label: 青年榜样与认证
+  - id: recent-event-gallery
+    label: 2025–2026 现场影像
+  - id: event-judging
+    label: 赛事主理与评审
+  - id: campus-gallery
+    label: 校园竞赛影像
 ---
 
-### 🏆 国际与国家级顶级大赛 (2025–2026)
+<h2 id="international-national">🏆 国际与国家级顶级大赛 (2025–2026)</h2>
 
 <div class="row my-4">
   <div class="col-md-6 mb-4">
@@ -145,7 +163,7 @@ nav_order: 4
 
 ---
 
-### 🤖 机器人、创客与硬核科技竞赛 (2018–2021)
+<h2 id="robotics-tech">🤖 机器人、创客与硬核科技竞赛 (2018–2021)</h2>
 
 <div class="row my-4">
   <div class="col-md-4 mb-4">
@@ -305,7 +323,7 @@ nav_order: 4
 
 ---
 
-### 🏢 创新创业、高新企业资质与商标资产 (2019–2021)
+<h2 id="entrepreneurship-qualifications">🏢 创新创业、高新企业资质与商标资产 (2019–2021)</h2>
 
 <div class="row my-4">
   <div class="col-md-6 mb-4">
@@ -411,7 +429,7 @@ nav_order: 4
 
 ---
 
-### 📜 国家版权局计算机软件著作权 (软著全家桶)
+<h2 id="software-copyrights">📜 国家版权局计算机软件著作权 (软著全家桶)</h2>
 
 <div class="row my-4">
   <div class="col-md-3 col-sm-6 mb-4">
@@ -505,7 +523,7 @@ nav_order: 4
 
 ---
 
-### 🎖️ 青年榜样、社会实践与行业专业认证
+<h2 id="youth-role-models">🎖️ 青年榜样、社会实践与行业专业认证</h2>
 
 <div class="row my-4">
   <div class="col-md-4 mb-4">
@@ -610,7 +628,7 @@ nav_order: 4
 
 ---
 
-### 🥇 2025–2026 赛事荣誉补充（现场影像）
+<h2 id="recent-event-gallery">🥇 2025–2026 赛事荣誉补充（现场影像）</h2>
 
 <div class="row my-4">
   <div class="col-md-6 mb-4">
@@ -725,7 +743,7 @@ nav_order: 4
 
 ---
 
-### ⚖️ 从选手到规则制定者：赛事主理与评审身份
+<h2 id="event-judging">⚖️ 从选手到规则制定者：赛事主理与评审身份</h2>
 
 <div class="row my-4">
   <div class="col-md-6 mb-4">
@@ -786,7 +804,7 @@ nav_order: 4
 
 ---
 
-### 🏅 校园科技竞赛与知识产权影像 (2018–2022)
+<h2 id="campus-gallery">🏅 校园科技竞赛与知识产权影像 (2018–2022)</h2>
 
 <div class="row my-4">
   <div class="col-md-4 mb-4">
