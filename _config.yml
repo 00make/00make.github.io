@@ -12,7 +12,8 @@ description: > # the ">" symbol means to ignore newlines until "footer_text:"
   张振尧，具身智能全栈工程师、机器人开发者生态布道者。NVIDIA Hackathon 年度总决赛冠军。
 footer_text: >
   © 2026 张振尧 · 零零后科技 CEO<br>合作与媒体采访见
-  <a href="/press/#press-kit">媒体资料包</a> · <a href="/privacy/">隐私政策</a> · <a href="/">关于</a> · 站点基于
+  <a href="/press/#press-kit">媒体资料包</a> · <a href="/privacy/">隐私政策</a> · <a href="/">关于</a> ·
+  <a href="/feed.xml"><i class="fa-solid fa-rss fa-sm" aria-hidden="true"></i> RSS 订阅</a> · 站点基于
   <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> 构建
 keywords: 张振尧, 具身智能, 机器人, VLA, NVIDIA, 开发者生态, 技术布道 # add your own keywords or leave empty
 lang: zh-CN # the language of your site (for example: en, fr, cn, ru, etc.)
@@ -152,10 +153,10 @@ related_blog_posts:
 # Giscus comments (RECOMMENDED)
 # Follow instructions on https://giscus.app/ to setup for your repo to fill out the information below.
 giscus:
-  repo: # <your-github-user-name>/<your-github-repo-name>
-  repo_id: # leave empty or specify your repo_id (see https://giscus.app/)
+  repo: 00make/00make.github.io # <your-github-user-name>/<your-github-repo-name>
+  repo_id: MDEwOlJlcG9zaXRvcnkyNTYyNTU2NjQ= # GitHub GraphQL node_id for 00make/00make.github.io
   category: Comments # name of the category under which discussions will be created
-  category_id: # leave empty or specify your category_id (see https://giscus.app/)
+  category_id: DIC_kwDOD0X-YM4C_TODO # Replace with your real category_id from https://giscus.app/ after enabling GitHub Discussions
   mapping: title # identify discussions by post title
   strict: 1 # use strict identification mode
   reactions_enabled: 1 # enable (1) or disable (0) emoji reactions
@@ -163,10 +164,10 @@ giscus:
   dark_theme: dark # name of the dark color scheme (preferred works well with al-folio dark mode)
   light_theme: light # name of the light color scheme (preferred works well with al-folio light mode)
   emit_metadata: 0
-  lang: en
+  lang: zh-CN
 
 # Disqus comments (DEPRECATED)
-disqus_shortname: al-folio # put your disqus shortname
+disqus_shortname: false # put your disqus shortname
 # https://help.disqus.com/en/articles/1717111-what-s-a-shortname
 
 # External sources.
@@ -312,6 +313,11 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  - scope:
+      path: ""
+      type: posts
+    values:
+      giscus_comments: true
 
 sass:
   style: compressed
