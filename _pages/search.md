@@ -20,6 +20,23 @@ nav: false
   </div>
 
   <div id="search"></div>
+
+  <noscript>
+    <div class="pagefind-search-noscript mt-3">
+      <p class="mb-2">站内搜索需要启用 JavaScript。您也可以直接浏览以下主要栏目：</p>
+      <p class="text-muted mb-3">Site search requires JavaScript. You can browse the main sections directly below:</p>
+      <ul>
+        <li><a href="{{ '/' | relative_url }}">首页 / 关于</a></li>
+        <li><a href="{{ '/projects/' | relative_url }}">项目 (Projects)</a></li>
+        <li><a href="{{ '/talks/' | relative_url }}">演讲 (Talks)</a></li>
+        <li><a href="{{ '/awards/' | relative_url }}">荣誉 (Awards)</a></li>
+        <li><a href="{{ '/press/' | relative_url }}">媒体 (Press)</a></li>
+        <li><a href="{{ '/cv/' | relative_url }}">简历 (CV)</a></li>
+        <li><a href="{{ '/blog/' | relative_url }}">日志 (Blog)</a></li>
+        <li><a href="{{ '/en/' | relative_url }}">English Overview</a></li>
+      </ul>
+    </div>
+  </noscript>
 </div>
 
 <script src="{{ '/pagefind/pagefind-ui.js' | relative_url }}"></script>
@@ -32,7 +49,13 @@ nav: false
       if (!container) return;
 
       if (typeof window.PagefindUI === "undefined") {
-        container.innerHTML = '<p class="text-muted">搜索索引暂未生成，请先执行 <code>npx pagefind --site _site</code>。</p>';
+        container.innerHTML =
+          '<div class="pagefind-search-fallback">' +
+          "<p>站内搜索暂时不可用，请稍后刷新重试，或直接浏览主要栏目：" +
+          '<a href="/">首页</a> · <a href="/projects/">项目</a> · <a href="/talks/">演讲</a> · <a href="/awards/">荣誉</a> · ' +
+          '<a href="/press/">媒体</a> · <a href="/cv/">简历</a> · <a href="/blog/">日志</a> · <a href="/en/">English</a>。</p>' +
+          '<p class="text-muted">Site search is temporarily unavailable. Please try again later, or browse the main sections via the links above or the <a href="/en/">English overview</a>.</p>' +
+          "</div>";
         return;
       }
 

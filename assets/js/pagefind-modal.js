@@ -73,7 +73,10 @@
       script.src = src;
       script.async = true;
       script.onload = resolve;
-      script.onerror = reject;
+      script.onerror = function (err) {
+        script.remove();
+        reject(err);
+      };
       document.head.appendChild(script);
     });
   }
@@ -150,6 +153,13 @@
     backdrop.classList.add("is-open");
     document.body.style.overflow = "hidden";
 
+    if (!pagefindInitialized) {
+      const container = backdrop.querySelector("#pagefind-modal-search");
+      if (container) {
+        container.innerHTML = '<p class="pagefind-modal-status">正在加载搜索索引...</p>';
+      }
+    }
+
     ensureAssetsLoaded()
       .then(function () {
         if (!pagefindInitialized && typeof window.PagefindUI !== "undefined") {
@@ -163,12 +173,16 @@
         window.setTimeout(focusSearchInput, 30);
       })
       .catch(function () {
+        assetsPromise = null;
         const container = backdrop.querySelector("#pagefind-modal-search");
         if (container) {
-          container.innerHTML = '<p class="pagefind-modal-status">搜索索引暂未就绪，请前往 <a href="/search/">搜索页</a> 或运行构建后重试。</p>';
+          container.innerHTML =
+            '<p class="pagefind-modal-status">站内搜索暂时无法加载，请稍后重试，或前往 <a href="/search/">全站搜索页</a> / <a href="/">首页</a> 浏览内容。</p>';
         }
       });
   }
+
+  window.openSearchModal = openModal;
 
   function closeModal() {
     if (!modalEl) return;
@@ -198,6 +212,17 @@
     const toggleBtn = document.getElementById("search-toggle");
     if (toggleBtn) {
       toggleBtn.addEventListener("click", function (event) {
+        event.preventDefault();
+        openModal();
+      });
+    }
+
+    const notFoundSearchBtn = document.getElementById("not-found-search-btn");
+    if (notFoundSearchBtn) {
+      notFoundSearchBtn.addEventListener("click", function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+          return;
+        }
         event.preventDefault();
         openModal();
       });
