@@ -26,6 +26,9 @@ layout: default
     <p class="post-meta">
       {{ t.post.created_on }}
       {{ page.date | date: t.dates.format }}
+      · {{ t.reading_time.prefix }}
+      {% include blog_post_read_time.liquid post=page %}
+      {{ t.reading_time.suffix }}
       {% if page.author %}
         · {{ t.post.by -}}
         {{- page.author -}}
@@ -79,9 +82,18 @@ layout: default
         {% toc %}
       </div>
       <hr>
+    {% elsif page.toc != false and page.toc.sidebar == null %}
+      {% assign auto_toc_html = content | post_auto_toc %}
+      {% if auto_toc_html != '' %}
+        <nav id="table-of-contents" class="af-post-toc" aria-label="{{ t.post.toc_aria }}" data-pagefind-ignore>
+          <p class="af-post-toc__title">{{ t.post.toc_heading }}</p>
+          {{ auto_toc_html }}
+        </nav>
+        <hr>
+      {% endif %}
     {% endif %}
     <div id="markdown-content">
-      {{ content }}
+      {{ content | post_heading_anchors: t.post.heading_anchor_label }}
     </div>
   </article>
 
@@ -99,6 +111,8 @@ layout: default
       </div>
     </div>
   {% endif %}
+
+  {% include post_navigation.liquid %}
 
   {% if site.related_blog_posts and site.related_blog_posts.enabled %}
     {% if page.related_posts == null or page.related_posts %}
