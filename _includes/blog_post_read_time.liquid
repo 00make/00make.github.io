@@ -1,8 +1,0 @@
-{%- assign t = site.data.i18n[site.lang] | default: site.data.i18n['zh-CN'] -%}
-{%- assign chars_per_minute = t.reading_time.chars_per_minute | default: 300 -%}
-{%- if include.post.external_source == blank -%}
-  {%- assign char_count = include.post.content | strip_html | strip_newlines | remove: ' ' | remove: '	' | size -%}
-{%- else -%}
-  {%- assign char_count = include.post.feed_content | strip_html | strip_newlines | remove: ' ' | remove: '	' | size -%}
-{%- endif -%}
-{{- char_count | divided_by: chars_per_minute | plus: 1 -}}
