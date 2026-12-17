@@ -283,7 +283,7 @@ _styles: |
 <div class="row my-4">
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/191207-DevFEST.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="Google DevFest 现场" %}
+      {% include card_image.liquid path="legacy/img/portfolio/191207-DevFEST.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="Google DevFest 现场" %}
       <div class="card-body p-3">
         <p class="card-subtitle h6 font-weight-bold mb-1">Google DevFest 开发者大会</p>
         <small class="af-muted">参与 Google 开发者社区前沿技术分享与工作坊研讨</small>
@@ -293,7 +293,7 @@ _styles: |
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/gdg2020.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="2020 谷歌开发者大会" %}
+      {% include card_image.liquid path="legacy/img/portfolio/gdg2020.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="2020 谷歌开发者大会" %}
       <div class="card-body p-3">
         <p class="card-subtitle h6 font-weight-bold mb-1">谷歌开发者大会 (GDG) PRE</p>
         <small class="af-muted">开源开发工具、Web 前沿与端侧计算实践交流</small>
@@ -303,7 +303,7 @@ _styles: |
 
   <div class="col-md-4 mb-4">
     <div class="card h-100 shadow-sm">
-      {% include card_image.liquid path="assets/img/legacy/cxsqyj.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="创享商圈年会特邀演讲现场" %}
+      {% include card_image.liquid path="legacy/img/portfolio/cxsqyj.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 300px, (min-width: 768px) 33vw, 95vw" alt="创享商圈年会特邀演讲现场" %}
       <div class="card-body p-3">
         <p class="card-subtitle h6 font-weight-bold mb-1">创享商圈年会特邀演讲</p>
         <small class="af-muted">汇报高校青年硬核科技创业、技术服务与社会价值实践</small>

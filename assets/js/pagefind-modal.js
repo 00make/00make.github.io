@@ -15,6 +15,13 @@
     unavailableSuffix: " 或运行构建后重试。",
   };
 
+  const PAGEFIND_BASE_OPTIONS = {
+    showSubResults: true,
+    showImages: false,
+    showEmptyFilters: false,
+    resetStyles: false,
+  };
+
   const DEFAULT_PAGEFIND_TRANSLATIONS = {
     placeholder: "搜索演讲、荣誉、媒体、项目、博客、简历...",
     clear_search: "清空",
@@ -58,6 +65,17 @@
     };
   }
 
+  function createOptions(overrides) {
+    const extra = overrides || {};
+    const translations = Object.assign({}, DEFAULT_PAGEFIND_TRANSLATIONS, extra.translations || {});
+    return Object.assign({}, PAGEFIND_BASE_OPTIONS, extra, {
+      translations: translations,
+    });
+  }
+
+  window.SitePagefindConfig = {
+    createOptions: createOptions,
+  };
   let assetsPromise = null;
   let modalEl = null;
   let pagefindInitialized = false;
@@ -194,14 +212,12 @@
           if (container) {
             container.innerHTML = "";
           }
-          new window.PagefindUI({
-            element: "#pagefind-modal-search",
-            showSubResults: true,
-            showImages: false,
-            showEmptyFilters: false,
-            resetStyles: false,
-            translations: strings.pagefind,
-          });
+          new window.PagefindUI(
+            createOptions({
+              element: "#pagefind-modal-search",
+              translations: strings.pagefind,
+            })
+          );
           pagefindInitialized = true;
         }
         window.setTimeout(focusSearchInput, 30);
