@@ -26,6 +26,9 @@ pagination:
   <div class="header-bar">
     <h1>{{ site.blog_name }}</h1>
     <h2>{{ site.blog_description }}</h2>
+    <p class="mt-3 mb-0">
+      <a href="/feed.xml" aria-label="RSS 订阅"><i class="fa-solid fa-rss fa-sm" aria-hidden="true"></i> RSS 订阅</a>
+    </p>
   </div>
   {% endif %}
 
