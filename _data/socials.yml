@@ -1,6 +1,9 @@
 # Social links for Zhang Zhenyao
 email: contact@zhangzhenyao.com
-github_username: 00make
+github:
+  logo: fa-brands fa-github
+  title: GitHub (00make)
+  url: https://github.com/00make
 bilibili:
   logo: fa-brands fa-bilibili
   title: 哔哩哔哩 (超级无敌麻辣串)
@@ -9,8 +12,10 @@ huggingface:
   logo: fa-brands fa-hugging-face
   title: HuggingFace (00make)
   url: https://huggingface.co/00make
-rss_icon: true
-cv_pdf: /assets/pdf/resume/resume.pdf
+resume_pdf:
+  logo: ai ai-cv
+  title: 个人简历 PDF
+  url: /assets/pdf/resume/resume.pdf
 rss_icon: true
 wechat:
   logo: fa-brands fa-weixin

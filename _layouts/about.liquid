@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+{% assign t = site.data.i18n[site.lang] | default: site.data.i18n['zh-CN'] %}
 <div class="post">
   <header class="post-header">
     <h1 class="post-title">
@@ -92,7 +93,7 @@ layout: default
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
       <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
+        <a href="{{ '/news/' | relative_url }}" style="color: inherit">{{ t.about.news }}</a>
       </h2>
       {% include news.liquid limit=true %}
     {% endif %}
@@ -100,7 +101,7 @@ layout: default
     <!-- Latest posts -->
     {% if page.latest_posts and page.latest_posts.enabled %}
       <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
+        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">{{ t.about.latest_posts }}</a>
       </h2>
       {% include latest_posts.liquid %}
     {% endif %}
@@ -108,7 +109,7 @@ layout: default
     <!-- Selected papers -->
     {% if page.selected_papers %}
       <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
+        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">{{ t.about.selected_publications }}</a>
       </h2>
       {% include selected_papers.liquid %}
     {% endif %}

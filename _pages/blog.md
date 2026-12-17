@@ -16,6 +16,7 @@ pagination:
     after: 3 # The number of links after the current page
 ---
 
+{% assign t = site.data.i18n[site.lang] | default: site.data.i18n['zh-CN'] %}
 <div class="post">
 
 {% assign blog_name_size = site.blog_name | size %}
@@ -103,7 +104,7 @@ pagination:
                     {% assign year = post.date | date: "%Y" %}
 
                     <p class="post-meta">
-                      约 {{ read_time }} 分钟阅读{% if char_count > 200 %} <span class="blog-longform-badge">长文</span>{% endif %} &nbsp; &middot; &nbsp;
+                      {{ t.reading_time.prefix }} {% include blog_post_read_time.liquid post=post %} {{ t.reading_time.suffix }}{% if char_count > 200 %} <span class="blog-longform-badge">长文</span>{% endif %} &nbsp; &middot; &nbsp;
                       <a href="{{ year | prepend: '/blog/' | append: '/' | relative_url }}">
                         <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
                     </p>
@@ -299,8 +300,8 @@ pagination:
       </h3>
       <p>{{ post.description }}</p>
       <p class="post-meta">
-        约 {{ read_time }} 分钟阅读 &nbsp; &middot; &nbsp;
-        {{ post.date | date: '%Y年%m月%d日' }}
+        {{ t.reading_time.prefix }} {% include blog_post_read_time.liquid post=post %} {{ t.reading_time.suffix }} &nbsp; &middot; &nbsp;
+        {{ post.date | date: t.dates.format }}
         {% if char_count > 200 %}
         &nbsp; &middot; &nbsp; <span class="blog-longform-badge">长文</span>
         {% endif %}

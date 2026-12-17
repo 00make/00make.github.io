@@ -216,7 +216,7 @@
       {% when 'zotero_username' %}
         {% capture link %}https://www.zotero.org/{{ social[1] }}{% endcapture %}
         {% assign sameaslinks = sameaslinks | push: link %}
-      {% when 'cv_pdf', 'wechat' %}
+      {% when 'cv_pdf', 'resume_pdf', 'wechat' %}
         {% comment %}站内资源/联络通道，不是外部个人主页，不进 sameAs{% endcomment %}
       {% else %}
         {% if social[1].url %}
