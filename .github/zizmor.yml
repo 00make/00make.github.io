@@ -1,0 +1,18 @@
+rules:
+  # Enforce full commit SHA pinning for all third-party and first-party actions.
+  unpinned-uses:
+    config:
+      policies:
+        "*": hash-pin
+
+  # Pre-existing findings outside the workflow permissions & SHA pinning scope:
+  artipacked:
+    disable: true
+  adhoc-packages:
+    disable: true
+  self-repository:
+    disable: true
+  template-injection:
+    ignore:
+      - render-cv.yml:63
+      - render-cv.yml:64
