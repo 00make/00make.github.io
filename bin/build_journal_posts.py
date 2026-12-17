@@ -44,6 +44,11 @@ import re
 import sys
 from collections import Counter, defaultdict
 
+_BIN_DIR = os.path.dirname(os.path.abspath(__file__))
+if _BIN_DIR not in sys.path:
+    sys.path.insert(0, _BIN_DIR)
+import rules_parser
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB = os.path.expanduser("~/Downloads/个人履历资产库")
 SRC = os.path.join(LIB, "raw", "sns_self_enriched.json")
@@ -147,23 +152,17 @@ for lo, hi, name in ERAS:
 
 
 def load_public_claims(path: str = PUBLIC_RULES) -> re.Pattern[str]:
-    if not os.path.isfile(path):
-        print(f"FATAL: missing public rules file {path} — refusing to generate.", file=sys.stderr)
-        sys.exit(2)
     patterns: list[str] = []
-    with open(path, encoding="utf-8") as fh:
-        for line in fh:
-            stripped = line.strip()
-            if not stripped or stripped.startswith("#"):
-                continue
-            parts = stripped.split("@@@")
-            if len(parts) < 3:
-                print(f"FATAL: malformed rule in {path}: {stripped}", file=sys.stderr)
-                sys.exit(2)
-            kind, pattern = parts[0], parts[1]
+    try:
+        for kind, pattern, _ in rules_parser.parse_rules_file(path):
             if kind in ("PRIVACY_POST", "PRIVACY_FILE"):
                 continue
-            patterns.append(pattern.replace("[[:space:]]", r"\s"))
+            if not pattern:
+                continue
+            patterns.append(rules_parser.compile_pattern(pattern).pattern)
+    except (FileNotFoundError, ValueError) as exc:
+        print(f"FATAL: {exc} — refusing to generate.", file=sys.stderr)
+        sys.exit(2)
     if not patterns:
         print(f"FATAL: public rules file {path} has no claim patterns — refusing to generate.", file=sys.stderr)
         sys.exit(2)
@@ -173,29 +172,30 @@ def load_public_claims(path: str = PUBLIC_RULES) -> re.Pattern[str]:
 PUBLIC_CLAIMS = load_public_claims()
 
 
-def load_private() -> tuple[set[str], list[str], list[str]]:
-    for path in (DENY, RULES):
-        if not os.path.exists(path):
-            sys.exit(f"FATAL: missing private gate file {path} — refusing to generate.")
-    ids = set()
-    with open(DENY, encoding="utf-8") as fh:
-        for line in fh:
-            line = line.split("#", 1)[0].strip()
-            if line:
-                ids.add(line)
-    names, secrets = [], []
-    with open(RULES, encoding="utf-8") as fh:
-        for line in fh:
-            parts = line.rstrip("\n").split("@@@")
-            if len(parts) < 3:
-                continue
-            kind, value = parts[0], parts[1]
-            if kind == "FORBIDDEN_NAME":
+def load_private(
+    deny_path: str | None = None,
+    rules_path: str | None = None,
+) -> tuple[set[str], list[str], list[str]]:
+    deny_file = DENY if deny_path is None else deny_path
+    rules_file = RULES if rules_path is None else rules_path
+    names: list[str] = []
+    secrets: list[str] = []
+    try:
+        ids = set(rules_parser.parse_denylist_file(deny_file))
+        for kind, value, _ in rules_parser.parse_rules_file(rules_file):
+            if kind == "FORBIDDEN_NAME" and value:
+                rules_parser.compile_pattern(value)
                 names.append(value)
-            elif kind == "PRIVACY_STRING":
-                secrets.append(value)
+            elif kind == "PRIVACY_STRING" and value:
+                secrets.append(rules_parser.compile_pattern(value).pattern)
+            elif value:
+                rules_parser.compile_pattern(value)
+    except (FileNotFoundError, ValueError) as exc:
+        print(f"FATAL: {exc} — refusing to generate.", file=sys.stderr)
+        sys.exit(2)
     if not ids or not names:
-        sys.exit("FATAL: private gate files look truncated — refusing to generate.")
+        print("FATAL: private gate files look truncated — refusing to generate.", file=sys.stderr)
+        sys.exit(2)
     return ids, names, secrets
 
 
@@ -270,7 +270,7 @@ def eligible(item: dict, deny: set[str], names: list[str], secrets: list[str], m
         if n in body:
             return False, "forbidden-name"
     for s in secrets:
-        if re.search(s, body):
+        if re.search(rules_parser.translate_ere(s), body):
             return False, "privacy-string"
     return True, "ok"
 
