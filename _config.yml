@@ -92,10 +92,7 @@ al_folio:
 
 navbar_fixed: true
 footer_fixed: false
-search_enabled: false
 pagefind_search: true
-socials_in_search: false
-posts_in_search: false
 bib_search: false
 
 # Dimensions
@@ -146,12 +143,14 @@ related_blog_posts:
   max_related: 5
 
 # Giscus comments (RECOMMENDED)
-# Follow instructions on https://giscus.app/ to setup for your repo to fill out the information below.
+# Prerequisites: enable GitHub Discussions on 00make/00make.github.io, install the Giscus GitHub App,
+# and follow https://giscus.app/ to obtain a real category_id.
+# Giscus rendering is automatically suppressed while category_id is empty or contains "_TODO".
 giscus:
   repo: 00make/00make.github.io # <your-github-user-name>/<your-github-repo-name>
   repo_id: MDEwOlJlcG9zaXRvcnkyNTYyNTU2NjQ= # GitHub GraphQL node_id for 00make/00make.github.io
   category: Comments # name of the category under which discussions will be created
-  category_id: DIC_kwDOD0X-YM4C_TODO # Replace with your real category_id from https://giscus.app/ after enabling GitHub Discussions
+  category_id: DIC_kwDOD0X-YM4C_TODO # Replace with your real category_id from https://giscus.app/ after enabling GitHub Discussions and installing the Giscus app
   mapping: title # identify discussions by post title
   strict: 1 # use strict identification mode
   reactions_enabled: 1 # enable (1) or disable (0) emoji reactions
@@ -292,7 +291,6 @@ plugins:
   - al_citations
   - al_ext_posts
   - al_img_tools
-  - al_search
   - al_charts
   - al_math
   - al_comments
@@ -406,8 +404,8 @@ scholar:
 # Display different badges withs stats for your publications
 # Customize badge behavior in _layouts/bib.liquid
 enable_publication_badges:
-  altmetric: true # Altmetric badge (Customization options: https://badge-docs.altmetric.com/index.html)
-  dimensions: true # Dimensions badge (Customization options: https://badge.dimensions.ai/)
+  altmetric: false # Altmetric badge (Customization options: https://badge-docs.altmetric.com/index.html)
+  dimensions: false # Dimensions badge (Customization options: https://badge.dimensions.ai/)
   google_scholar: true # Google Scholar badge (https://scholar.google.com/intl/en/scholar/citations.html)
   inspirehep: true # Inspire HEP badge (https://help.inspirehep.net/knowledge-base/citation-metrics/)
 
@@ -474,6 +472,7 @@ imagemagick:
     - 1400
   input_directories:
     - assets/img/
+    - assets/proof/
     - legacy/img/portfolio/
   input_formats:
     - ".jpg"
@@ -499,13 +498,13 @@ lazy_loading_images: true # enables lazy loading of images (recommended)
 enable_google_verification: false # enables google site verification
 enable_bing_verification: false # enables bing site verification
 enable_cookie_consent: false # enables GDPR-compliant cookie consent dialog (https://github.com/orestbida/cookieconsent)
-enable_masonry: true # enables automatic project cards arrangement
-enable_math: true # enables math typesetting (uses MathJax)
+enable_masonry: false # enables automatic project cards arrangement
+enable_math: false # enables math typesetting (uses MathJax)
 enable_tooltips: false # enables automatic tooltip links generated for each section titles on pages and posts
 enable_darkmode: true # enables switching between light/dark modes
 enable_navbar_social: false # enables displaying social links in the navbar on the about page
 enable_project_categories: true # enables categorization of projects into multiple categories
-enable_medium_zoom: true # enables image zoom feature (as on medium.com)
+enable_medium_zoom: false # enables image zoom feature (as on medium.com)
 enable_progressbar: true # enables a horizontal progress bar linked to the vertical scroll position
 enable_video_embedding: false # enables video embedding for bibtex entries. If false, the button opens the video link in a new window.
 
@@ -570,7 +569,7 @@ third_party_libraries:
     version: "5.5.0"
   google_fonts:
     url:
-      fonts: "https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700&display=swap"
+      fonts: ""
   highlightjs:
     integrity:
       css:

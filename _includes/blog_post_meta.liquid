@@ -1,0 +1,50 @@
+{% assign t = site.data.i18n[site.lang] | default: site.data.i18n['zh-CN'] %}
+{% assign chars_per_minute = t.reading_time.chars_per_minute | default: 300 %}
+{% assign post = include.post %}
+{% if include.char_count != null and include.read_time_chars != null %}
+  {% assign char_count = include.char_count | plus: 0 %}
+  {% assign read_time_chars = include.read_time_chars | plus: 0 %}
+{% else %}
+  {% if post.external_source == blank %}
+    {% assign raw_text = post.content %}
+  {% else %}
+    {% assign raw_text = post.feed_content %}
+  {% endif %}
+  {% assign stripped_text = raw_text | strip_html | strip_newlines | remove: ' ' | remove: '	' %}
+  {% assign read_time_chars = stripped_text | size %}
+  {% assign char_count = stripped_text | remove: '　' | size %}
+{% endif %}
+{% assign read_time_minutes = read_time_chars | divided_by: chars_per_minute | plus: 1 %}
+{% assign post_lang = post.lang | default: 'zh' | downcase %}
+{% if post_lang contains 'en' %}
+  {% assign post_lang_label = 'EN' %}
+  {% assign post_lang_badge_class = 'af-badge af-badge--primary' %}
+{% else %}
+  {% assign post_lang_label = '中文' %}
+  {% assign post_lang_badge_class = 'af-badge af-badge--neutral' %}
+{% endif %}
+<p class="post-meta">
+  <span class="{{ post_lang_badge_class }} mr-1">{{ post_lang_label }}</span>
+  {% if include.variant == 'featured' %}
+    {% assign year = post.date | date: '%Y' %}
+    {{ t.reading_time.prefix }}
+    {{ read_time_minutes }}
+    {{ t.reading_time.suffix -}}
+    {%- if char_count > 200 %}
+      <span class="blog-longform-badge">长文</span>
+    {%- endif %}
+    &nbsp; &middot; &nbsp;
+    <a href="{{ year | prepend: '/blog/' | append: '/' | relative_url }}"> <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
+  {% else %}
+    {{ t.reading_time.prefix }}
+    {{ read_time_minutes }}
+    {{ t.reading_time.suffix }} &nbsp; &middot; &nbsp;
+    {{ post.date | date: t.dates.format }}
+    {% if char_count > 200 %}
+      &nbsp; &middot; &nbsp; <span class="blog-longform-badge">长文</span>
+    {% endif %}
+    {% if post.external_source %}
+      &nbsp; &middot; &nbsp; {{ post.external_source }}
+    {% endif %}
+  {% endif %}
+</p>
