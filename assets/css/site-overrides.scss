@@ -1,3 +1,6 @@
+---
+---
+
 /*
  * Theme-token semantic components for al-folio (Tailwind v4 without Bootstrap compat).
  * Uses al_folio_core CSS custom properties with WCAG AA (>= 4.5:1) contrast in light and dark modes.
@@ -868,7 +871,7 @@ p.af-metric-value {
   }
 }
 
-/* purgecss start ignore */
+/*! purgecss start ignore */
 /* Heading permalink anchors inside #markdown-content */
 #markdown-content :is(h2, h3, h4) .af-heading-anchor {
   display: inline-block;
@@ -929,4 +932,260 @@ p.af-metric-value {
 .af-post-toc a:focus-visible {
   color: var(--global-theme-color);
 }
-/* purgecss end ignore */
+/*! purgecss end ignore */
+
+/*! purgecss start ignore */
+/*
+ * Consolidated site-local accessibility overrides.
+ * Compiled into /assets/css/site-overrides.css (loaded after main.css and
+ * conditional al-folio-cv.css in _includes/head.liquid, and referenced by legacy/index.html).
+ *
+ * Cascade order:
+ * 1. Contrast tokens and theme-aware Press Kit surfaces (WCAG 2.2 SC 1.4.3)
+ * 2. Keyboard focus rings, skip-to-content link, and #main-content target (WCAG 2.2 SC 2.4.7, 2.4.1)
+ * 3. Target size & flow footer layout (WCAG 2.2 SC 2.4.11 & SC 2.5.8)
+ * 4. Prose/footer link underlines, main/footer link focus refinement, and forced-colors (WCAG 2.2 SC 1.4.1)
+ */
+
+/* ==========================================================================
+ * 1. Color contrast overrides (WCAG 2.2 SC 1.4.3)
+ * ========================================================================== */
+
+:root {
+  /* #666666 on #ffffff => 5.74:1 (meets WCAG AA 4.5:1 for .post-meta / .post-tags) */
+  --global-text-color-light: #666666;
+  /* Semantic accent tokens: light mode keeps --global-theme-color (#b509ac) with #ffffff (5.83:1) */
+  --a11y-accent-fg: var(--global-theme-color);
+  --a11y-accent-bg: var(--global-theme-color);
+  --a11y-on-accent: #ffffff;
+}
+
+html[data-theme="dark"] {
+  /* #a6a6a6 on #1c1c1d => 7.00:1, on #212529 => 6.34:1 */
+  --global-text-color-light: #a6a6a6;
+  /* #0b1215 on #4ec5e6 => 9.40:1; #4ec5e6 on 12% mixed #223035 => 6.78:1 */
+  --a11y-accent-fg: #4ec5e6;
+  --a11y-accent-bg: #4ec5e6;
+  --a11y-on-accent: #0b1215;
+}
+
+/* Project category headings: use primary text color while preserving the subtle divider border */
+.projects h2.category {
+  color: var(--global-text-color);
+}
+
+/* Dark-mode inline code: #4fc3e8 on #2c3237 => 6.37:1 */
+html[data-theme="dark"] code {
+  color: #4fc3e8;
+}
+
+/* Theme-aware Press Kit surfaces (replaces hardcoded bg-light / bg-white / text-dark) */
+.press-kit-panel {
+  background-color: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  border-color: var(--global-divider-color);
+}
+
+.press-kit-heading {
+  color: var(--global-text-color);
+  border-color: var(--global-divider-color);
+}
+
+.press-kit-surface {
+  background-color: var(--global-bg-color);
+  color: var(--global-text-color);
+  border-color: var(--global-divider-color);
+}
+
+.press-kit-surface th,
+.press-kit-surface td {
+  background-color: var(--global-bg-color);
+  color: var(--global-text-color);
+  border-color: var(--global-divider-color);
+}
+
+/* ==========================================================================
+ * 2. Keyboard focus visibility & skip-to-content (WCAG 2.2 SC 2.4.7, 2.4.1)
+ * ========================================================================== */
+
+:root {
+  --a11y-focus-ring-color: var(--global-theme-color, #b509ac);
+  --a11y-focus-halo-color: var(--global-bg-color, #ffffff);
+  --a11y-skip-bg: #1c1c1d;
+  --a11y-skip-color: #ffffff;
+}
+
+html[data-theme="dark"] {
+  --a11y-focus-ring-color: #5bc8e8;
+  --a11y-focus-halo-color: var(--global-bg-color, #1c1c1d);
+  --a11y-skip-bg: #ffffff;
+  --a11y-skip-color: #1c1c1d;
+}
+
+/* Base high-contrast two-color keyboard focus indicator (WCAG C40, C45, C15, G195).
+ * Links inside main content and global footers refine outline/border-radius in Section 4
+ * while keeping this two-color halo. */
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--a11y-focus-ring-color);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--a11y-focus-halo-color);
+}
+
+/* Visually hidden skip-to-content link until focused */
+.skip-to-content {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1100;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  background-color: var(--a11y-skip-bg);
+  color: var(--a11y-skip-color);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  transform: translateY(-200%);
+  clip-path: inset(50%);
+  overflow: hidden;
+  transition: none;
+}
+
+.skip-to-content:hover {
+  color: var(--a11y-skip-color);
+  text-decoration: none;
+}
+
+.skip-to-content:focus,
+.skip-to-content:focus-visible {
+  transform: translateY(0);
+  clip-path: none;
+  overflow: visible;
+  background-color: var(--a11y-skip-bg);
+  color: var(--a11y-skip-color);
+  text-decoration: none;
+  outline: 3px solid var(--a11y-focus-ring-color);
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 2px var(--a11y-focus-halo-color),
+    0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Ensure skip-link target clears the fixed-top navbar */
+#main-content {
+  scroll-margin-top: 72px;
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+/* ==========================================================================
+ * 3. Target size & flow footer layout (WCAG 2.2 SC 2.4.11 & SC 2.5.8)
+ * ========================================================================== */
+
+#toc-sidebar .toc-link {
+  min-height: 24px;
+  min-width: 24px;
+  margin: 0.125rem 0;
+  padding: 0.25rem 0.25rem 0.25rem 0.4rem;
+}
+
+/* Keep flow footer at the bottom of short pages without overlapping main content */
+body.sticky-bottom-footer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+}
+
+body.sticky-bottom-footer #main-content {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+/* Provide clear vertical line spacing and wrap separation on narrow viewports */
+footer.sticky-bottom .container {
+  line-height: 2;
+  row-gap: 0.25rem;
+}
+
+/* Ensure all footer links meet WCAG 2.2 SC 2.5.8 Target Size (Minimum) >= 24x24 CSS px */
+footer.sticky-bottom a,
+footer.fixed-bottom a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 4px 6px;
+  line-height: 1.25;
+  vertical-align: middle;
+  margin-block: 2px;
+}
+
+/* ==========================================================================
+ * 4. Prose/footer link underlines & forced-colors (WCAG 2.2 SC 1.4.1 / G182)
+ * ========================================================================== */
+
+:is([role="main"], main)
+  :is(p, li, dd, dt, td, th, blockquote, figcaption, .caption, .contact-note)
+  a:not(.btn, .badge, .nav-link, .dropdown-item, .navbar-brand, .page-link, .af-page-link, .toc-link, .post-title, .anchor, [role="button"]) {
+  text-decoration: underline;
+  text-decoration-line: underline;
+  text-decoration-thickness: max(0.08em, 1px);
+  text-underline-offset: 0.18em;
+  text-decoration-skip-ink: auto;
+}
+
+/* Keep non-prose component chrome and card wrapper links un-underlined */
+.navbar a,
+.navbar a:hover,
+.navbar a:focus-visible,
+:is([role="main"], main) :is(.af-pagination, .pagination, .toc, .tag-category-list, .post-tags, .projects, .contact-icons) a,
+:is([role="main"], main)
+  a:is(.btn, .badge, .nav-link, .dropdown-item, .navbar-brand, .page-link, .af-page-link, .toc-link, .post-title, .anchor, [role="button"]),
+:is([role="main"], main) a:has(> .card) {
+  text-decoration: none;
+}
+
+/* Persistent underlines on global footer links across resting, hover, and focus states */
+footer.fixed-bottom a,
+footer.fixed-bottom a:hover,
+footer.fixed-bottom a:focus,
+footer.fixed-bottom a:focus-visible,
+footer.sticky-bottom a,
+footer.sticky-bottom a:hover,
+footer.sticky-bottom a:focus,
+footer.sticky-bottom a:focus-visible {
+  text-decoration: underline;
+  text-decoration-line: underline;
+  text-decoration-thickness: max(0.08em, 1px);
+  text-underline-offset: 0.18em;
+  text-decoration-skip-ink: auto;
+}
+
+/* Refined focus indicator for main content and footer links (preserves two-color halo) */
+:is([role="main"], main) a:focus-visible,
+footer.fixed-bottom a:focus-visible,
+footer.sticky-bottom a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px var(--a11y-focus-halo-color);
+}
+
+@media (forced-colors: active) {
+  :is([role="main"], main) a:focus-visible,
+  footer.fixed-bottom a:focus-visible,
+  footer.sticky-bottom a:focus-visible {
+    outline: 2px solid LinkText;
+    outline-offset: 2px;
+  }
+}
+/*! purgecss end ignore */

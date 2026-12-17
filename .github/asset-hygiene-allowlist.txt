@@ -17,3 +17,6 @@ assets/rendercv/design.yaml
 assets/rendercv/locale.yaml
 assets/rendercv/settings.yaml
 assets/rendercv/rendercv_output/*.pdf
+
+# Sass entry point compiled by Jekyll into /assets/css/site-overrides.css
+assets/css/site-overrides.scss
