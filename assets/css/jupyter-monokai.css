@@ -333,38 +333,6 @@ button.close {
   font-weight: normal;
 }
 
-.input-group-btn {
-  position: relative;
-  font-size: inherit;
-  white-space: nowrap;
-  background: #2f2f2f;
-  background-color: #2f2f2f;
-  border: none;
-}
-
-.input-group-btn:hover {
-  background: #2a2a2a;
-  background-color: #2a2a2a;
-  border: none;
-}
-
-.input-group-btn:first-child > .btn {
-  background: #2f2f2f;
-  background-color: #2f2f2f;
-  border: none;
-  margin-left: 2px;
-  margin-right: -1px;
-  font-size: inherit;
-}
-
-.input-group-btn:first-child > .btn:hover {
-  background: #2a2a2a;
-  background-color: #2a2a2a;
-  border: none;
-  font-size: inherit;
-  transition: 200ms ease;
-}
-
 div.modal > button,
 div.modal-footer > button {
   background: #2f2f2f;
@@ -434,31 +402,6 @@ div.panel,
   margin: 50px auto;
 }
 
-div.form-control,
-.form-control {
-  font-family: sans-serif;
-  font-size: initial;
-  color: #f8f8f0;
-  background-color: #282828;
-  border: 1px solid #282828 !important;
-  margin-left: 2px;
-  box-shadow: none;
-  transition:
-    border-color 0.15s ease-in-out 0s,
-    box-shadow 0.15s ease-in-out 0s;
-}
-
-.form-group.list-group-item {
-  color: #f8f8f0;
-  background-color: #232323;
-  border-color: rgba(93, 92, 82, 0.25);
-  margin-bottom: 0px;
-}
-
-.form-group .input-group {
-  float: left;
-}
-
 input,
 button,
 select,
@@ -481,12 +424,6 @@ textarea {
   background: #2f2f2f !important;
   background-color: #2f2f2f !important;
   border: 2px solid #2f2f2f !important;
-}
-
-.form-control:focus {
-  border-color: #a6e22e;
-  outline: 2px solid #49483e;
-  -webkit-box-shadow: none;
 }
 
 ::-webkit-input-placeholder {

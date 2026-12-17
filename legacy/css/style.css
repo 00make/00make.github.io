@@ -320,7 +320,7 @@ a:hover {
 .back-to-top {
   position: fixed;
   display: none;
-  background: #0078ff;
+  background: #0056b3;
   color: #fff;
   width: 44px;
   height: 44px;
@@ -401,6 +401,10 @@ a:hover {
   padding-bottom: 1.563rem;
 }
 
+.navbar-b.navbar-trans {
+  background-color: rgba(30, 30, 30, 0.85);
+}
+
 .navbar-b.navbar-reduce {
   box-shadow: 0px 6px 9px 0px rgba(0, 0, 0, 0.06);
 }
@@ -475,26 +479,26 @@ a:hover {
 }
 
 .navbar-b.navbar-reduce .nav-link {
-  color: #0078ff;
+  color: #0056b3;
 }
 
 .navbar-b.navbar-reduce .nav-link:before {
-  background-color: #0078ff;
+  background-color: #0056b3;
 }
 
 .navbar-b.navbar-reduce .nav-link:hover {
-  color: #0078ff;
+  color: #0056b3;
 }
 
 .navbar-b.navbar-reduce .show > .nav-link,
 .navbar-b.navbar-reduce .active > .nav-link,
 .navbar-b.navbar-reduce .nav-link.show,
 .navbar-b.navbar-reduce .nav-link.active {
-  color: #0078ff;
+  color: #0056b3;
 }
 
 .navbar-b.navbar-reduce .navbar-brand {
-  color: #0078ff;
+  color: #0056b3;
 }
 
 .navbar-b.navbar-reduce .navbar-toggler span {
@@ -793,7 +797,7 @@ a:hover {
 }
 
 .work-content .w-more .w-ctegory {
-  color: #0078ff;
+  color: #0056b3;
 }
 
 .work-content .w-like {
@@ -879,7 +883,7 @@ a:hover {
   color: #fff;
   padding: 0 15px 5px;
   overflow: hidden;
-  background-color: #0078ff;
+  background-color: #0056b3;
   border-radius: 4px;
 }
 
@@ -1150,9 +1154,20 @@ footer .credits a {
 }
 
 .button-a {
-  background-color: #0078ff;
+  background-color: #0056b3;
   color: #fff;
   border-color: #cde1f8;
+}
+
+.btn-primary {
+  background-color: #0056b3;
+  border-color: #0056b3;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #004494;
+  border-color: #004494;
 }
 
 .button-big {
