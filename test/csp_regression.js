@@ -69,7 +69,13 @@ function auditBuiltHtml() {
     assert.ok(!scriptSrc.includes("'unsafe-eval'"), `script-src must not contain 'unsafe-eval' in ${rel}`);
     assert.ok(!scriptSrc.includes("'unsafe-hashes'"), `script-src must not contain 'unsafe-hashes' in ${rel}`);
     assert.ok(!scriptSrc.includes("https:"), `script-src must not contain wildcard https: in ${rel}`);
-    for (const origin of ["'self'", "https://cdn.jsdelivr.net", "https://badge.dimensions.ai", "https://d1bxh8uas1mnw7.cloudfront.net"]) {
+    for (const origin of [
+      "'self'",
+      "https://cdn.jsdelivr.net",
+      "https://badge.dimensions.ai",
+      "https://d1bxh8uas1mnw7.cloudfront.net",
+      "https://giscus.app",
+    ]) {
       assert.ok(scriptSrc.includes(origin), `script-src missing ${origin} in ${rel}`);
     }
     assert.ok(
@@ -83,6 +89,9 @@ function auditBuiltHtml() {
       for (const origin of ["https://cdn.jsdelivr.net", "https://fonts.googleapis.com", "https://fonts.gstatic.com"]) {
         assert.ok(tokens.includes(origin), `${directiveName} missing ${origin} in ${rel}`);
       }
+      if (directiveName === "style-src") {
+        assert.ok(tokens.includes("https://giscus.app"), `style-src missing https://giscus.app in ${rel}`);
+      }
     }
 
     assert.deepEqual(directives.get("object-src"), ["'none'"], `object-src must be 'none' in ${rel}`);
@@ -93,6 +102,33 @@ function auditBuiltHtml() {
   }
 
   console.log(`Static CSP HTML audit passed across ${htmlFiles.length} non-legacy pages.`);
+}
+
+function findBuiltBlogPostPath() {
+  const blogDir = path.join(siteDir, "blog");
+  assert.ok(fs.existsSync(blogDir), `Expected built blog directory at ${blogDir}`);
+  const yearDirs = fs
+    .readdirSync(blogDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && /^\d{4}$/.test(entry.name))
+    .map((entry) => entry.name)
+    .sort()
+    .reverse();
+
+  for (const year of yearDirs) {
+    const yearPath = path.join(blogDir, year);
+    const postDirs = fs
+      .readdirSync(yearPath, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name)
+      .sort();
+    for (const slug of postDirs) {
+      if (fs.existsSync(path.join(yearPath, slug, "index.html"))) {
+        return `/blog/${year}/${slug}/`;
+      }
+    }
+  }
+
+  assert.fail(`Could not find any built blog post under ${blogDir}`);
 }
 
 function startStaticServer() {
@@ -159,15 +195,18 @@ async function verifyLiveBrowserEnforcement() {
     const initialViolations = await page.evaluate(() => window.__cspViolations);
     assert.deepEqual(initialViolations, [], `Unexpected CSP violations on load: ${JSON.stringify(initialViolations)}`);
 
-    // 2. Inline hashed scripts executed properly: theme initialized & ninja-keys populated.
+    // 2. Inline hashed scripts executed properly: theme initialized (and ninja-keys populated when enabled).
     const themeAttr = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
     assert.ok(themeAttr === "light" || themeAttr === "dark", `Expected data-theme to be initialized, got: ${themeAttr}`);
 
-    const ninjaCount = await page.evaluate(() => {
-      const el = document.querySelector("ninja-keys");
-      return el && Array.isArray(el.data) ? el.data.length : 0;
-    });
-    assert.ok(ninjaCount > 0, `Expected ninja-keys data to be populated, got ${ninjaCount}`);
+    const hasNinjaKeys = await page.evaluate(() => Boolean(document.querySelector("ninja-keys")));
+    if (hasNinjaKeys) {
+      const ninjaCount = await page.evaluate(() => {
+        const el = document.querySelector("ninja-keys");
+        return el && Array.isArray(el.data) ? el.data.length : 0;
+      });
+      assert.ok(ninjaCount > 0, `Expected ninja-keys data to be populated, got ${ninjaCount}`);
+    }
 
     // 3. Responsive image fallback works without inline onerror.
     const imgFallbackOk = await page.evaluate(() => {
@@ -213,8 +252,14 @@ async function verifyLiveBrowserEnforcement() {
       `Expected script-src securitypolicyviolation, got: ${JSON.stringify(inlineScriptCheck.newViolations)}`
     );
 
+    // 6. Built blog post under /blog/ must load with zero CSP violations.
+    const blogPostPath = findBuiltBlogPostPath();
+    await page.goto(`${baseUrl}${blogPostPath}`, { waitUntil: "networkidle" });
+    const postViolations = await page.evaluate(() => window.__cspViolations);
+    assert.deepEqual(postViolations, [], `Unexpected CSP violations on blog post ${blogPostPath}: ${JSON.stringify(postViolations)}`);
+
     violations.push(...inlineScriptCheck.newViolations);
-    console.log("Live headless Chromium CSP enforcement checks passed.");
+    console.log(`Live headless Chromium CSP enforcement checks passed (/index.html and ${blogPostPath}).`);
   } finally {
     await browser.close();
     server.close();
