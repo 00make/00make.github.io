@@ -6,35 +6,35 @@ overrides:
     gem_version: 1.0.2
     upstream_path: templates/cv/render.liquid
     upstream_sha256: eaff444ab8d7407008e422ecc4be3c56c586fe2397951d54dbfb6aef7fc2eac0
-    local_sha256: 817a44c44cb7e120649579b7b40b042d8f5953f24766f219e936d271763f9238
+    local_sha256: 9aec979e2c22eea95c1b1267467fbe7a966c4932bb74ebe04d764e8a9ee255bc
     acknowledged_at: "2026-12-17"
   _includes/figure.liquid:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: _includes/figure.liquid
     upstream_sha256: d094ba62f74e50ec9a3a7aca01d41f3d499f7fb3bc3507ca8aecd946347132bb
-    local_sha256: 3ab45be4b62b3ceb15a11a06d20232e6869376fe0faa1bcdfbe2fc2acf967be8
+    local_sha256: d5a25cf720a4368483f435a763552bd076085a6789449df9f40248c64fb8ea4a
     acknowledged_at: "2026-12-17"
   _includes/footer.liquid:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: _includes/footer.liquid
     upstream_sha256: 65219faad5445eb4456649d77921acd07845875bbcad4fb8f33b12b3d52d96d2
-    local_sha256: 0b92119ba71de4acff0a5206799ab83968b18a0c79b7224bd7e6b22e4dd58811
+    local_sha256: e3df58334ece4fc0028fade7fbd8cd7714226c808e12012228c8ff218b615cf5
     acknowledged_at: "2026-12-17"
   _includes/head.liquid:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: _includes/head.liquid
     upstream_sha256: 4e49d3921c880e78cab0158eeca453794c97f5ba26d0f494695fa793e56303a6
-    local_sha256: 48a7216e078cc55b7f1deac81e0a35d322fe19c4911523d60239809ae5079db6
+    local_sha256: 844daae4d03edd2540ca5f43723301e2163dfd0b6cff656620778fab9d394f1c
     acknowledged_at: "2026-12-17"
   _includes/header.liquid:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: _includes/header.liquid
     upstream_sha256: c8663513baded68d9fa5fbe4d6363a976535bbe201efe5138243d0ff03101058
-    local_sha256: 03ba5f26a56f0acf025fc0cf3e89d999c0cafc24e4534c138ecb60f0a8641550
+    local_sha256: 0567bc9ed6cfdc0f1e8f9eaab429a4539367052d78fdb089a8b6a05f1319d9f3
     acknowledged_at: "2026-12-17"
   _includes/latest_posts.liquid:
     owner: al_folio_core
@@ -62,14 +62,7 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _includes/pagination.liquid
     upstream_sha256: bc15269f2273104ede299579c41b9406180d3adcfc3d18355d7e66afc8735e3e
-    local_sha256: 9d32155e7c1b34fc8a1a8897c1fa94dc4a0e04134ae2f09c71355252e2b11f95
-    acknowledged_at: "2026-12-17"
-  _includes/plugins/al_search_assets.liquid:
-    owner: al_folio_core
-    gem_version: 1.0.15
-    upstream_path: _includes/plugins/al_search_assets.liquid
-    upstream_sha256: f502a9eefa1bbcff7cea239755b4144004b501cfd6c57a29b1c91866eb7805fe
-    local_sha256: b876ac707b5b06a8d7b1e3b1cb4f04df8c1a0f181fb6d516836c17afcbc75234
+    local_sha256: 1b4608f49c8e590f4d561e47a9103a398236d55ea207dd01972265c4aa9e3ae7
     acknowledged_at: "2026-12-17"
   _includes/projects.liquid:
     owner: al_folio_core
@@ -97,7 +90,7 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _includes/scripts.liquid
     upstream_sha256: dbb92b179ff48952669a752a88053ed3981b3613393dd45d26291324253e661f
-    local_sha256: d419aacc376d4b635028feb5f2705c3c83bc25fcd101367b320690740aaaf46c
+    local_sha256: 41a59b53819635589622f81855f73ebb6ee3c688a927f36e91037c1a6c9c01da
     acknowledged_at: "2026-12-17"
   _layouts/about.liquid:
     owner: al_folio_core
@@ -132,12 +125,12 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _layouts/page.liquid
     upstream_sha256: eb392ada31cdbe8d1a0f5dbd7229700b5fa7cdf6f4788cbb65d6b746ac3b1231
-    local_sha256: 2efe5b0759adc927cd2a56245d51d1bf475fd772f2a10aee962925727ada051b
+    local_sha256: 3bd0b8d8d301a93dfb541b4e871fb8fbbe5874c837fe2962a301678ae3a4e621
     acknowledged_at: "2026-12-17"
   _layouts/post.liquid:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: _layouts/post.liquid
     upstream_sha256: b70376c20e97692e319650efd8db6e224439f4ea3257bc32a04b3299d54ad94b
-    local_sha256: eca006509f78638be599b17e597fe4ef1d22ce4d996957b5f9a58afb6fe20062
+    local_sha256: 90e5851a8d9fa3b4906b71039171d392eb17e9d99dc8b3a7f73ac73c4a49c9a6
     acknowledged_at: "2026-12-17"

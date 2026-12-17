@@ -14,14 +14,17 @@
   {% assign read_time_chars = stripped_text | size %}
   {% assign char_count = stripped_text | remove: '　' | size %}
 {% endif %}
-{% assign read_time_minutes = read_time_chars | divided_by: chars_per_minute | plus: 1 %}
+{%- assign read_time_minutes = read_time_chars | divided_by: chars_per_minute | plus: 1 -%}
+{%- if include.variant == 'read_time' -%}
+  {{- read_time_minutes -}}
+{%- else -%}
 {% assign post_lang = post.lang | default: 'zh' | downcase %}
 {% if post_lang contains 'en' %}
   {% assign post_lang_label = 'EN' %}
-  {% assign post_lang_badge_class = 'badge badge-primary' %}
+  {% assign post_lang_badge_class = 'af-badge af-badge--primary' %}
 {% else %}
   {% assign post_lang_label = '中文' %}
-  {% assign post_lang_badge_class = 'badge badge-secondary' %}
+  {% assign post_lang_badge_class = 'af-badge af-badge--neutral' %}
 {% endif %}
 <p class="post-meta">
   <span class="{{ post_lang_badge_class }} mr-1">{{ post_lang_label }}</span>
@@ -51,3 +54,4 @@
     {% endif %}
   {% endif %}
 </p>
+{%- endif -%}

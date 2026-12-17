@@ -180,19 +180,34 @@ function auditBuiltHtml() {
     assert.ok(!scriptSrc.includes("'unsafe-eval'"), `script-src must not contain 'unsafe-eval' in ${rel}`);
     assert.ok(!scriptSrc.includes("'unsafe-hashes'"), `script-src must not contain 'unsafe-hashes' in ${rel}`);
     assert.ok(!scriptSrc.includes("https:"), `script-src must not contain wildcard https: in ${rel}`);
-    for (const origin of ["'self'", "https://cdn.jsdelivr.net", "https://badge.dimensions.ai", "https://d1bxh8uas1mnw7.cloudfront.net"]) {
+    for (const origin of ["'self'", "https://cdn.jsdelivr.net", "https://giscus.app"]) {
       assert.ok(scriptSrc.includes(origin), `script-src missing ${origin} in ${rel}`);
+    }
+    const disallowedBadgeOrigins = ["https://badge.dimensions.ai", "https://d1bxh8uas1mnw7.cloudfront.net", "https://embed.altmetric.com"];
+    for (const origin of disallowedBadgeOrigins) {
+      assert.ok(!scriptSrc.includes(origin), `script-src must not contain removed badge origin ${origin} in ${rel}`);
     }
     assert.ok(
       scriptSrc.some((token) => /^'sha256-[A-Za-z0-9+/=]+'$/.test(token)),
       `script-src must include SHA-256 hash tokens for inline scripts in ${rel}`
     );
 
+    const styleSrc = directives.get("style-src") || [];
+    for (const origin of disallowedBadgeOrigins) {
+      assert.ok(!styleSrc.includes(origin), `style-src must not contain removed badge origin ${origin} in ${rel}`);
+    }
+
     for (const directiveName of ["style-src", "font-src"]) {
-      const tokens = directives.get(directiveName) || [];
-      assert.ok(!tokens.includes("https:"), `${directiveName} must not contain wildcard https: in ${rel}`);
-      for (const origin of ["https://cdn.jsdelivr.net", "https://fonts.googleapis.com", "https://fonts.gstatic.com"]) {
-        assert.ok(tokens.includes(origin), `${directiveName} missing ${origin} in ${rel}`);
+      const tokenSet = new Set(directives.get(directiveName) || []);
+      assert.ok(!tokenSet.has("https:"), `${directiveName} must not contain wildcard https: in ${rel}`);
+      const requiredOrigins = [
+        "https://cdn.jsdelivr.net",
+        "https://fonts.googleapis.com",
+        "https://fonts.gstatic.com",
+        ...(directiveName === "style-src" ? ["https://giscus.app"] : []),
+      ];
+      for (const origin of requiredOrigins) {
+        assert.ok(tokenSet.has(origin), `${directiveName} missing ${origin} in ${rel}`);
       }
     }
 
@@ -203,12 +218,9 @@ function auditBuiltHtml() {
     const inlineHandlers = findInlineEventHandlers(html);
     assert.deepEqual(inlineHandlers, [], `Inline event handler attribute(s) still present in ${rel}: ${inlineHandlers.join(", ")}`);
 
-    const googleFontsLinkMatch = html.match(/<link\b[^>]*fonts\.googleapis\.com[^>]*>/i);
-    assert.ok(googleFontsLinkMatch, `Missing Google Fonts stylesheet link in ${rel}`);
-    const googleFontsTag = googleFontsLinkMatch[0];
-    assert.ok(/\brel=(?:"stylesheet"|'stylesheet'|stylesheet\b)/i.test(googleFontsTag), `Google Fonts link must have rel="stylesheet" in ${rel}`);
-    assert.ok(!/\bmedia=(?:"print"|'print'|print\b)/i.test(googleFontsTag), `Google Fonts link must not use media="print" in ${rel}`);
-    assert.ok(!/\bonload\s*=/i.test(googleFontsTag), `Google Fonts link must not use inline onload in ${rel}`);
+    assert.ok(!/<img\b[^>]*\bonerror=/i.test(html), `Inline <img onerror=...> attribute still present in ${rel}`);
+    assert.ok(!/<link\b[^>]*\bonload=/i.test(html), `Inline <link onload=...> attribute still present in ${rel}`);
+    assert.ok(!/<link\b[^>]*\bhref=["']?[^"'\s>]*fonts\.googleapis\.com/i.test(html), `Unintended Google Fonts <link> tag still present in ${rel}`);
 
     if (/^blog\/\d{4}\/[^/]+\/index\.html$/.test(rel)) {
       blogPostRoutes.push(`/${rel}`);
@@ -249,22 +261,17 @@ function startStaticServer() {
   });
 }
 
-async function createMonitoredPage(context, baseUrl, giscusRequests) {
+async function createMonitoredPage(context, baseUrl, giscusRequests, googleFontsRequests) {
   const page = await context.newPage();
 
   // Stub third-party network requests so the test is deterministic and works offline.
-  // Fulfill Google Fonts with stub CSS so any regressions back to link[onload] still fire.
   await page.route("**/*", (route) => {
     const reqUrl = route.request().url();
     if (reqUrl.startsWith(baseUrl) || reqUrl.startsWith("data:")) {
       return route.continue();
     }
-    if (reqUrl.startsWith("https://fonts.googleapis.com/")) {
-      return route.fulfill({
-        status: 200,
-        contentType: "text/css; charset=utf-8",
-        body: "/* stubbed google fonts for offline CSP test */",
-      });
+    if (reqUrl.includes("fonts.googleapis.com") || reqUrl.includes("fonts.gstatic.com")) {
+      googleFontsRequests.push(reqUrl);
     }
     if (reqUrl.includes("giscus.app")) {
       giscusRequests.push(reqUrl);
@@ -286,21 +293,15 @@ async function createMonitoredPage(context, baseUrl, giscusRequests) {
   return page;
 }
 
-async function assertGoogleFontsActive(page, routeLabel) {
-  const fontLinkState = await page.evaluate(() => {
-    const link = document.querySelector('link[rel="stylesheet"][href*="fonts.googleapis.com"]');
-    if (!link) return null;
-    return {
-      href: link.getAttribute("href"),
-      mediaAttr: link.getAttribute("media"),
-      mediaProp: link.media,
-      hasOnload: link.hasAttribute("onload"),
-    };
+async function assertNoGoogleFontsLink(page, routeLabel) {
+  const fontLinkCount = await page.evaluate(() => {
+    return document.querySelectorAll('link[href*="fonts.googleapis.com"]').length;
   });
-  assert.ok(fontLinkState, `Expected Google Fonts stylesheet link on ${routeLabel}`);
-  assert.equal(fontLinkState.hasOnload, false, `Google Fonts link must not have inline onload on ${routeLabel}`);
-  assert.notEqual(fontLinkState.mediaAttr, "print", `Google Fonts link remained stuck at media="print" on ${routeLabel}`);
-  assert.notEqual(fontLinkState.mediaProp, "print", `Google Fonts link.media remained "print" on ${routeLabel}`);
+  assert.equal(fontLinkCount, 0, `Unexpected Google Fonts stylesheet link on ${routeLabel}`);
+  const onloadCount = await page.evaluate(() => {
+    return document.querySelectorAll("link[onload]").length;
+  });
+  assert.equal(onloadCount, 0, `Unexpected link[onload] on ${routeLabel}`);
 }
 
 async function verifyLiveBrowserEnforcement(blogPostRoutes) {
@@ -314,21 +315,25 @@ async function verifyLiveBrowserEnforcement(blogPostRoutes) {
   try {
     const context = await browser.newContext();
     const giscusRequests = [];
+    const googleFontsRequests = [];
 
     // --- Home page (/index.html) ---
-    const homePage = await createMonitoredPage(context, baseUrl, giscusRequests);
+    const homePage = await createMonitoredPage(context, baseUrl, giscusRequests, googleFontsRequests);
     await homePage.goto(`${baseUrl}/index.html`, { waitUntil: "networkidle" });
 
     // 1. No CSP violations on normal page load.
     const initialViolations = await homePage.evaluate(() => window.__cspViolations);
     assert.deepEqual(initialViolations, [], `Unexpected CSP violations on /index.html load: ${JSON.stringify(initialViolations)}`);
 
-    // 2. Google Fonts stylesheet is active for screen media (not stuck at media="print").
-    await assertGoogleFontsActive(homePage, "/index.html");
+    // 2. Disabled Google Fonts emits no stylesheet link or inline onload handler.
+    await assertNoGoogleFontsLink(homePage, "/index.html");
 
-    // 3. Inline hashed scripts executed properly: theme initialized.
+    // 3. Inline hashed scripts executed properly: theme and alFolio runtime config initialized.
     const themeAttr = await homePage.evaluate(() => document.documentElement.getAttribute("data-theme"));
     assert.ok(themeAttr === "light" || themeAttr === "dark", `Expected data-theme to be initialized, got: ${themeAttr}`);
+
+    const hasAlFolioConfig = await homePage.evaluate(() => Boolean(window.alFolio && typeof window.alFolio.compatBootstrap === "boolean"));
+    assert.ok(hasAlFolioConfig, "Expected inline hashed script to initialize window.alFolio");
 
     // 4. Pagefind search modal integration works via assets/js/pagefind-modal.js with zero CSP violations.
     const hasPagefindScript = await homePage.evaluate(() => Boolean(document.querySelector('script[src*="pagefind-modal.js"]')));
@@ -393,13 +398,14 @@ async function verifyLiveBrowserEnforcement(blogPostRoutes) {
 
     // --- Blog post route ---
     const blogPostRoute = blogPostRoutes[0];
-    const postPage = await createMonitoredPage(context, baseUrl, giscusRequests);
+    const postPage = await createMonitoredPage(context, baseUrl, giscusRequests, googleFontsRequests);
     await postPage.goto(`${baseUrl}${blogPostRoute}`, { waitUntil: "networkidle" });
 
     const postViolations = await postPage.evaluate(() => window.__cspViolations);
     assert.deepEqual(postViolations, [], `Unexpected CSP violations on ${blogPostRoute}: ${JSON.stringify(postViolations)}`);
 
-    await assertGoogleFontsActive(postPage, blogPostRoute);
+    await assertNoGoogleFontsLink(postPage, blogPostRoute);
+    assert.deepEqual(googleFontsRequests, [], `Unexpected network request(s) to Google Fonts: ${JSON.stringify(googleFontsRequests)}`);
 
     const postThemeAttr = await postPage.evaluate(() => document.documentElement.getAttribute("data-theme"));
     assert.ok(postThemeAttr === "light" || postThemeAttr === "dark", `Expected data-theme on ${blogPostRoute}, got: ${postThemeAttr}`);

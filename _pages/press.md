@@ -464,7 +464,7 @@ _styles: |
     <div class="card h-100 shadow-sm">
       {% include card_image.liquid path="legacy/img/portfolio/star-UP-Page.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="B站官方校园星UP认证" %}
       <div class="card-body">
-        <h6 class="font-weight-bold">B站官方“校园星 UP”认证主页</h6>
+        <h3 class="h6 font-weight-bold">B站官方“校园星 UP”认证主页</h3>
         <p class="af-caption">频道「超级无敌麻辣串」，长期专注机器人软硬件设计、单片机、电机驱动与 AI 大模型应用。</p>
       </div>
     </div>
@@ -474,7 +474,7 @@ _styles: |
     <div class="card h-100 shadow-sm">
       {% include card_image.liquid path="legacy/img/portfolio/b-phone2.jpg" class="card-img-top img-fluid" sizes="(min-width: 930px) 450px, (min-width: 768px) 50vw, 95vw" alt="B站视频播放破百万" %}
       <div class="card-body">
-        <h6 class="font-weight-bold">原创科技内容播放突破 200 万次</h6>
+        <h3 class="h6 font-weight-bold">原创科技内容播放突破 200 万次</h3>
         <p class="af-caption">单期硬核拆解与算法演示视频引发开发者广泛讨论，沉淀了高粘性的开发者读者群体。</p>
       </div>
     </div>
@@ -493,8 +493,8 @@ _styles: |
 
 <div class="pk-block-header">
   <h3 class="h5 font-weight-bold">一句话简介 (One-Liner)</h3>
-  <button type="button" class="pk-copy-btn" data-copy-target="press-kit-oneliner" aria-label="复制一句话简介">
-    {% include icon.liquid name='copy' %} 复制简介
+  <button type="button" class="pk-copy-btn" data-copy-target="press-kit-oneliner">
+    {% include icon.liquid name='copy' %} 复制简介<span class="sr-only">（一句话简介）</span>
   </button>
 </div>
 <blockquote id="press-kit-oneliner" class="af-quote-block press-kit-surface">
@@ -503,8 +503,8 @@ _styles: |
 
 <div class="pk-block-header">
   <h3 class="h5 font-weight-bold">短版简介 (~100 字)</h3>
-  <button type="button" class="pk-copy-btn" data-copy-target="press-kit-short-bio" aria-label="复制短版简介">
-    {% include icon.liquid name='copy' %} 复制短版
+  <button type="button" class="pk-copy-btn" data-copy-target="press-kit-short-bio">
+    {% include icon.liquid name='copy' %} 复制短版<span class="sr-only">简介</span>
   </button>
 </div>
 <div id="press-kit-short-bio" class="af-surface-card press-kit-surface">
@@ -513,8 +513,8 @@ _styles: |
 
 <div class="pk-block-header">
   <h3 class="h5 font-weight-bold">完整版简介 (~300 字)</h3>
-  <button type="button" class="pk-copy-btn" data-copy-target="press-kit-full-bio" aria-label="复制完整版简介">
-    {% include icon.liquid name='copy' %} 复制完整版
+  <button type="button" class="pk-copy-btn" data-copy-target="press-kit-full-bio">
+    {% include icon.liquid name='copy' %} 复制完整版<span class="sr-only">简介</span>
   </button>
 </div>
 <div id="press-kit-full-bio" class="af-surface-card press-kit-surface">
@@ -532,8 +532,8 @@ _styles: |
 
 <div class="pk-block-header">
   <h3 class="h5 font-weight-bold">硬事实速查表 (Fact Sheet，可直接引用)</h3>
-  <button type="button" class="pk-copy-btn" data-copy-target="press-kit-fact-sheet" aria-label="复制硬事实速查表">
-    {% include icon.liquid name='copy' %} 复制速查表
+  <button type="button" class="pk-copy-btn" data-copy-target="press-kit-fact-sheet">
+    {% include icon.liquid name='copy' %} 复制速查表<span class="sr-only">（硬事实速查表）</span>
   </button>
 </div>
 <div class="table-responsive">
@@ -560,14 +560,14 @@ _styles: |
     <div class="pk-portrait-group">
       <span class="pk-portrait-item">
         <a href="/assets/img/prof_pic.jpg" target="_blank" rel="noopener noreferrer">高清证件肖像照</a>
-        <button type="button" class="pk-copy-btn" data-copy-text="{{ site.url }}/assets/img/prof_pic.jpg" aria-label="复制高清证件肖像照链接">
-          {% include icon.liquid name='copy' %} 复制链接
+        <button type="button" class="pk-copy-btn" data-copy-text="{{ site.url }}/assets/img/prof_pic.jpg">
+          {% include icon.liquid name='copy' %} 复制链接<span class="sr-only">（高清证件肖像照）</span>
         </button>
       </span>
       <span class="pk-portrait-item">
         <a href="/legacy/img/portfolio/191207-DevFEST.jpg" target="_blank" rel="noopener noreferrer">开发者大会现场照</a>
-        <button type="button" class="pk-copy-btn" data-copy-text="{{ site.url }}/legacy/img/portfolio/191207-DevFEST.jpg" aria-label="复制开发者大会现场照链接">
-          {% include icon.liquid name='copy' %} 复制链接
+        <button type="button" class="pk-copy-btn" data-copy-text="{{ site.url }}/legacy/img/portfolio/191207-DevFEST.jpg">
+          {% include icon.liquid name='copy' %} 复制链接<span class="sr-only">（开发者大会现场照）</span>
         </button>
       </span>
     </div>
@@ -580,8 +580,8 @@ _styles: |
   <li class="pk-contact-item">
     <span class="pk-contact-label">{% include icon.liquid name='weixin' %} 微信联络</span>
     <code>towardsdawn</code>
-    <button type="button" class="pk-copy-btn" data-copy-text="towardsdawn" aria-label="复制微信号 towardsdawn">
-      {% include icon.liquid name='copy' %} 复制微信号
+    <button type="button" class="pk-copy-btn" data-copy-text="towardsdawn">
+      {% include icon.liquid name='copy' %} 复制微信号<span class="sr-only"> towardsdawn</span>
     </button>
     <button type="button" class="pk-copy-btn pk-copy-btn--primary" data-open-wechat-dialog aria-haspopup="dialog" aria-controls="wechat-contact-dialog">
       {% include icon.liquid name='qrcode' %} 微信名片 / 二维码
@@ -614,8 +614,8 @@ _styles: |
     <div class="pk-wechat-id-box">
       <span>微信号：</span>
       <code class="pk-wechat-id-code">towardsdawn</code>
-      <button type="button" class="pk-copy-btn pk-copy-btn--primary" data-copy-text="towardsdawn" aria-label="复制微信号 towardsdawn">
-        {% include icon.liquid name='copy' %} 一键复制
+      <button type="button" class="pk-copy-btn pk-copy-btn--primary" data-copy-text="towardsdawn">
+        {% include icon.liquid name='copy' %} 一键复制<span class="sr-only">微信号 towardsdawn</span>
       </button>
     </div>
     <p class="pk-wechat-note">添加好友时请备注您的<strong>机构 / 媒体名称与来意</strong>，以便第一时间通过并对接。</p>
