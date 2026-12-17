@@ -1,0 +1,17 @@
+{% if include.variant == 'list' %}
+  {% for item in include.items %}
+    <li>
+      <i class="{{ include.icon_class }}"></i> <a href="{{ item | slugify | prepend: include.base_path | relative_url }}">{{ item }}</a>
+    </li>
+    {% unless forloop.last %}
+      <p>&bull;</p>
+    {% endunless %}
+  {% endfor %}
+{% else %}
+  {% for item in include.items %}
+    <a href="{{ item | slugify | prepend: include.base_path | relative_url }}"> <i class="{{ include.icon_class }}"></i> {{ item -}}</a>
+    {% unless forloop.last %}
+      &nbsp;
+    {% endunless %}
+  {% endfor %}
+{% endif %}

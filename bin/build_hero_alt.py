@@ -9,7 +9,7 @@ hero row is reported instead of guessed.
 """
 import csv, os, re, collections
 
-STAGE = os.environ.get("STAGE2_HOME", "/Users/max/.stage2")
+STAGE = os.environ.get("STAGE2_HOME", os.path.expanduser("~/.stage2"))
 
 def main():
     rows = list(csv.DictReader(open(os.path.join(STAGE, "plan.tsv")), delimiter="\t"))
