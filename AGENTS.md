@@ -25,15 +25,13 @@ Find your change on the left; edit only what is on the right.
 
 ## Stop sign
 
-**If your change would create any of these paths in this repo, it belongs in a gem instead:**
+**In upstream `al-folio`, creating any of these paths in the starter belongs in a gem instead:**
 
 ```
 _layouts/   _includes/   _sass/   _scripts/   assets/tailwind/   tailwind.config.js   assets/webfonts/
 ```
 
-`npm run lint:style-contract` fails CI when any of them exists here, and it also rejects `build:css` / `build:tailwind` npm scripts. Do not add a starter-local Tailwind or CSS build pipeline.
-
-This restriction applies to **this repo only**. A user's own site created from this template _may_ legally shadow gem-owned files — see [local overrides: your site vs. this repo](docs/ARCHITECTURE.md#local-overrides-your-site-vs-this-repo).
+`npm run lint:style-contract` (defined in `package.json`) is an optional upstream local script — **not** an active CI gate in this repository — that checks those paths and rejects `build:css` / `build:tailwind` npm scripts. Because this repo is a deployed personal site rather than the upstream starter, it intentionally includes local overrides under `_layouts/` and `_includes/` (tracked in `.al-folio-overrides.yml`). Do not add a local Tailwind or CSS build pipeline, and prefer gem-owned behavior unless a local override is needed — see [local overrides: your site vs. this repo](docs/ARCHITECTURE.md#local-overrides-your-site-vs-this-repo).
 
 ## Three failures that produce no error message
 
@@ -53,13 +51,13 @@ npm ci
 npm run lint:prettier
 pip install pre-commit
 pre-commit run --all-files
-npm run lint:style-contract
 bundle exec jekyll build
+npx --yes pagefind --site _site
 bin/check_internal_links.sh _site
+python3 bin/check_asset_hygiene.py --site _site
 python3 -m unittest discover -s test -p 'test_*.py' -v
 bash test/integration_security_excludes.sh
 npm run test:csp
-bundle exec jekyll build --baseurl /al-folio
 bash test/integration_comments.sh
 bash test/integration_plugin_toggles.sh
 bash test/integration_distill.sh
@@ -73,18 +71,18 @@ bundle exec al-folio upgrade audit
 bundle exec al-folio upgrade overrides audit
 bundle exec al-folio upgrade report
 docker compose up -d
-curl -fsS http://127.0.0.1:8080/al-folio/ >/dev/null
+curl -fsS http://127.0.0.1:8080/ >/dev/null
 bin/check_internal_links.sh
 docker compose logs --tail=80
 docker compose down
 ```
 
-Site regression suites (`python3 -m unittest discover -s test -p 'test_*.py' -v`, `bash test/integration_security_excludes.sh`, and `npm run test:csp`) are enforced by `.github/workflows/site-tests.yml`, and `bash test/integration_upgrade_cli.sh` is enforced by `.github/workflows/upgrade-check.yml`. For this personal site's blank `baseurl`, run `bin/check_internal_links.sh _site` after a plain `bundle exec jekyll build` (matching `deploy.yml`), or run `bin/check_internal_links.sh` with no arguments while `docker compose up -d` is running to copy `_site` from the container. Docker note: v1 uses `/srv/jekyll/bin/entry_point.sh` and serves from container-local `/tmp/_site` to avoid host bind-mount write deadlocks.
+Site regression suites (`python3 -m unittest discover -s test -p 'test_*.py' -v`, `bash test/integration_security_excludes.sh`, and `npm run test:csp`) are enforced by `.github/workflows/site-tests.yml`, and `bash test/integration_upgrade_cli.sh` is enforced by `.github/workflows/upgrade-check.yml`; run the other `test/integration_*.sh` scripts locally as relevant to the areas your change touches. For this personal site's blank `baseurl`, run `npx --yes pagefind --site _site`, `bin/check_internal_links.sh _site`, and `python3 bin/check_asset_hygiene.py --site _site` after a plain `bundle exec jekyll build` (matching `deploy.yml` and `asset-hygiene.yml`), or run `bin/check_internal_links.sh` with no arguments while `docker compose up -d` is running to copy `_site` from the container. Docker note: v1 uses `/srv/jekyll/bin/entry_point.sh` and serves from container-local `/tmp/_site` to avoid host bind-mount write deadlocks.
 
 ## Before you open a PR
 
 - Keep starter work here; route runtime behavior to the owning plugin repo.
-- Run `npm run lint:prettier` (Prettier with `@shopify/prettier-plugin-liquid`, `printWidth: 150`). `npx prettier . --write` fixes formatting.
+- Run `npm run lint:prettier` (Prettier with `@shopify/prettier-plugin-liquid`, `printWidth: 150`). Run `npm run format:prettier` to fix formatting.
 - Run `pre-commit run --all-files` (install with `pip install pre-commit`; run `pre-commit install` to enable local git hooks). CI enforces all hooks in `.pre-commit-config.yaml` on pull requests and pushes to `main`/`master`.
 - Run `python3 -m unittest discover -s test -p 'test_*.py' -v`, `bash test/integration_security_excludes.sh`, and `npm run test:csp` (after `bundle exec jekyll build`) to match `.github/workflows/site-tests.yml`.
 - Run `bin/check_internal_links.sh _site` after a plain `bundle exec jekyll build` (blank `baseurl`), or `bin/check_internal_links.sh` against the running Docker container, to verify internal links and assets before pushing.
