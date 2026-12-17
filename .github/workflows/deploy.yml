@@ -15,14 +15,10 @@ on:
       - "**.yml"
       - "Gemfile"
       - "Gemfile.lock"
+      - ".ruby-version"
+      - ".node-version"
       - "!.github/workflows/axe.yml"
-      - "!.github/workflows/broken-links.yml"
-      - "!.github/workflows/deploy-docker-tag.yml"
-      - "!.github/workflows/deploy-image.yml"
-      - "!.github/workflows/docker-slim.yml"
-      - "!.github/workflows/lighthouse-badger.yml"
       - "!.github/workflows/prettier.yml"
-      - "!lighthouse_results/**"
       - "!docs/CONTRIBUTING.md"
       - "!docs/CUSTOMIZE.md"
       - "!docs/FAQ.md"
@@ -42,14 +38,10 @@ on:
       - "**.yml"
       - "Gemfile"
       - "Gemfile.lock"
+      - ".ruby-version"
+      - ".node-version"
       - "!.github/workflows/axe.yml"
-      - "!.github/workflows/broken-links.yml"
-      - "!.github/workflows/deploy-docker-tag.yml"
-      - "!.github/workflows/deploy-image.yml"
-      - "!.github/workflows/docker-slim.yml"
-      - "!.github/workflows/lighthouse-badger.yml"
       - "!.github/workflows/prettier.yml"
-      - "!lighthouse_results/**"
       - "!docs/CONTRIBUTING.md"
       - "!docs/CUSTOMIZE.md"
       - "!docs/FAQ.md"
@@ -60,6 +52,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   deploy:
     # available images: https://github.com/actions/runner-images#available-images
@@ -67,23 +63,15 @@ jobs:
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
-      - name: Setup Ruby 💎
-        uses: ruby/setup-ruby@v1
+      - name: Setup site toolchain 🧰
+        uses: ./.github/actions/setup-site-toolchain
         with:
-          ruby-version: "3.3.5"
-          bundler-cache: true
+          setup-node: true
       - name: Setup Python 🐍
         uses: actions/setup-python@v7
         with:
           python-version: "3.13"
           cache: "pip" # caching pip dependencies
-      - name: Setup Node 🧰
-        uses: actions/setup-node@v7
-        with:
-          node-version: "20"
-          cache: "npm"
-      - name: Install JS deps 📦
-        run: npm ci
       - name: Update _config.yml ⚙️
         uses: fjogeleit/yaml-update-action@dffe9a5223d84653c13374032382f6bb5de8e5ef # v0.17.0
         with:

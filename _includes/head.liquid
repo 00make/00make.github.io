@@ -25,7 +25,6 @@
 {% if page.pretty_table and site.al_folio.compat.bootstrap.enabled %}
   <!-- Bootstrap Table -->
   <link
-    defer
     rel="stylesheet"
     href="{{ site.third_party_libraries.bootstrap-table.url.css }}"
     integrity="{{ site.third_party_libraries.bootstrap-table.integrity.css }}"
@@ -36,7 +35,6 @@
 {% if page.toc and page.toc.sidebar %}
   <!-- Tocbot -->
   <link
-    defer
     rel="stylesheet"
     href="{{ site.third_party_libraries.tocbot.url.css }}"
     integrity="{{ site.third_party_libraries.tocbot.integrity.css }}"
@@ -49,7 +47,6 @@
   {% include plugins/al_icons_styles.liquid %}
 {% endif %}
 <link
-  defer
   rel="stylesheet"
   type="text/css"
   href="{{ site.third_party_libraries.google_fonts.url.fonts }}"
@@ -57,7 +54,6 @@
 
 <!-- Code Syntax Highlighting -->
 <link
-  defer
   rel="stylesheet"
   href="{{ '/assets/css/jekyll-pygments-themes-github.css' | relative_url | bust_file_cache }}"
   media=""
@@ -69,7 +65,6 @@
 {% if page.pseudocode %}
   <!-- pseudocode -->
   <link
-    defer
     rel="stylesheet"
     href="{{ site.third_party_libraries.pseudocode.url.css }}"
     integrity="{{ site.third_party_libraries.pseudocode.integrity.css }}"
@@ -86,11 +81,11 @@
 {% endcomment %}
 {% if site.icon.size <= 4 %}
   <link
-    rel="shortcut icon"
+    rel="icon"
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ site.icon }}</text></svg>"
   >
 {% elsif site.icon and site.icon != '' %}
-  <link rel="shortcut icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url | bust_file_cache}}">
+  <link rel="icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url | bust_file_cache}}">
 {% endif %}
 {% comment %}
   iOS home-screen bookmarks need `rel="apple-touch-icon"` pointing at a real raster
@@ -120,15 +115,16 @@
   <link rel="apple-touch-icon" href="{{ apple_touch_icon_url }}">
 {% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url | bust_css_cache }}">
+<link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url | bust_file_cache }}">
 {% if page.layout == 'cv' and site.plugins contains 'al_folio_cv' and site.al_folio.features.cv.enabled != false %}
   <link rel="stylesheet" href="{{ '/assets/css/al-folio-cv.css' | relative_url | bust_file_cache }}">
 {% endif %}
+<link rel="stylesheet" href="{{ '/assets/css/a11y-overrides.css' | relative_url | bust_file_cache }}">
 <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
 
 {% if site.enable_darkmode %}
   <!-- Dark Mode: minimal pre-paint bootstrap inline to prevent flicker; interactive toggle deferred -->
   <link
-    defer
     rel="stylesheet"
     href="{{ '/assets/css/jekyll-pygments-themes-native.css' | relative_url | bust_file_cache }}"
     media="none"
@@ -143,7 +139,6 @@
 {% if page.map %}
   <!-- GeoJSON support via Leaflet -->
   <link
-    defer
     rel="stylesheet"
     href="{{ site.third_party_libraries.leaflet.url.css }}"
     integrity="{{ site.third_party_libraries.leaflet.integrity.css }}"
@@ -154,7 +149,6 @@
 {% if page.code_diff %}
   <!-- diff2html -->
   <link
-    defer
     rel="stylesheet"
     href="{{ site.third_party_libraries.highlightjs.url.css.light }}"
     integrity="{{ site.third_party_libraries.highlightjs.integrity.css.light }}"
@@ -162,7 +156,6 @@
     media="screen and (prefers-color-scheme: light)"
   >
   <link
-    defer
     rel="stylesheet"
     href="{{ site.third_party_libraries.highlightjs.url.css.dark }}"
     integrity="{{ site.third_party_libraries.highlightjs.integrity.css.dark }}"
@@ -170,7 +163,6 @@
     media="screen and (prefers-color-scheme: dark)"
   >
   <link
-    defer
     rel="stylesheet"
     href="{{ site.third_party_libraries.diff2html.url.css }}"
     integrity="{{ site.third_party_libraries.diff2html.integrity.css }}"
