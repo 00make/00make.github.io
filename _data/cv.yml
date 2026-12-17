@@ -2,13 +2,13 @@ cv:
   name: 张振尧
   location: 中国·北京
   email: contact@zhangzhenyao.com
-  website: https://zhangzhenyao.com/press/#press-kit
+  website: https://zhangzhenyao.com/press/
   social_networks:
     - network: GitHub
       username: 00make
   custom_connections:
     - placeholder: "微信：towardsdawn"
-      url: https://zhangzhenyao.com/press/#press-kit
+      url: https://zhangzhenyao.com/press/
       fontawesome_icon: weixin
     - placeholder: "Bilibili：超级无敌麻辣串 (UID 450924546)"
       url: https://space.bilibili.com/450924546
