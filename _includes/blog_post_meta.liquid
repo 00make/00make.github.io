@@ -18,40 +18,40 @@
 {%- if include.variant == 'read_time' -%}
   {{- read_time_minutes -}}
 {%- else -%}
-{% assign post_lang = post.lang | default: 'zh' | downcase %}
-{% if post_lang contains 'en' %}
-  {% assign post_lang_label = 'EN' %}
-  {% assign post_lang_badge_class = 'af-badge af-badge--primary' %}
-{% else %}
-  {% assign post_lang_label = '中文' %}
-  {% assign post_lang_badge_class = 'af-badge af-badge--neutral' %}
-{% endif %}
-<p class="post-meta">
-  <span class="{{ post_lang_badge_class }} mr-1">{{ post_lang_label }}</span>
-  {% if include.variant == 'featured' %}
-    {% assign year = post.date | date: '%Y' %}
-    {{ t.reading_time.prefix }}
-    {{ read_time_minutes }}
-    {{ t.reading_time.suffix -}}
-    {%- if char_count > 200 %}
-      <span class="blog-longform-badge">长文</span>
-    {%- endif %}
-    &nbsp; &middot; &nbsp;
-    <a href="{{ year | prepend: '/blog/' | append: '/' | relative_url }}">
-      {% include icon.liquid name='calendar' class='site-icon--sm' %}
-      {{ year }}
-    </a>
+  {% assign post_lang = post.lang | default: 'zh' | downcase %}
+  {% if post_lang contains 'en' %}
+    {% assign post_lang_label = 'EN' %}
+    {% assign post_lang_badge_class = 'af-badge af-badge--primary' %}
   {% else %}
-    {{ t.reading_time.prefix }}
-    {{ read_time_minutes }}
-    {{ t.reading_time.suffix }} &nbsp; &middot; &nbsp;
-    {{ post.date | date: t.dates.format }}
-    {% if char_count > 200 %}
-      &nbsp; &middot; &nbsp; <span class="blog-longform-badge">长文</span>
-    {% endif %}
-    {% if post.external_source %}
-      &nbsp; &middot; &nbsp; {{ post.external_source }}
-    {% endif %}
+    {% assign post_lang_label = '中文' %}
+    {% assign post_lang_badge_class = 'af-badge af-badge--neutral' %}
   {% endif %}
-</p>
+  <p class="post-meta">
+    <span class="{{ post_lang_badge_class }} mr-1">{{ post_lang_label }}</span>
+    {% if include.variant == 'featured' %}
+      {% assign year = post.date | date: '%Y' %}
+      {{ t.reading_time.prefix }}
+      {{ read_time_minutes }}
+      {{ t.reading_time.suffix -}}
+      {%- if char_count > 200 %}
+        <span class="blog-longform-badge">长文</span>
+      {%- endif %}
+      &nbsp; &middot; &nbsp;
+      <a href="{{ year | prepend: '/blog/' | append: '/' | relative_url }}">
+        {% include icon.liquid name='calendar' class='site-icon--sm' %}
+        {{ year }}
+      </a>
+    {% else %}
+      {{ t.reading_time.prefix }}
+      {{ read_time_minutes }}
+      {{ t.reading_time.suffix }} &nbsp; &middot; &nbsp;
+      {{ post.date | date: t.dates.format }}
+      {% if char_count > 200 %}
+        &nbsp; &middot; &nbsp; <span class="blog-longform-badge">长文</span>
+      {% endif %}
+      {% if post.external_source %}
+        &nbsp; &middot; &nbsp; {{ post.external_source }}
+      {% endif %}
+    {% endif %}
+  </p>
 {%- endif -%}
