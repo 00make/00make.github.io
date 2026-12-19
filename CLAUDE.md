@@ -37,8 +37,7 @@ bundle exec al-folio upgrade overrides diff <path>    # then `overrides accept <
 
 Active CI gates (see `AGENTS.md` for the full local verification command set):
 
-- `deploy.yml` — builds the site, builds the Pagefind search index (`npx --yes pagefind --site _site`), checks local links with Lychee, and runs `bin/check_internal_links.sh _site`.
-- `asset-hygiene.yml` — builds the site and runs `python3 bin/check_asset_hygiene.py --site _site` and `bash bin/check_internal_links.sh _site` on pull requests touching site/asset paths.
+- `deploy.yml` — builds the site, builds the Pagefind search index (`npx --yes pagefind --site _site`), checks local links with Lychee, runs `bin/check_internal_links.sh _site`, and (on pull requests) runs `python3 bin/check_asset_hygiene.py --site _site`.
 - `pre-commit.yml` — runs `pre-commit run --all-files --show-diff-on-failure` for all hooks in `.pre-commit-config.yaml`.
 - `prettier.yml` — Prettier with `@shopify/prettier-plugin-liquid` and `printWidth: 150`. Run `npm run lint:prettier` before pushing; `npx prettier . --write` fixes.
 - `upgrade-check.yml` — `bundle exec al-folio upgrade audit`.

@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - "assets/**"
+      - "legacy/**"
       - "**.bib"
       - "**.html"
       - "**.js"
@@ -17,6 +18,10 @@ on:
       - "Gemfile.lock"
       - ".ruby-version"
       - ".node-version"
+      - "bin/check_asset_hygiene.py"
+      - "bin/check_internal_links.sh"
+      - "bin/check_press_links.py"
+      - ".github/asset-hygiene-allowlist.txt"
       - "!.github/workflows/axe.yml"
       - "!.github/workflows/prettier.yml"
       - "!docs/CONTRIBUTING.md"
@@ -30,6 +35,7 @@ on:
       - main
     paths:
       - "assets/**"
+      - "legacy/**"
       - "**.bib"
       - "**.html"
       - "**.js"
@@ -40,6 +46,10 @@ on:
       - "Gemfile.lock"
       - ".ruby-version"
       - ".node-version"
+      - "bin/check_asset_hygiene.py"
+      - "bin/check_internal_links.sh"
+      - "bin/check_press_links.py"
+      - ".github/asset-hygiene-allowlist.txt"
       - "!.github/workflows/axe.yml"
       - "!.github/workflows/prettier.yml"
       - "!docs/CONTRIBUTING.md"
@@ -75,6 +85,10 @@ jobs:
           args: --offline --root-dir ${{ github.workspace }}/_site --no-progress '_site/**/*.html'
       - name: Check internal links 🔎
         run: bin/check_internal_links.sh _site
+      - name: Check static asset hygiene 🧹
+        run: python3 bin/check_asset_hygiene.py --site _site
+      - name: Check press page external links 🔗
+        run: python3 bin/check_press_links.py
       - name: Upload site artifact ⬆️
         if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -91,6 +105,8 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Download site artifact ⬇️
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
