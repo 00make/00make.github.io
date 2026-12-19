@@ -1,0 +1,1191 @@
+---
+---
+
+/*
+ * Theme-token semantic components for al-folio (Tailwind v4 without Bootstrap compat).
+ * Uses al_folio_core CSS custom properties with WCAG AA (>= 4.5:1) contrast in light and dark modes.
+ */
+
+:root {
+  --af-muted-color: #4b5563;
+  --af-surface-subtle: #f8fafc;
+  --af-border-subtle: var(--global-divider-color);
+
+  --af-primary-accent: var(--global-theme-color);
+  --af-primary-bg: #f3e8ff;
+  --af-primary-text: #7e22ce;
+  --af-primary-border: #d8b4fe;
+
+  --af-success-accent: var(--global-tip-block);
+  --af-success-bg: var(--global-tip-block-bg);
+  --af-success-text: var(--global-tip-block-text);
+  --af-success-border: #86efac;
+  --af-success-metric: #157347;
+
+  --af-info-accent: #0284c7;
+  --af-info-bg: #e0f2fe;
+  --af-info-text: #075985;
+  --af-info-border: #7dd3fc;
+
+  --af-warning-accent: var(--global-warning-block);
+  --af-warning-bg: var(--global-warning-block-bg);
+  --af-warning-text: var(--global-warning-block-text);
+  --af-warning-border: #facc15;
+
+  --af-danger-accent: var(--global-danger-block);
+  --af-danger-bg: var(--global-danger-block-bg);
+  --af-danger-text: var(--global-danger-block-text);
+  --af-danger-border: #fca5a5;
+
+  --af-neutral-accent: var(--global-text-color-light);
+  --af-neutral-bg: #f1f5f9;
+  --af-neutral-text: #334155;
+  --af-neutral-border: #cbd5e1;
+
+  --af-dark-accent: #334155;
+  --af-dark-bg: #1e293b;
+  --af-dark-text: #f8fafc;
+  --af-dark-border: #334155;
+}
+
+html[data-theme="dark"] {
+  --af-muted-color: #b0b8c4;
+  --af-surface-subtle: #272c31;
+  --af-border-subtle: var(--global-divider-color);
+
+  --af-primary-accent: var(--global-theme-color);
+  --af-primary-bg: #103240;
+  --af-primary-text: #7dd3fc;
+  --af-primary-border: #2698ba;
+
+  --af-success-accent: var(--global-tip-block);
+  --af-success-bg: var(--global-tip-block-bg);
+  --af-success-text: var(--global-tip-block-text);
+  --af-success-border: #42b983;
+  --af-success-metric: #4ade80;
+
+  --af-info-accent: #38bdf8;
+  --af-info-bg: #0c3547;
+  --af-info-text: #bae6fd;
+  --af-info-border: #38bdf8;
+
+  --af-warning-accent: var(--global-warning-block);
+  --af-warning-bg: var(--global-warning-block-bg);
+  --af-warning-text: var(--global-warning-block-text);
+  --af-warning-border: #e7c000;
+
+  --af-danger-accent: var(--global-danger-block);
+  --af-danger-bg: var(--global-danger-block-bg);
+  --af-danger-text: var(--global-danger-block-text);
+  --af-danger-border: #ef4444;
+
+  --af-neutral-accent: var(--global-text-color-light);
+  --af-neutral-bg: #2d333b;
+  --af-neutral-text: #e2e8f0;
+  --af-neutral-border: #4b5563;
+
+  --af-dark-accent: #94a3b8;
+  --af-dark-bg: #334155;
+  --af-dark-text: #f1f5f9;
+  --af-dark-border: #64748b;
+}
+
+/* Semantic pill badges */
+.af-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.af-badge--primary {
+  background-color: var(--af-primary-bg);
+  color: var(--af-primary-text);
+  border-color: var(--af-primary-border);
+}
+
+.af-badge--success {
+  background-color: var(--af-success-bg);
+  color: var(--af-success-text);
+  border-color: var(--af-success-border);
+}
+
+.af-badge--info {
+  background-color: var(--af-info-bg);
+  color: var(--af-info-text);
+  border-color: var(--af-info-border);
+}
+
+.af-badge--warning {
+  background-color: var(--af-warning-bg);
+  color: var(--af-warning-text);
+  border-color: var(--af-warning-border);
+}
+
+.af-badge--danger {
+  background-color: var(--af-danger-bg);
+  color: var(--af-danger-text);
+  border-color: var(--af-danger-border);
+}
+
+.af-badge--neutral {
+  background-color: var(--af-neutral-bg);
+  color: var(--af-neutral-text);
+  border-color: var(--af-neutral-border);
+}
+
+.af-badge--dark {
+  background-color: var(--af-dark-bg);
+  color: var(--af-dark-text);
+  border-color: var(--af-dark-border);
+}
+
+/* Card accent borders (top variant for awards, left variant for talks) */
+.card.af-card-accent-top {
+  border: 1px solid var(--af-border-subtle);
+  border-top-width: 3px;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.card.af-card-accent-top--primary {
+  border-top-color: var(--af-primary-accent);
+}
+
+.card.af-card-accent-top--success {
+  border-top-color: var(--af-success-accent);
+}
+
+.card.af-card-accent-top--info {
+  border-top-color: var(--af-info-accent);
+}
+
+.card.af-card-accent-top--warning {
+  border-top-color: var(--af-warning-accent);
+}
+
+.card.af-card-accent-top--danger {
+  border-top-color: var(--af-danger-accent);
+}
+
+.card.af-card-accent-top--neutral {
+  border-top-color: var(--af-neutral-accent);
+}
+
+.card.af-card-accent-top--dark {
+  border-top-color: var(--af-dark-accent);
+}
+
+.card.af-card-accent-left {
+  border: 1px solid var(--af-border-subtle);
+  border-left-width: 4px;
+  border-radius: 0.5rem;
+}
+
+.card.af-card-accent-left--primary {
+  border-left-color: var(--af-primary-accent);
+}
+
+.card.af-card-accent-left--success {
+  border-left-color: var(--af-success-accent);
+}
+
+.card.af-card-accent-left--info {
+  border-left-color: var(--af-info-accent);
+}
+
+.card.af-card-accent-left--warning {
+  border-left-color: var(--af-warning-accent);
+}
+
+.card.af-card-accent-left--danger {
+  border-left-color: var(--af-danger-accent);
+}
+
+.card.af-card-accent-left--neutral {
+  border-left-color: var(--af-neutral-accent);
+}
+
+.card.af-card-accent-left--dark {
+  border-left-color: var(--af-dark-accent);
+}
+
+/* Ensure card body text remains legible in dark mode */
+.card .card-text {
+  color: var(--global-text-color);
+}
+
+.card .card-text.af-muted,
+.card .card-text.af-caption {
+  color: var(--af-muted-color);
+}
+
+/* Callout panels & theme-aware surfaces */
+.af-callout {
+  background-color: var(--af-surface-subtle);
+  color: var(--global-text-color);
+  border: 1px solid var(--af-border-subtle);
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.af-surface-card {
+  background-color: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  border: 1px solid var(--af-border-subtle);
+  border-radius: 0.375rem;
+  padding: 1rem;
+}
+
+.af-quote-block {
+  background-color: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  border: 1px solid var(--af-border-subtle);
+  border-left: 4px solid var(--global-theme-color);
+  border-radius: 0.375rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Typography & hierarchy helpers */
+.af-muted {
+  color: var(--af-muted-color);
+}
+
+.af-caption {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--af-muted-color);
+}
+
+.af-subtitle {
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--af-muted-color);
+  margin-top: -0.25rem;
+}
+
+.af-section-heading {
+  color: var(--global-text-color);
+  border-bottom: 1px solid var(--global-divider-color);
+  padding-bottom: 0.5rem;
+}
+
+/* Metric highlights on About and EN pages */
+.af-metric-value {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+div.af-metric-value,
+p.af-metric-value {
+  font-size: 1.5rem;
+}
+
+.af-metric-value--primary {
+  color: var(--af-primary-accent);
+}
+
+.af-metric-value--success {
+  color: var(--af-success-metric);
+}
+
+/* Bordered fact table (Press Kit) */
+.af-table-bordered {
+  width: 100%;
+  margin-bottom: 0;
+  border-collapse: collapse;
+  background-color: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  border: 1px solid var(--global-divider-color);
+}
+
+.af-table-bordered th,
+.af-table-bordered td {
+  border: 1px solid var(--global-divider-color);
+  padding: 0.5rem 0.75rem;
+  color: var(--global-text-color);
+  vertical-align: top;
+}
+
+.af-table-bordered th {
+  font-weight: 600;
+  background-color: var(--af-surface-subtle);
+}
+
+/* Action buttons & layout utilities */
+.af-btn-outline-primary {
+  color: var(--af-primary-text);
+  border-color: var(--af-primary-accent);
+  background-color: transparent;
+}
+
+.af-btn-outline-primary:hover,
+.af-btn-outline-primary:focus {
+  color: var(--global-hover-text-color);
+  background-color: var(--af-primary-accent);
+  border-color: var(--af-primary-accent);
+}
+
+.af-btn-outline-info {
+  color: var(--af-info-text);
+  border-color: var(--af-info-accent);
+  background-color: transparent;
+}
+
+.af-btn-outline-info:hover,
+.af-btn-outline-info:focus {
+  color: var(--global-hover-text-color);
+  background-color: var(--af-info-accent);
+  border-color: var(--af-info-accent);
+}
+
+.btn-outline-secondary {
+  color: var(--af-neutral-text);
+  border: 1px solid var(--af-neutral-border);
+  background-color: transparent;
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus {
+  color: var(--af-neutral-text);
+  background-color: var(--af-neutral-bg);
+  border-color: var(--af-neutral-accent);
+}
+
+.af-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.af-actions--between {
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.af-list {
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+  padding-left: 1.25rem;
+}
+
+.af-mt-1 {
+  margin-top: 0.25rem;
+}
+
+/* Responsive 5-item trademark column on /awards/ */
+.af-trademark-col {
+  position: relative;
+  width: 100%;
+  padding-right: 15px;
+  padding-left: 15px;
+  flex: 0 0 50%;
+  max-width: 50%;
+}
+
+@media (min-width: 768px) {
+  .af-trademark-col {
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
+  }
+}
+
+@media (min-width: 992px) {
+  .af-trademark-col {
+    flex: 0 0 20%;
+    max-width: 20%;
+  }
+}
+
+/* Repository cards container */
+.repositories {
+  gap: 1rem;
+}
+
+/* Inline SVG icons (replaces FontAwesome / Academicons / Scholar Icons webfonts) */
+.site-icon {
+  display: inline-block;
+  height: 1em;
+  width: auto;
+  vertical-align: -0.125em;
+  fill: currentColor;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.site-icon--sm {
+  height: 0.875em;
+  vertical-align: -0.1em;
+}
+
+.site-icon--xs {
+  height: 0.75em;
+  vertical-align: -0.08em;
+}
+
+.social .contact-icons a svg.site-icon {
+  width: auto;
+  height: 1em;
+  margin-bottom: 0;
+  color: var(--global-text-color);
+  transition: color 0.2s ease-in-out;
+}
+
+.social .contact-icons a:hover svg.site-icon,
+.social .contact-icons a:focus-visible svg.site-icon {
+  color: var(--global-theme-color);
+}
+
+/* Prevent long URLs in article content from overflowing narrow mobile viewports */
+.post article a {
+  overflow-wrap: anywhere;
+}
+
+/* Blog index layout & controls */
+.header-bar.blog-header-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  text-align: left;
+  padding-top: 0.5rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+.blog-header-bar__main {
+  min-width: 0;
+}
+
+.header-bar.blog-header-bar h1 {
+  color: var(--global-theme-color);
+  font-size: clamp(1.625rem, 3.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.header-bar.blog-header-bar h2 {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--af-muted-color);
+  margin: 0.3rem 0 0;
+}
+
+.blog-header-bar__rss {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--global-theme-color);
+  text-decoration: none;
+}
+
+.blog-header-bar__rss:hover,
+.blog-header-bar__rss:focus-visible {
+  color: var(--global-theme-color);
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .header-bar.blog-header-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding-top: 0.25rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .header-bar.blog-header-bar h1 {
+    font-size: 1.625rem;
+  }
+
+  .header-bar.blog-header-bar h2 {
+    font-size: 0.8125rem;
+  }
+}
+
+.blog-year-nav {
+  padding: 0.75rem 0 0.5rem;
+}
+
+.blog-year-nav__track {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.45rem;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  padding: 0.125rem 1.25rem 0.125rem 0.125rem;
+  scroll-padding-right: 1.25rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.blog-year-nav__track::-webkit-scrollbar {
+  display: none;
+}
+
+.blog-year-nav__label {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--global-text-color-light);
+  margin-right: 0.15rem;
+}
+
+.blog-year-nav__pill {
+  flex-shrink: 0;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.22rem 0.7rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none !important;
+  color: var(--global-text-color);
+  border: 1px solid var(--global-divider-color);
+  background-color: var(--global-bg-color);
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.blog-year-nav__pill:hover,
+.blog-year-nav__pill:focus-visible {
+  color: var(--global-theme-color);
+  border-color: color-mix(in srgb, var(--global-theme-color) 48%, transparent);
+  background-color: color-mix(in srgb, var(--global-theme-color) 8%, transparent);
+}
+
+@media (max-width: 640px) {
+  .blog-year-nav {
+    padding: 0.6rem 0 0.4rem;
+  }
+
+  .blog-year-nav__track {
+    gap: 0.375rem;
+    padding-right: 1.75rem;
+    scroll-padding-right: 1.75rem;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 1.5rem), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 1.5rem), transparent 100%);
+  }
+
+  .blog-year-nav__pill {
+    padding: 0.2rem 0.6rem;
+    font-size: 0.75rem;
+  }
+}
+
+.blog-topic-drawer {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+.blog-topic-drawer__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--af-muted-color);
+  background-color: var(--af-surface-subtle);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.blog-topic-drawer__summary::-webkit-details-marker {
+  display: none;
+}
+
+.blog-topic-drawer__summary:hover {
+  color: var(--global-text-color);
+  border-color: color-mix(in srgb, var(--global-theme-color) 40%, var(--global-divider-color));
+}
+
+.blog-topic-drawer__summary:focus-visible {
+  outline: 3px solid var(--a11y-focus-ring-color, var(--global-theme-color));
+  outline-offset: 2px;
+}
+
+.blog-topic-drawer__chevron {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.blog-topic-drawer[open] .blog-topic-drawer__chevron {
+  transform: rotate(180deg);
+}
+
+.tag-category-list.blog-topic-drawer__content {
+  margin-top: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.5rem;
+  background-color: var(--af-surface-subtle);
+  text-align: left;
+}
+
+.tag-category-list.blog-topic-drawer__content ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.35rem 0.6rem;
+}
+
+.tag-category-list.blog-topic-drawer__content ul li,
+.tag-category-list.blog-topic-drawer__content ul p {
+  padding: 0.15rem 0.1rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.blog-longform-badge {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  font-weight: 500;
+  border-radius: 999px;
+  background-color: var(--a11y-accent-bg, var(--global-theme-color));
+  color: var(--a11y-on-accent, #ffffff);
+  vertical-align: baseline;
+}
+
+.blog-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.85rem 0 0.25rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.5rem;
+  background-color: var(--af-surface-subtle);
+}
+
+.blog-filter-input,
+.blog-filter-select {
+  font-size: 0.8125rem;
+  padding: 0.375rem 0.6rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.375rem;
+  background-color: var(--global-bg-color);
+  color: var(--global-text-color);
+}
+
+.blog-filter-input {
+  flex: 1 1 220px;
+  min-width: 180px;
+}
+
+.blog-filter-select {
+  flex: 0 1 auto;
+}
+
+.blog-filter-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--global-text-color);
+  cursor: pointer;
+  user-select: none;
+}
+
+.blog-filter-reset {
+  font-size: 0.8125rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.375rem;
+  background-color: transparent;
+  color: var(--global-theme-color);
+  cursor: pointer;
+}
+
+.blog-filter-reset:hover {
+  background-color: var(--global-theme-color);
+  color: var(--global-hover-text-color, #fff);
+}
+
+.blog-filter-status {
+  margin-left: auto;
+  font-size: 0.8125rem;
+  color: var(--global-text-color-light);
+}
+
+.blog-filter-empty {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--global-text-color-light);
+}
+
+.post-list.blog-post-list > li {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+.post-list.blog-post-list .post-meta .af-badge,
+.featured-posts .post-meta .af-badge {
+  padding: 0.125rem 0.55rem;
+  margin-right: 0.35rem;
+  vertical-align: baseline;
+}
+
+.blog-pagination-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.blog-pagination-bar .af-pagination {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.blog-pagination-status {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--global-text-color-light);
+  white-space: nowrap;
+}
+
+/* Post chronological Previous / Next navigation */
+.af-post-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--af-border-subtle);
+}
+
+.af-post-nav__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.9rem 1rem;
+  background-color: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  border: 1px solid var(--af-border-subtle);
+  border-radius: 0.5rem;
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.af-post-nav__link--prev {
+  grid-column: 1;
+  text-align: left;
+}
+
+.af-post-nav__link--next {
+  grid-column: 2;
+  text-align: right;
+  align-items: flex-end;
+}
+
+.af-post-nav__link:hover,
+.af-post-nav__link:focus-visible {
+  background-color: var(--af-surface-subtle);
+  border-color: var(--global-theme-color);
+  color: var(--global-text-color);
+  text-decoration: none;
+}
+
+.af-post-nav__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--af-muted-color);
+}
+
+.af-post-nav__title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--global-text-color);
+}
+
+.af-post-nav__link:hover .af-post-nav__title,
+.af-post-nav__link:focus-visible .af-post-nav__title {
+  color: var(--global-theme-color);
+}
+
+.af-post-nav__date {
+  font-size: 0.8125rem;
+  color: var(--af-muted-color);
+}
+
+@media (max-width: 639px) {
+  .af-post-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .af-post-nav__link--prev,
+  .af-post-nav__link--next {
+    grid-column: 1;
+    text-align: left;
+    align-items: flex-start;
+  }
+}
+
+/*! purgecss start ignore */
+/* Heading permalink anchors inside #markdown-content */
+#markdown-content :is(h2, h3, h4) .af-heading-anchor {
+  display: inline-block;
+  margin-left: 0.35em;
+  padding: 0.05em 0.25em;
+  border-radius: 0.25rem;
+  color: var(--af-muted-color);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+#markdown-content :is(h2, h3, h4) .af-heading-anchor:hover,
+#markdown-content :is(h2, h3, h4) .af-heading-anchor:focus-visible {
+  color: var(--global-theme-color);
+  text-decoration: none;
+}
+
+/* Automatic post Table of Contents */
+.af-post-toc {
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--af-surface-subtle);
+  color: var(--global-text-color);
+  border: 1px solid var(--af-border-subtle);
+  border-radius: 0.5rem;
+}
+
+.af-post-toc__title {
+  margin: 0 0 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--global-text-color);
+}
+
+.af-post-toc ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.af-post-toc ul ul {
+  margin-top: 0.25rem;
+}
+
+.af-post-toc li {
+  margin: 0.25rem 0;
+  line-height: 1.5;
+}
+
+.af-post-toc a {
+  color: var(--global-text-color);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.af-post-toc a:hover,
+.af-post-toc a:focus-visible {
+  color: var(--global-theme-color);
+}
+/*! purgecss end ignore */
+
+/*! purgecss start ignore */
+/*
+ * Consolidated site-local accessibility overrides.
+ * Compiled into /assets/css/site-overrides.css (loaded after main.css and
+ * conditional al-folio-cv.css in _includes/head.liquid, and referenced by legacy/index.html).
+ *
+ * Cascade order:
+ * 1. Contrast tokens and theme-aware Press Kit surfaces (WCAG 2.2 SC 1.4.3)
+ * 2. Keyboard focus rings, skip-to-content link, and #main-content target (WCAG 2.2 SC 2.4.7, 2.4.1)
+ * 3. Target size & flow footer layout (WCAG 2.2 SC 2.4.11 & SC 2.5.8)
+ * 4. Prose/footer link underlines, main/footer link focus refinement, and forced-colors (WCAG 2.2 SC 1.4.1)
+ */
+
+/* ==========================================================================
+ * 1. Color contrast overrides (WCAG 2.2 SC 1.4.3)
+ * ========================================================================== */
+
+:root {
+  /* #666666 on #ffffff => 5.74:1 (meets WCAG AA 4.5:1 for .post-meta / .post-tags) */
+  --global-text-color-light: #666666;
+  /* Semantic accent tokens: light mode keeps --global-theme-color (#b509ac) with #ffffff (5.83:1) */
+  --a11y-accent-fg: var(--global-theme-color);
+  --a11y-accent-bg: var(--global-theme-color);
+  --a11y-on-accent: #ffffff;
+}
+
+html[data-theme="dark"] {
+  /* #a6a6a6 on #1c1c1d => 7.00:1, on #212529 => 6.34:1 */
+  --global-text-color-light: #a6a6a6;
+  /* #0b1215 on #4ec5e6 => 9.40:1; #4ec5e6 on 12% mixed #223035 => 6.78:1 */
+  --a11y-accent-fg: #4ec5e6;
+  --a11y-accent-bg: #4ec5e6;
+  --a11y-on-accent: #0b1215;
+}
+
+/* Project category headings: use primary text color while preserving the subtle divider border */
+.projects h2.category {
+  color: var(--global-text-color);
+}
+
+/* Dark-mode inline code: #4fc3e8 on #2c3237 => 6.37:1 */
+html[data-theme="dark"] code {
+  color: #4fc3e8;
+}
+
+/* Theme-aware Press Kit surfaces (replaces hardcoded bg-light / bg-white / text-dark) */
+.press-kit-panel {
+  background-color: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  border-color: var(--global-divider-color);
+}
+
+.press-kit-heading {
+  color: var(--global-text-color);
+  border-color: var(--global-divider-color);
+}
+
+.press-kit-surface {
+  background-color: var(--global-bg-color);
+  color: var(--global-text-color);
+  border-color: var(--global-divider-color);
+}
+
+.press-kit-surface th,
+.press-kit-surface td {
+  background-color: var(--global-bg-color);
+  color: var(--global-text-color);
+  border-color: var(--global-divider-color);
+}
+
+/* ==========================================================================
+ * 2. Keyboard focus visibility & skip-to-content (WCAG 2.2 SC 2.4.7, 2.4.1)
+ * ========================================================================== */
+
+:root {
+  --a11y-focus-ring-color: var(--global-theme-color, #b509ac);
+  --a11y-focus-halo-color: var(--global-bg-color, #ffffff);
+  --a11y-skip-bg: #1c1c1d;
+  --a11y-skip-color: #ffffff;
+}
+
+html[data-theme="dark"] {
+  --a11y-focus-ring-color: #5bc8e8;
+  --a11y-focus-halo-color: var(--global-bg-color, #1c1c1d);
+  --a11y-skip-bg: #ffffff;
+  --a11y-skip-color: #1c1c1d;
+}
+
+/* Base high-contrast two-color keyboard focus indicator (WCAG C40, C45, C15, G195).
+ * Links inside main content and global footers refine outline/border-radius in Section 4
+ * while keeping this two-color halo. */
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--a11y-focus-ring-color);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--a11y-focus-halo-color);
+}
+
+/* Visually hidden skip-to-content link until focused */
+.skip-to-content {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1100;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  background-color: var(--a11y-skip-bg);
+  color: var(--a11y-skip-color);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  transform: translateY(-200%);
+  clip-path: inset(50%);
+  overflow: hidden;
+  transition: none;
+}
+
+.skip-to-content:hover {
+  color: var(--a11y-skip-color);
+  text-decoration: none;
+}
+
+.skip-to-content:focus,
+.skip-to-content:focus-visible {
+  transform: translateY(0);
+  clip-path: none;
+  overflow: visible;
+  background-color: var(--a11y-skip-bg);
+  color: var(--a11y-skip-color);
+  text-decoration: none;
+  outline: 3px solid var(--a11y-focus-ring-color);
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 2px var(--a11y-focus-halo-color),
+    0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Ensure skip-link target clears the fixed-top navbar */
+#main-content {
+  scroll-margin-top: 72px;
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+/* ==========================================================================
+ * 3. Target size & flow footer layout (WCAG 2.2 SC 2.4.11 & SC 2.5.8)
+ * ========================================================================== */
+
+#toc-sidebar .toc-link {
+  min-height: 24px;
+  min-width: 24px;
+  margin: 0.125rem 0;
+  padding: 0.25rem 0.25rem 0.25rem 0.4rem;
+}
+
+/* Keep flow footer at the bottom of short pages without overlapping main content */
+body.sticky-bottom-footer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+}
+
+body.sticky-bottom-footer #main-content {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+/* Provide clear vertical line spacing and wrap separation on narrow viewports */
+footer.sticky-bottom .container {
+  line-height: 2;
+  row-gap: 0.25rem;
+}
+
+/* Ensure all footer links meet WCAG 2.2 SC 2.5.8 Target Size (Minimum) >= 24x24 CSS px */
+footer.sticky-bottom a,
+footer.fixed-bottom a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 4px 6px;
+  line-height: 1.25;
+  vertical-align: middle;
+  margin-block: 2px;
+}
+
+/* ==========================================================================
+ * 4. Prose/footer link underlines & forced-colors (WCAG 2.2 SC 1.4.1 / G182)
+ * ========================================================================== */
+
+:is([role="main"], main)
+  :is(p, li, dd, dt, td, th, blockquote, figcaption, .caption, .contact-note)
+  a:not(.btn, .badge, .nav-link, .dropdown-item, .navbar-brand, .page-link, .af-page-link, .toc-link, .post-title, .anchor, [role="button"]) {
+  text-decoration: underline;
+  text-decoration-line: underline;
+  text-decoration-thickness: max(0.08em, 1px);
+  text-underline-offset: 0.18em;
+  text-decoration-skip-ink: auto;
+}
+
+/* Keep non-prose component chrome and card wrapper links un-underlined */
+.navbar a,
+.navbar a:hover,
+.navbar a:focus-visible,
+:is([role="main"], main) :is(.af-pagination, .pagination, .toc, .tag-category-list, .post-tags, .projects, .contact-icons) a,
+:is([role="main"], main)
+  a:is(.btn, .badge, .nav-link, .dropdown-item, .navbar-brand, .page-link, .af-page-link, .toc-link, .post-title, .anchor, [role="button"]),
+:is([role="main"], main) a:has(> .card) {
+  text-decoration: none;
+}
+
+/* Persistent underlines on global footer links across resting, hover, and focus states */
+footer.fixed-bottom a,
+footer.fixed-bottom a:hover,
+footer.fixed-bottom a:focus,
+footer.fixed-bottom a:focus-visible,
+footer.sticky-bottom a,
+footer.sticky-bottom a:hover,
+footer.sticky-bottom a:focus,
+footer.sticky-bottom a:focus-visible {
+  text-decoration: underline;
+  text-decoration-line: underline;
+  text-decoration-thickness: max(0.08em, 1px);
+  text-underline-offset: 0.18em;
+  text-decoration-skip-ink: auto;
+}
+
+/* Refined focus indicator for main content and footer links (preserves two-color halo) */
+:is([role="main"], main) a:focus-visible,
+footer.fixed-bottom a:focus-visible,
+footer.sticky-bottom a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px var(--a11y-focus-halo-color);
+}
+
+@media (forced-colors: active) {
+  :is([role="main"], main) a:focus-visible,
+  footer.fixed-bottom a:focus-visible,
+  footer.sticky-bottom a:focus-visible {
+    outline: 2px solid LinkText;
+    outline-offset: 2px;
+  }
+}
+/*! purgecss end ignore */

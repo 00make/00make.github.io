@@ -36,14 +36,20 @@ JEKYLL_ENV=production bundle exec jekyll build \
 
 tailwind_css="${site}/assets/css/tailwind.css"
 main_css="${site}/assets/css/main.css"
+site_overrides_css="${site}/assets/css/site-overrides.css"
 
 [ -f "${tailwind_css}" ] || {
   echo "tailwind.css missing from production build" >&2
   exit 1
 }
 
+[ -f "${site_overrides_css}" ] || {
+  echo "site-overrides.css missing from production build" >&2
+  exit 1
+}
+
 # The smoking gun: a corrupted custom-property reference anywhere in the CSS.
-if grep -qF 'var( -  - ' "${tailwind_css}" "${main_css}"; then
+if grep -qF 'var( -  - ' "${tailwind_css}" "${main_css}" "${site_overrides_css}"; then
   echo "corrupted CSS variable reference 'var( -  - ...)' found in production CSS" >&2
   echo "  -> jekyll-minifier is re-minifying already-minified CSS; keep compress_css: false" >&2
   exit 1
@@ -66,5 +72,47 @@ if [ "${main_bytes}" -lt 1000 ]; then
   echo "main.css is empty/too small (${main_bytes} bytes) in production build" >&2
   exit 1
 fi
+
+# site-overrides.css must be Sass-minified and smaller than the 28,661 B raw baseline
+# of the consolidated local stylesheets (custom-components.css + accessibility.css).
+overrides_bytes="$(wc -c <"${site_overrides_css}" 2>/dev/null || echo 0)"
+if [ "${overrides_bytes}" -lt 1000 ] || [ "${overrides_bytes}" -ge 28661 ]; then
+  echo "site-overrides.css size (${overrides_bytes} bytes) out of expected minified range (1000..28660)" >&2
+  exit 1
+fi
+
+overrides_lines="$(wc -l <"${site_overrides_css}" 2>/dev/null || echo 0)"
+if [ "${overrides_lines}" -gt 10 ]; then
+  echo "site-overrides.css does not appear minified (${overrides_lines} lines)" >&2
+  exit 1
+fi
+
+# Run PurgeCSS against the isolated temp build using purgecss.config.js safelist
+# and confirm key accessibility selectors and ignore-protected rules survive.
+purge_config="${tmp_dir}/purgecss.config.js"
+cat >"${purge_config}" <<JS
+const base = require("${PWD}/purgecss.config.js");
+module.exports = {
+  ...base,
+  content: ["${site}/**/*.html", "${site}/**/*.js"],
+  css: ["${site}/assets/css/*.css"],
+  output: "${site}/assets/css/",
+  skippedContentGlobs: ["${site}/assets/**/*.html"],
+};
+JS
+
+npx --no-install purgecss -c "${purge_config}" >/dev/null
+
+for pattern in \
+  'forced-colors:[[:space:]]*active' \
+  'text-decoration:underline' \
+  'toc-link' \
+  'focus-visible' \
+  'skip-to-content'; do
+  if ! grep -qE "${pattern}" "${site_overrides_css}"; then
+    echo "expected '${pattern}' in site-overrides.css after PurgeCSS" >&2
+    exit 1
+  fi
+done
 
 echo "css minify integration checks passed"

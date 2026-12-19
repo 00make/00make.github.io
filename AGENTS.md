@@ -55,7 +55,7 @@ bundle exec jekyll build
 npx --yes pagefind --site _site
 bin/check_internal_links.sh _site
 python3 bin/check_asset_hygiene.py --site _site
-python3 -m unittest discover -s test
+python3 -m unittest discover -s test -p 'test_*.py' -v
 bash test/integration_security_excludes.sh
 npm run test:csp
 bash test/integration_comments.sh
@@ -77,14 +77,15 @@ docker compose logs --tail=80
 docker compose down
 ```
 
-Run the `test/integration_*.sh` scripts, Python unit tests (`python3 -m unittest discover -s test`), and `npm run test:csp` locally as relevant to the areas your change touches. For this personal site's blank `baseurl`, run `npx --yes pagefind --site _site`, `bin/check_internal_links.sh _site`, and `python3 bin/check_asset_hygiene.py --site _site` after a plain `bundle exec jekyll build` (matching `deploy.yml`), or run `bin/check_internal_links.sh` with no arguments while `docker compose up -d` is running to copy `_site` from the container. Docker note: v1 uses `/srv/jekyll/bin/entry_point.sh` and serves from container-local `/tmp/_site` to avoid host bind-mount write deadlocks.
+Site regression suites (`python3 -m unittest discover -s test -p 'test_*.py' -v`, `bash test/integration_security_excludes.sh`, and `npm run test:csp`) are enforced by `.github/workflows/site-tests.yml`, and `bash test/integration_upgrade_cli.sh` is enforced by `.github/workflows/upgrade-check.yml`; run the other `test/integration_*.sh` scripts locally as relevant to the areas your change touches. For this personal site's blank `baseurl`, run `npx --yes pagefind --site _site`, `bin/check_internal_links.sh _site`, and `python3 bin/check_asset_hygiene.py --site _site` after a plain `bundle exec jekyll build` (matching `deploy.yml`), or run `bin/check_internal_links.sh` with no arguments while `docker compose up -d` is running to copy `_site` from the container. Docker note: v1 uses `/srv/jekyll/bin/entry_point.sh` and serves from container-local `/tmp/_site` to avoid host bind-mount write deadlocks.
 
 ## Before you open a PR
 
 - Keep starter work here; route runtime behavior to the owning plugin repo.
 - Run `npm run lint:prettier` (Prettier with `@shopify/prettier-plugin-liquid`, `printWidth: 150`). Run `npm run format:prettier` to fix formatting.
 - Run `pre-commit run --all-files` (install with `pip install pre-commit`; run `pre-commit install` to enable local git hooks). CI enforces all hooks in `.pre-commit-config.yaml` on pull requests and pushes to `main`/`master`.
-- Run `bin/check_internal_links.sh _site` after a plain `bundle exec jekyll build` (blank `baseurl`), or `bin/check_internal_links.sh` against the running Docker container, to verify internal links and assets before pushing.
+- Run `python3 -m unittest discover -s test -p 'test_*.py' -v`, `bash test/integration_security_excludes.sh`, and `npm run test:csp` (after `bundle exec jekyll build`) to match `.github/workflows/site-tests.yml`.
+- Run `python3 bin/check_asset_hygiene.py --site _site` and `bin/check_internal_links.sh _site` after a plain `bundle exec jekyll build` (blank `baseurl`), or `bin/check_internal_links.sh` against the running Docker container, to verify static asset hygiene, internal links, and assets before pushing.
 - Keep docs aligned with v1 ownership, and keep each fact in one place — link rather than restate.
 - If you create or keep local overrides of plugin-owned files, run `bundle exec al-folio upgrade overrides audit` and commit `.al-folio-overrides.yml` after review.
 
