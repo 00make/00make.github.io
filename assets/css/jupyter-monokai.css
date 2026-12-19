@@ -84,20 +84,6 @@ input[type="checkbox"] {
   line-height: normal;
 }
 
-.breadcrumb > li {
-  font-size: 12pt;
-  color: #f8f8f0;
-  border: none;
-  text-shadow: none !important;
-}
-
-.breadcrumb > li + li:before {
-  content: "/\00a0";
-  padding: 0px;
-  color: #f8f8f0;
-  font-size: 18px;
-}
-
 ul#tabs a {
   font-family: sans-serif;
   font-size: 13.5pt;
@@ -333,51 +319,17 @@ button.close {
   font-weight: normal;
 }
 
-div.modal > button,
-div.modal-footer > button {
+div.modal > button {
   background: #2f2f2f;
   background-color: #2f2f2f;
   border-color: #2f2f2f;
 }
 
-div.modal > button:hover,
-div.modal-footer > button:hover {
+div.modal > button:hover {
   background: #2a2a2a;
   background-color: #2a2a2a;
   border-color: #2a2a2a;
   transition: 200ms ease;
-}
-
-.modal-content {
-  font-family: sans-serif;
-  font-size: 12pt;
-  position: relative;
-  background: #2f2f2f;
-  background-color: #2f2f2f;
-  border: none;
-  border-radius: 1px;
-  background-clip: padding-box;
-  outline: none;
-}
-
-.modal-content h4 {
-  font-family: sans-serif;
-  font-size: 16pt;
-  color: #f8f8f0;
-  padding: 5px;
-}
-
-.modal-body {
-  background-color: #232323;
-  position: relative;
-  padding: 15px;
-}
-
-.modal-footer {
-  padding: 8px;
-  text-align: right;
-  background-color: #232323;
-  border-top: none;
 }
 
 .modal-backdrop,

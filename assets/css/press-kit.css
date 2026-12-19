@@ -1,0 +1,320 @@
+/* Press Kit copy controls, native WeChat dialog, and Talks CTA banner */
+
+.pk-block-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.pk-block-header h5 {
+  margin: 0;
+}
+
+.pk-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--global-text-color, inherit);
+  background: var(--global-bg-color, #fff);
+  border: 1px solid var(--global-divider-color, rgba(0, 0, 0, 0.18));
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.pk-copy-btn:hover,
+.pk-copy-btn:focus-visible {
+  border-color: var(--global-theme-color, #2698ba);
+  color: var(--global-theme-color, #2698ba);
+  outline: none;
+}
+
+.pk-copy-btn:focus-visible {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--global-theme-color, #2698ba) 28%, transparent);
+}
+
+.pk-copy-btn.is-copied {
+  border-color: #198754;
+  color: #198754;
+}
+
+.pk-copy-btn--primary {
+  background: var(--a11y-accent-bg, var(--global-theme-color, #2698ba));
+  border-color: var(--a11y-accent-bg, var(--global-theme-color, #2698ba));
+  color: var(--a11y-on-accent, #ffffff);
+}
+
+.pk-copy-btn--primary:hover,
+.pk-copy-btn--primary:focus-visible {
+  border-color: var(--a11y-accent-bg, var(--global-theme-color, #2698ba));
+  color: var(--a11y-on-accent, #ffffff);
+  opacity: 0.92;
+}
+
+.pk-copy-btn--primary.is-copied {
+  background: #198754;
+  border-color: #198754;
+  color: #fff;
+}
+
+.pk-contact-list {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pk-contact-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+  padding: 0.65rem 0.85rem;
+  background: var(--global-bg-color, #fff);
+  border: 1px solid var(--global-divider-color, rgba(0, 0, 0, 0.12));
+  border-radius: 8px;
+}
+
+.pk-contact-label {
+  font-weight: 600;
+  min-width: 5.5rem;
+}
+
+.pk-contact-hint {
+  font-size: 0.85rem;
+  color: var(--global-text-color-light, #6c757d);
+}
+
+.pk-portrait-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.pk-portrait-item {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pk-copy-fallback {
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px dashed var(--global-theme-color, #2698ba);
+  border-radius: 6px;
+  background: var(--global-card-bg-color, #f8f9fa);
+  font-size: 0.85rem;
+}
+
+.pk-copy-fallback-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--global-text-color-light, #6c757d);
+}
+
+.pk-copy-fallback-field {
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: var(--global-text-color, inherit);
+  background: var(--global-bg-color, #fff);
+  border: 1px solid var(--global-divider-color, rgba(0, 0, 0, 0.18));
+  border-radius: 4px;
+}
+
+.pk-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Native HTML <dialog> modal for WeChat contact */
+.pk-wechat-dialog {
+  width: min(420px, calc(100vw - 2rem));
+  max-width: 100%;
+  padding: 0;
+  border: 1px solid var(--global-divider-color, rgba(0, 0, 0, 0.15));
+  border-radius: 12px;
+  background: var(--global-card-bg-color, #fff);
+  color: var(--global-text-color, inherit);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+}
+
+.pk-wechat-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.pk-wechat-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--global-divider-color, rgba(0, 0, 0, 0.12));
+}
+
+.pk-wechat-dialog-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pk-wechat-dialog-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--global-text-color-light, #6c757d);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pk-wechat-dialog-close:hover,
+.pk-wechat-dialog-close:focus-visible {
+  color: var(--global-text-color, inherit);
+  border-color: var(--global-divider-color, rgba(0, 0, 0, 0.18));
+  outline: none;
+}
+
+.pk-wechat-dialog-body {
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.pk-wechat-id-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.85rem;
+  border-radius: 8px;
+  background: var(--global-bg-color, #f8f9fa);
+  border: 1px solid var(--global-divider-color, rgba(0, 0, 0, 0.12));
+}
+
+.pk-wechat-id-code {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.pk-wechat-note {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--global-text-color-light, #6c757d);
+}
+
+/* Talks page speaking inquiry CTA banner */
+.talks-cta-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0 1.75rem;
+  border: 1px solid var(--global-divider-color, rgba(0, 0, 0, 0.14));
+  border-left: 4px solid var(--global-theme-color, #2698ba);
+  border-radius: 8px;
+  background: var(--global-card-bg-color, #f8f9fa);
+}
+
+.talks-cta-content {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.talks-cta-title {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--global-text-color, inherit);
+}
+
+.talks-cta-desc {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--global-text-color-light, #6c757d);
+}
+
+.talks-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.talks-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--a11y-accent-bg, var(--global-theme-color, #2698ba));
+  color: var(--a11y-on-accent, #ffffff) !important;
+  border: 1px solid var(--a11y-accent-bg, var(--global-theme-color, #2698ba));
+  transition: opacity 0.15s ease;
+}
+
+.talks-cta-link:hover,
+.talks-cta-link:focus-visible {
+  color: var(--a11y-on-accent, #ffffff) !important;
+  opacity: 0.9;
+  text-decoration: none;
+}
+
+.talks-cta-email-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  background: var(--global-bg-color, #fff);
+  border: 1px solid var(--global-divider-color, rgba(0, 0, 0, 0.18));
+  color: var(--global-text-color, inherit);
+}
+
+.talks-cta-email-pill:hover {
+  border-color: var(--global-theme-color, #2698ba);
+}
+
+.talks-cta-email-pill .al-email-protect {
+  font-weight: 500;
+}

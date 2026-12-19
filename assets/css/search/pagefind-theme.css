@@ -1,0 +1,224 @@
+/* Pagefind UI theme integration with al-folio light/dark CSS variables */
+:root {
+  --pagefind-ui-scale: 0.95;
+  --pagefind-ui-primary: var(--global-theme-color, #b509ac);
+  --pagefind-ui-text: var(--global-text-color, #111111);
+  --pagefind-ui-background: var(--global-bg-color, #ffffff);
+  --pagefind-ui-border: var(--global-divider-color, rgba(0, 0, 0, 0.15));
+  --pagefind-ui-tag: var(--global-code-bg-color, rgba(181, 9, 172, 0.08));
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: 8px;
+  --pagefind-ui-image-border-radius: 6px;
+  --pagefind-ui-image-box-ratio: 3 / 2;
+  --pagefind-ui-font: inherit;
+}
+
+html[data-theme="dark"] {
+  --pagefind-ui-primary: var(--global-theme-color, #2698ba);
+  --pagefind-ui-text: var(--global-text-color, #e0e0e0);
+  --pagefind-ui-background: var(--global-card-bg-color, #212529);
+  --pagefind-ui-border: var(--global-divider-color, #424246);
+  --pagefind-ui-tag: var(--global-code-bg-color, #2c3237);
+}
+
+/* Search page container & quick hints */
+.pagefind-search-page {
+  min-height: 50vh;
+}
+
+.pagefind-search-hints {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.875rem;
+  color: var(--global-text-color-light);
+}
+
+.pagefind-hint-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  border: 1px solid var(--global-divider-color);
+  background-color: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.pagefind-hint-chip:hover,
+.pagefind-hint-chip:focus-visible {
+  border-color: var(--global-theme-color);
+  color: var(--global-theme-color);
+  outline: none;
+}
+
+/* Highlight mark contrast in both light and dark themes */
+.pagefind-ui mark {
+  background-color: color-mix(in srgb, var(--global-theme-color) 22%, transparent);
+  color: var(--global-text-color);
+  padding: 0.05em 0.2em;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.pagefind-ui .pagefind-ui__search-input {
+  color: var(--global-text-color);
+  background-color: var(--global-bg-color);
+  border-color: var(--global-divider-color);
+}
+
+.pagefind-ui .pagefind-ui__search-input:focus {
+  border-color: var(--global-theme-color);
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--global-theme-color) 20%, transparent);
+}
+
+.pagefind-ui .pagefind-ui__search-clear {
+  color: var(--global-text-color-light);
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.pagefind-ui .pagefind-ui__search-clear:hover {
+  color: var(--global-theme-color);
+}
+
+.pagefind-ui .pagefind-ui__result-link,
+.pagefind-ui .pagefind-ui__result-nested .pagefind-ui__result-link {
+  color: var(--global-theme-color);
+}
+
+.pagefind-ui .pagefind-ui__result-excerpt {
+  color: var(--global-text-color);
+}
+
+.pagefind-ui .pagefind-ui__filter-panel {
+  border-color: var(--global-divider-color);
+}
+
+.pagefind-ui .pagefind-ui__filter-name,
+.pagefind-ui .pagefind-ui__filter-label,
+.pagefind-ui .pagefind-ui__message {
+  color: var(--global-text-color);
+}
+
+.pagefind-ui .pagefind-ui__button {
+  color: var(--global-text-color);
+  background-color: var(--global-card-bg-color);
+  border-color: var(--global-divider-color);
+}
+
+.pagefind-ui .pagefind-ui__button:hover {
+  border-color: var(--global-theme-color);
+  color: var(--global-theme-color);
+}
+
+/* Cmd/Ctrl+K Search Modal */
+.pagefind-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 8vh 1rem 2rem;
+  background-color: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.pagefind-modal-backdrop.is-open {
+  display: flex;
+}
+
+.pagefind-modal-dialog {
+  width: 100%;
+  max-width: 720px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--global-bg-color);
+  color: var(--global-text-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.pagefind-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1.1rem;
+  border-bottom: 1px solid var(--global-divider-color);
+  background-color: var(--global-card-bg-color);
+}
+
+.pagefind-modal-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--global-text-color);
+}
+
+.pagefind-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pagefind-modal-fullpage-link {
+  font-size: 0.82rem;
+  color: var(--global-theme-color);
+  text-decoration: none;
+}
+
+.pagefind-modal-fullpage-link:hover {
+  text-decoration: underline;
+}
+
+.pagefind-modal-close {
+  border: 1px solid var(--global-divider-color);
+  background: transparent;
+  color: var(--global-text-color);
+  border-radius: 6px;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.pagefind-modal-close:hover {
+  border-color: var(--global-theme-color);
+  color: var(--global-theme-color);
+}
+
+.pagefind-modal-body {
+  padding: 1rem 1.1rem 1.25rem;
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
+
+.pagefind-modal-status {
+  font-size: 0.9rem;
+  color: var(--global-text-color-light);
+  padding: 0.5rem 0;
+}
+
+@media (max-width: 576px) {
+  .pagefind-modal-backdrop {
+    padding: 4vh 0.5rem 1rem;
+  }
+
+  .pagefind-modal-dialog {
+    max-height: 88vh;
+  }
+}
