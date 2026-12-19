@@ -41,8 +41,17 @@ runs:
           cfg = YAML.safe_load_file("_config.yml", permitted_classes: [Date, Time]) || {}
           puts Digest::SHA256.hexdigest(JSON.generate(cfg["imagemagick"]))
         ')
-        if [ -d assets/img ]; then
-          assets_hash=$(find assets/img -type f -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum | sha256sum | awk '{print $1}')
+        mapfile -t input_dirs < <(ruby -ryaml -rdate -e '
+          cfg = YAML.safe_load_file("_config.yml", permitted_classes: [Date, Time]) || {}
+          dirs = cfg.dig("imagemagick", "input_directories") || []
+          dirs.map { |d| d.to_s.strip.sub(%r{^\./}, "").sub(%r{/*$}, "") }.reject(&:empty?).uniq.each { |d| puts d }
+        ')
+        existing_dirs=()
+        for dir in "${input_dirs[@]}"; do
+          [ -d "$dir" ] && existing_dirs+=("$dir")
+        done
+        if [ "${#existing_dirs[@]}" -gt 0 ]; then
+          assets_hash=$(find "${existing_dirs[@]}" -type f -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum | sha256sum | awk '{print $1}')
         else
           assets_hash="empty"
         fi
@@ -52,8 +61,8 @@ runs:
       id: webp-cache
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
-        path: .cache/webp/assets/img
-        key: webp-${{ runner.os }}-${{ steps.webp-cache-key.outputs.config-hash }}-${{ steps.webp-cache-key.outputs.assets-hash }}
+        path: .cache/webp
+        key: webp-v2-${{ runner.os }}-${{ steps.webp-cache-key.outputs.config-hash }}-${{ steps.webp-cache-key.outputs.assets-hash }}
     - name: Build site (WebP cache hit) ⚡
       if: steps.webp-cache.outputs.cache-hit == 'true'
       shell: bash
@@ -65,10 +74,10 @@ runs:
         EOF
         export JEKYLL_ENV=production
         bundle exec jekyll build --config "_config.yml,${overlay_config}"
-        dest_dir="$PWD/_site/assets/img"
+        dest_dir="$PWD/_site"
         mkdir -p "$dest_dir"
-        if [ -d .cache/webp/assets/img ]; then
-          (cd .cache/webp/assets/img && find . -type f -name '*.webp' -print0 | xargs -0 -r cp --parents -t "$dest_dir")
+        if [ -d .cache/webp ]; then
+          (cd .cache/webp && find . -type f -name '*.webp' -print0 | xargs -0 -r cp --parents -t "$dest_dir")
         fi
     - name: Install ImageMagick and Build (WebP cache miss) 🔧
       if: steps.webp-cache.outputs.cache-hit != 'true'
@@ -77,12 +86,19 @@ runs:
         sudo apt-get update && sudo apt-get install -y imagemagick
         export JEKYLL_ENV=production
         bundle exec jekyll build
-        rm -rf .cache/webp/assets/img
-        stage_dir="$PWD/.cache/webp/assets/img"
+        rm -rf .cache/webp
+        stage_dir="$PWD/.cache/webp"
         mkdir -p "$stage_dir"
-        if [ -d _site/assets/img ]; then
-          (cd _site/assets/img && find . -type f -name '*.webp' -print0 | xargs -0 -r cp --parents -t "$stage_dir")
-        fi
+        mapfile -t input_dirs < <(ruby -ryaml -rdate -e '
+          cfg = YAML.safe_load_file("_config.yml", permitted_classes: [Date, Time]) || {}
+          dirs = cfg.dig("imagemagick", "input_directories") || []
+          dirs.map { |d| d.to_s.strip.sub(%r{^\./}, "").sub(%r{/*$}, "") }.reject(&:empty?).uniq.each { |d| puts d }
+        ')
+        for dir in "${input_dirs[@]}"; do
+          if [ -d "_site/$dir" ]; then
+            (cd _site && find "$dir" -type f -name '*.webp' -print0 | xargs -0 -r cp --parents -t "$stage_dir")
+          fi
+        done
     - name: Purge unused CSS 🧹
       shell: bash
       run: npx --no-install purgecss -c purgecss.config.js
